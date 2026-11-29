@@ -686,7 +686,7 @@ export function QrGenerator() {
                               e.target.value as "WPA" | "WEP" | "nopass"
                             )
                           }
-                          className="mt-1 w-full rounded-2xl border border-black/10 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none"
+                          className="select-chevron mt-1 w-full rounded-2xl border border-black/10 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none"
                         >
                           <option value="WPA">WPA</option>
                           <option value="WEP">WEP</option>
@@ -1018,7 +1018,7 @@ export function QrGenerator() {
                                 e.target.value as "solid" | "dashed"
                               )
                             }
-                            className="w-full rounded-2xl border border-black/10 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none"
+                            className="select-chevron w-full rounded-2xl border border-black/10 bg-white px-3 py-2 text-xs text-slate-900 focus:outline-none"
                           >
                             <option value="solid">Solid</option>
                             <option value="dashed">Dashed</option>

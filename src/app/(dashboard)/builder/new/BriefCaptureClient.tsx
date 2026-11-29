@@ -230,14 +230,14 @@ export default function BriefCaptureClient({
               />
 
               <div style={labelStyle}>Startup stage</div>
-              <select value={startupStage} onChange={(e) => setStartupStage(e.target.value as StartupStage)} style={inputStyle}>
+              <select className="select-chevron" value={startupStage} onChange={(e) => setStartupStage(e.target.value as StartupStage)} style={inputStyle}>
                 <option value="idea">Idea</option>
                 <option value="waitlist">Waitlist</option>
                 <option value="live">Live</option>
               </select>
 
               <div style={labelStyle}>Primary site goal</div>
-              <select value={primaryGoal} onChange={(e) => setPrimaryGoal(e.target.value as PrimaryGoal)} style={inputStyle}>
+              <select className="select-chevron" value={primaryGoal} onChange={(e) => setPrimaryGoal(e.target.value as PrimaryGoal)} style={inputStyle}>
                 <option value="collect_emails">Collect emails</option>
                 <option value="book_demos">Book demos</option>
                 <option value="explain_product">Explain product</option>
@@ -274,7 +274,7 @@ export default function BriefCaptureClient({
               </div>
 
               <div style={labelStyle}>Style variant</div>
-              <select value={styleChoice} onChange={(e) => setStyleChoice(e.target.value as StyleChoice)} style={inputStyle}>
+              <select className="select-chevron" value={styleChoice} onChange={(e) => setStyleChoice(e.target.value as StyleChoice)} style={inputStyle}>
                 <option value="1">Variant 1</option>
                 <option value="2">Variant 2</option>
                 <option value="3">Variant 3</option>
