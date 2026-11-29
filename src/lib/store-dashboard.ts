@@ -19,6 +19,7 @@ export async function loadProductsDashboard(workspaceId: string, connectReady: b
       priceCents: p.priceCents,
       currency: p.currency,
       payWhatYouWant: p.payWhatYouWant,
+      durationMin: p.durationMin,
       views: p.views,
       clicks: p.clicks,
       orders: t?._count._all ?? 0,
