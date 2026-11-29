@@ -441,7 +441,7 @@ export default function DashboardChatWidgetPage() {
                             status: e.target.value as WidgetPayload["status"],
                           }))
                         }
-                        className="h-11 w-full rounded-[16px] border border-[#e4e4e7] bg-[#FBFBFD] px-3 text-sm text-[#111] outline-none transition focus:border-[#C4C8FF] focus:ring-4 focus:ring-[#C4C8FF]/20"
+                        className="select-chevron h-11 w-full rounded-[16px] border border-[#e4e4e7] bg-[#FBFBFD] px-3 text-sm text-[#111] outline-none transition focus:border-[#C4C8FF] focus:ring-4 focus:ring-[#C4C8FF]/20"
                       >
                         <option value="DRAFT">Draft</option>
                         <option value="ACTIVE">Active</option>

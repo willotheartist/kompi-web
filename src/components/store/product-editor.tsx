@@ -418,7 +418,7 @@ export function ProductEditor({ initial, look, seller, connectReady, feePercent,
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
                   <span className={label}>Length</span>
-                  <select className={input} value={p.durationMin ?? 30} onChange={(e) => update({ durationMin: Number(e.target.value) })}>
+                  <select className={cn(input, "select-chevron")} value={p.durationMin ?? 30} onChange={(e) => update({ durationMin: Number(e.target.value) })}>
                     {[15, 20, 30, 45, 60, 90, 120].map((m) => (
                       <option key={m} value={m}>
                         {m} minutes
@@ -428,7 +428,7 @@ export function ProductEditor({ initial, look, seller, connectReady, feePercent,
                 </div>
                 <div className="sm:col-span-2">
                   <span className={label}>Your time zone</span>
-                  <select className={input} value={rules.timezone} onChange={(e) => setRules({ timezone: e.target.value })}>
+                  <select className={cn(input, "select-chevron")} value={rules.timezone} onChange={(e) => setRules({ timezone: e.target.value })}>
                     {timezones.map((tz) => (
                       <option key={tz} value={tz}>
                         {tz.replace(/_/g, " ")}
@@ -477,7 +477,7 @@ export function ProductEditor({ initial, look, seller, connectReady, feePercent,
               <div className="grid gap-3 sm:grid-cols-3">
                 <div>
                   <span className={label}>Minimum notice</span>
-                  <select className={input} value={rules.noticeHours} onChange={(e) => setRules({ noticeHours: Number(e.target.value) })}>
+                  <select className={cn(input, "select-chevron")} value={rules.noticeHours} onChange={(e) => setRules({ noticeHours: Number(e.target.value) })}>
                     {[0, 2, 4, 12, 24, 48, 72].map((h) => (
                       <option key={h} value={h}>
                         {h === 0 ? "None" : h < 24 ? `${h} hours` : `${h / 24} day${h > 24 ? "s" : ""}`}
@@ -487,7 +487,7 @@ export function ProductEditor({ initial, look, seller, connectReady, feePercent,
                 </div>
                 <div>
                   <span className={label}>Book up to</span>
-                  <select className={input} value={rules.daysAhead} onChange={(e) => setRules({ daysAhead: Number(e.target.value) })}>
+                  <select className={cn(input, "select-chevron")} value={rules.daysAhead} onChange={(e) => setRules({ daysAhead: Number(e.target.value) })}>
                     {[7, 14, 21, 30, 60, 90].map((d) => (
                       <option key={d} value={d}>
                         {d} days ahead
@@ -497,7 +497,7 @@ export function ProductEditor({ initial, look, seller, connectReady, feePercent,
                 </div>
                 <div>
                   <span className={label}>Gap between calls</span>
-                  <select className={input} value={rules.bufferMin} onChange={(e) => setRules({ bufferMin: Number(e.target.value) })}>
+                  <select className={cn(input, "select-chevron")} value={rules.bufferMin} onChange={(e) => setRules({ bufferMin: Number(e.target.value) })}>
                     {[0, 5, 10, 15, 30, 60].map((m) => (
                       <option key={m} value={m}>
                         {m ? `${m} minutes` : "None"}

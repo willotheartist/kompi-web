@@ -252,7 +252,7 @@ export default function EditKrcodePage() {
                     Content type <span className="font-normal text-(--color-subtle)">(for organization only)</span>
                   </label>
                   <select
-                    className="h-10 w-full rounded-2xl border border-(--color-border) bg-(--color-surface) px-3 text-xs text-(--color-text) shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A5B0FF] focus-visible:ring-offset-0 transition-shadow"
+                    className="select-chevron h-10 w-full rounded-2xl border border-(--color-border) bg-(--color-surface) px-3 text-xs text-(--color-text) shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A5B0FF] focus-visible:ring-offset-0 transition-shadow"
                     value={contentType}
                     onChange={(e) => setContentType((e.target.value as ContentTypeId) || "")}
                   >
