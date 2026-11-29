@@ -17,7 +17,7 @@ export default async function ProductsPage() {
       {...data}
       handle={handle}
       currency={workspace.storeCurrency}
-      connect={{ ready: workspace.connectChargesEnabled, started: Boolean(workspace.stripeConnectAccountId) }}
+      connect={{ ready: workspace.connectChargesEnabled, started: Boolean(workspace.stripeConnectAccountId), detailsSubmitted: workspace.connectDetailsSubmitted }}
       feePercent={storeFeePercent(workspace.plan)}
     />
   );

@@ -23,18 +23,27 @@ export async function GET() {
   }
 }
 
-const createSchema = z.object({ type: z.enum(["DOWNLOAD", "LEAD_MAGNET", "BOOKING", "PAID_LINK", "TIP"]) });
+// Templates can prefill a title, subtitle, price and call length; everything else uses the type's defaults.
+const createSchema = z.object({
+  type: z.enum(["DOWNLOAD", "LEAD_MAGNET", "BOOKING", "PAID_LINK", "TIP"]),
+  title: z.string().trim().min(1).max(80).optional(),
+  subtitle: z.string().trim().max(160).optional(),
+  priceCents: z.number().int().min(0).max(1_000_000).optional(),
+  durationMin: z.number().int().min(5).max(480).optional(),
+});
 
 export async function POST(req: NextRequest) {
   try {
     const user = await requireUser();
     const workspace = await getActiveWorkspace(user.id);
     if (!workspace) throw new ApiError("Workspace not found", 404);
-    const { type } = createSchema.parse(await req.json());
+    const input = createSchema.parse(await req.json());
+    const type = input.type;
     const count = await prisma.product.count({ where: { workspaceId: workspace.id } });
     if (count >= 200) throw new ApiError("You've reached the product limit for a workspace.", 403);
     const meta = PRODUCT_TYPES[type as ProductTypeId];
-    const base = slugify(meta.defaultTitle);
+    const title = input.title ?? meta.defaultTitle;
+    const base = slugify(title);
     let slug = base;
     for (let i = 2; await prisma.product.findUnique({ where: { workspaceId_slug: { workspaceId: workspace.id, slug } } }); i++) slug = `${base}-${i}`;
     const product = await prisma.product.create({
@@ -42,12 +51,13 @@ export async function POST(req: NextRequest) {
         workspaceId: workspace.id,
         type,
         slug,
-        title: meta.defaultTitle,
+        title,
+        subtitle: input.subtitle ?? null,
         currency: workspace.storeCurrency,
-        priceCents: type === "LEAD_MAGNET" ? 0 : type === "TIP" ? 500 : type === "BOOKING" ? 5000 : 1500,
+        priceCents: type === "LEAD_MAGNET" ? 0 : (input.priceCents ?? (type === "TIP" ? 500 : type === "BOOKING" ? 5000 : 1500)),
         payWhatYouWant: type === "TIP",
         minPriceCents: type === "TIP" ? 100 : null,
-        durationMin: type === "BOOKING" ? 30 : null,
+        durationMin: type === "BOOKING" ? (input.durationMin ?? 30) : null,
         booking: type === "BOOKING" ? DEFAULT_BOOKING : undefined,
         buttonLabel: meta.defaultButton,
       },
