@@ -1,7 +1,7 @@
 import { requireUser, getActiveWorkspace } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { readBookingRules } from "@/lib/store";
-import { reconcileOrder } from "@/lib/store-server";
+import { reconcileOrder, storeHandle } from "@/lib/store-server";
 import { OrdersClient } from "@/components/store/orders-client";
 
 export const dynamic = "force-dynamic";
@@ -16,14 +16,15 @@ export default async function OrdersPage() {
   // Settle recent card payments whose buyer closed the tab before returning.
   const pending = await prisma.order.findMany({ where: { workspaceId: workspace.id, status: "PENDING", createdAt: { gte: daysAgo(2) } }, include: { product: true, workspace: true }, take: 10 });
   await Promise.all(pending.map((o) => reconcileOrder(o).catch(() => o)));
-  const orders = await prisma.order.findMany({
+  const [orders, handle] = await Promise.all([prisma.order.findMany({
     where: { workspaceId: workspace.id, OR: [{ status: { not: "CANCELLED" } }, { createdAt: { gte: daysAgo(7) } }] },
     orderBy: { createdAt: "desc" },
     take: 500,
     include: { product: { select: { id: true, title: true, type: true, coverImage: true, booking: true, durationMin: true } } },
-  });
+  }), storeHandle(workspace.id)]);
   return (
     <OrdersClient
+      handle={handle}
       orders={orders.map((o) => ({
         id: o.id,
         status: o.status,
@@ -32,6 +33,8 @@ export default async function OrdersPage() {
         buyerNote: o.buyerNote,
         amountCents: o.amountCents,
         feeCents: o.feeCents,
+        discountCode: o.discountCode,
+        discountCents: o.discountCents,
         currency: o.currency,
         createdAt: o.createdAt.toISOString(),
         bookingStart: o.bookingStart?.toISOString() ?? null,

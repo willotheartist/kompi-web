@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUp, ArrowUpDown, BarChart3, CalendarDays, Check, ChevronDown, Clock3, Download, Grid2X2, List, Loader2, MoreHorizontal, Pencil, Plus, QrCode, RefreshCw, Search, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, BarChart3, CalendarDays, Check, ChevronDown, Clock3, Download, Grid2X2, List, Loader2, Radio, Trophy, MoreHorizontal, Pencil, Plus, QrCode, RefreshCw, Search, Trash2, X } from "lucide-react";
+import { CountUp } from "@/components/dashboard/ui";
 import { buildKRContent } from "@/lib/kr-content";
 import { normalizeKRStyle } from "@/lib/kr-design";
 import { KR_DRAFT_KEY, KR_SORT_OPTIONS, KR_TYPE_NAMES, draftMatchesKRCode, krCodeName, krDestinationLabel, readKRLocalDraft, selectKRCodes, type KRLibrarySort, type KRLocalDraft, type LibraryKRCode } from "@/lib/kr-library";
@@ -49,6 +50,29 @@ function CodeActions({code,busy,onDelete}:{code:LibraryKRCode;busy:boolean;onDel
   </div>;
 }
 
+function StatTiles({codes,dynamic,refreshing,onRefresh}:{codes:LibraryKRCode[];dynamic:number;refreshing:boolean;onRefresh:()=>void}) {
+  const reduced=useReducedMotion();
+  const scans=codes.reduce((sum,code)=>sum+(code.totalClicks||0),0);
+  const top=[...codes].filter(code=>(code.totalClicks||0)>0).sort((a,b)=>(b.totalClicks||0)-(a.totalClicks||0)).slice(0,3);
+  const tiles=[
+    {icon:<QrCode size={16}/>,tint:library.tintInk,label:"Saved codes",value:codes.length,hint:`${codes.length-dynamic} direct`},
+    {icon:<BarChart3 size={16}/>,tint:library.tintBlue,label:"Tracked scans",value:scans,hint:dynamic?`${Math.round(scans/Math.max(1,dynamic)*10)/10} per dynamic code`:"Dynamic codes track scans"},
+    {icon:<Radio size={16}/>,tint:library.tintGreen,label:"Dynamic codes",value:dynamic,hint:"Editable after printing",bar:codes.length?dynamic/codes.length:0},
+  ];
+  const item={hidden:{opacity:0,y:12},show:{opacity:1,y:0,transition:{duration:reduced?0:.45,ease:[0.22,1,0.36,1] as const}}};
+  return <motion.div className={library.stats} initial="hidden" animate="show" variants={{hidden:{},show:{transition:{staggerChildren:reduced?0:.06}}}}>
+    {tiles.map(t=><motion.div key={t.label} variants={item} className={library.stat}>
+      <div className={library.statHead}><span>{t.label}</span><i className={t.tint}>{t.icon}</i></div>
+      <CountUp value={t.value} className={library.statValue}/>
+      {t.bar!==undefined?<div className={library.statBar}><span><motion.i initial={{width:0}} animate={{width:`${t.bar*100}%`}} transition={{duration:reduced?0:.8,ease:[0.22,1,0.36,1],delay:reduced?0:.3}}/></span><small>{Math.round(t.bar*100)}% of codes</small></div>:<small className={library.statHint}>{t.hint}</small>}
+    </motion.div>)}
+    <motion.div variants={item} className={`${library.stat} ${library.statTop}`}>
+      <div className={library.statHead}><span>Most scanned</span><div className={library.statActions}><button onClick={onRefresh} disabled={refreshing} aria-label="Refresh your codes" title="Refresh library"><RefreshCw size={14} className={refreshing?styles.spinner:undefined}/></button><i className={library.tintAmber}><Trophy size={16}/></i></div></div>
+      {top.length?<ol>{top.map((code,i)=><li key={code.id}><Link href={`/kr-codes/${code.id}`}><b>{i+1}</b><span>{krCodeName(code)}</span><em>{(code.totalClicks||0).toLocaleString()}</em></Link><span className={library.topBar}><motion.i initial={{width:0}} animate={{width:`${((code.totalClicks||0)/(top[0].totalClicks||1))*100}%`}} transition={{duration:reduced?0:.7,ease:[0.22,1,0.36,1],delay:reduced?0:.35+i*.08}}/></span></li>)}</ol>:<p className={library.statHint}>Scans show up here once people start scanning.</p>}
+    </motion.div>
+  </motion.div>;
+}
+
 export default function QRLibrary() {
   const [codes,setCodes]=useState<LibraryKRCode[]>([]),[state,setState]=useState("loading"),[error,setError]=useState("");
   const [query,setQuery]=useState(""),[kind,setKind]=useState("all"),[type,setType]=useState("all"),[sort,setSort]=useState<KRLibrarySort>("newest");
@@ -79,6 +103,7 @@ export default function QRLibrary() {
   const changeView=(next:string)=>{setView(next);try{localStorage.setItem("kompi-qr-library-view",next);}catch{}};
   const filtered=useMemo(()=>selectKRCodes(codes,{query,kind,type,sort,dateFrom,dateTo}),[codes,query,kind,type,sort,dateFrom,dateTo]);
   const dynamic=codes.filter(code=>code.shortCodeId).length;
+  const maxScans=Math.max(0,...codes.map(code=>code.totalClicks||0));
   const activeFilters=Boolean(query||kind!=="all"||type!=="all"||dateFrom||dateTo);
   const pendingDraft=draft&&!codes.some(code=>draftMatchesKRCode(draft,code))?draft:null;
   const draftValue=pendingDraft?buildKRContent(pendingDraft.type,pendingDraft.content).value:"";
@@ -120,7 +145,7 @@ export default function QRLibrary() {
       <div className={library.recoveryActions}><Link href="/kr-codes" className={styles.secondaryButton}>Continue editing</Link>{state==="ready"?<button className={styles.primaryButton} onClick={recoverDraft} disabled={recovering}>{recovering?<Loader2 className={styles.spinner} size={16}/>:<Plus size={16}/>} {recovering?"Saving…":"Save to library"}</button>:state==="guest"?<Link href="/signin?callbackUrl=%2Fkr-codes%2Fyour" className={styles.primaryButton}>Sign in to save</Link>:null}</div>
     </motion.div>}
     {state==="loading"?<div className={library.skeletons} role="status" aria-label="Loading your QR codes">{Array.from({length:5},(_,i)=><div key={i}><i/><span/><span/></div>)}</div>:state==="guest"?<div className={library.empty}><div className={library.emptyIcon}><QrCode size={30}/></div><h2>Keep your codes together.</h2><p>Sign in to save your designs, find previous downloads and follow your scans.</p><Link className={styles.primaryButton} href="/signin?callbackUrl=%2Fkr-codes%2Fyour">Sign in</Link></div>:state==="error"?<div className={library.empty}><button className={styles.secondaryButton} onClick={load}>Try again</button></div>:<>
-      <div className={library.overview}><div><QrCode size={18}/><strong>{codes.length.toLocaleString()}</strong><span>saved codes</span></div><div><BarChart3 size={18}/><strong>{codes.reduce((sum,code)=>sum+(code.totalClicks||0),0).toLocaleString()}</strong><span>tracked scans</span></div><div><span className={library.statusDot}/><strong>{dynamic.toLocaleString()}</strong><span>dynamic codes</span></div><button onClick={load} disabled={refreshing} aria-label="Refresh your codes" title="Refresh library"><RefreshCw size={17} className={refreshing?styles.spinner:undefined}/><span>Refresh</span></button></div>
+      <StatTiles codes={codes} dynamic={dynamic} refreshing={refreshing} onRefresh={load}/>
       <div className={library.controls}>
         <div className={library.toolbar}>
           <label className={library.search}><Search size={18}/><input aria-label="Search your codes" placeholder="Search names or destinations…" value={query} onChange={event=>setQuery(event.target.value)}/>{query&&<button aria-label="Clear search" onClick={()=>setQuery("")}><X size={16}/></button>}</label>
@@ -139,14 +164,14 @@ export default function QRLibrary() {
       {!filtered.length?<div className={library.empty}><div className={library.emptyIcon}><Search size={28}/></div><h2>{codes.length?"No codes found.":"Your next connection starts here."}</h2><p>{codes.length?"Try a different search, date range or content type.":"Create your first code. Saving or downloading it while signed in adds it to this library."}</p>{codes.length?<button className={styles.secondaryButton} onClick={clearFilters}>Clear filters</button>:<Link href="/kr-codes" className={styles.primaryButton}><Plus size={17}/> Create your first code</Link>}</div>:<div className={library.collection} data-view={view}>
         {view==="list"&&<div className={library.columnHeadings}><span>Code</span><button className={library.created} onClick={()=>setSort(sort==="newest"?"oldest":"newest")}>Created {sort==="oldest"?<ArrowUp size={14}/>:<ArrowDown size={14}/>}</button><button className={library.updated} onClick={()=>setSort(sort==="updated"?"updated-oldest":"updated")}>Last edited {sort==="updated-oldest"?<ArrowUp size={14}/>:<ArrowDown size={14}/>}</button><button className={library.activity} onClick={()=>setSort("scans")}>Scans <ArrowDown size={14}/></button><span className={library.srOnly}>Actions</span></div>}
         <motion.div className={library.codes} layout={!reducedMotion} transition={transition}>
-          <AnimatePresence initial={false}>{filtered.map(code=>{
+          <AnimatePresence>{filtered.map((code,index)=>{
             const name=krCodeName(code),design=normalizeKRStyle(code.style);
-            return <motion.article key={code.id} layout={reducedMotion?false:"position"} initial={{opacity:0,y:7}} animate={{opacity:deleting===code.id ? .45 : 1,y:0}} exit={{opacity:0,y:-5}} transition={transition} className={library.code}>
+            return <motion.article key={code.id} layout={reducedMotion?false:"position"} initial={{opacity:0,y:10}} animate={{opacity:deleting===code.id ? .45 : 1,y:0}} exit={{opacity:0,y:-5}} transition={{...transition,duration:reducedMotion?0:.35,delay:reducedMotion?0:Math.min(index,12)*.035}} className={library.code}>
               <Link className={library.art} data-transparent={design.bg==="transparent"} href={`/kr-codes?krcodeId=${code.id}`} aria-label={`Open ${name}`}><QRArtwork value={code.destination} design={design}/></Link>
-              <div className={library.details}><div className={library.nameRow}><h2><Link href={`/kr-codes?krcodeId=${code.id}`}>{name}</Link></h2><span className={library.badge} data-dynamic={Boolean(code.shortCodeId)}>{code.shortCodeId?"Dynamic":"Direct"}</span></div><p title={krDestinationLabel(code)}>{krDestinationLabel(code)}</p><span className={library.contentType}>{KR_TYPE_NAMES[code.type||"url"]||"QR code"}</span><div className={library.mobileMeta}>{dateLabel(code.createdAt)}<span>·</span>{code.shortCodeId?`${code.totalClicks||0} scans`:"Direct code"}</div></div>
+              <div className={library.details}><div className={library.nameRow}><h2><Link href={`/kr-codes?krcodeId=${code.id}`}>{name}</Link></h2><span className={library.badge} data-dynamic={Boolean(code.shortCodeId)}>{code.shortCodeId&&<i className={library.liveDot}/>}{code.shortCodeId?"Dynamic":"Direct"}</span></div><p title={krDestinationLabel(code)}>{krDestinationLabel(code)}</p><span className={library.contentType}>{KR_TYPE_NAMES[code.type||"url"]||"QR code"}</span><div className={library.mobileMeta}>{dateLabel(code.createdAt)}<span>·</span>{code.shortCodeId?`${code.totalClicks||0} scans`:"Direct code"}</div></div>
               <div className={library.created}><span className={library.cellLabel}>Created</span><time dateTime={code.createdAt}>{dateLabel(code.createdAt)}</time></div>
               <div className={library.updated}><time dateTime={code.updatedAt||code.createdAt} title={new Date(code.updatedAt||code.createdAt).toLocaleString()}>{editedLabel(code.updatedAt||code.createdAt)}</time></div>
-              <div className={library.activity}><span className={library.cellLabel}>Scans</span>{code.shortCodeId?<Link href={`/kr-codes/${code.id}`} aria-label={`View ${name} analytics`}><BarChart3 size={14}/>{(code.totalClicks||0).toLocaleString()}</Link>:<span title="Direct codes do not track scans">—</span>}</div>
+              <div className={library.activity}><span className={library.cellLabel}>Scans</span>{code.shortCodeId?<Link href={`/kr-codes/${code.id}`} aria-label={`View ${name} analytics`}><BarChart3 size={14}/>{(code.totalClicks||0).toLocaleString()}</Link>:<span title="Direct codes do not track scans">—</span>}{code.shortCodeId&&<span className={library.scanBar} aria-hidden><motion.i initial={{width:0}} animate={{width:`${maxScans?Math.max(4,((code.totalClicks||0)/maxScans)*100):0}%`}} transition={{duration:reducedMotion?0:.7,ease:[0.22,1,0.36,1],delay:reducedMotion?0:.15}}/></span>}</div>
               <CodeActions code={code} busy={deleting===code.id} onDelete={()=>void remove(code)}/>
             </motion.article>;
           })}</AnimatePresence>
