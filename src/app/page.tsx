@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { storeFeePercent } from "@/lib/store";
 import QRCode from "react-qr-code";
-import { ArrowRight, ArrowUpRight, Plus, Link2, ContactRound, ShoppingBag, ChartNoAxesColumn, QrCode } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { FooterCTA } from "@/components/footer-cta";
 import { CloudLine } from "@/components/marketing/cloud-line";
 import { HomeMotion } from "@/components/marketing/home-motion";
@@ -13,7 +13,8 @@ import { PLANS, PLAN_LIMITS } from "@/lib/plan-limits";
 import "@/components/marketing/home.css";
 import "@/components/marketing/home-effects.css";
 
-import { HeroCard, CardEditor, CardGallery } from "@/components/marketing/showcase-card";
+import { HeroCard, CardEditor } from "@/components/marketing/showcase-card";
+import { ToolFolders, CreatorFolders } from "@/components/marketing/stack-folders";
 import { ShopDemo, AnalyticsDemo, QRDemo, LinkDemo } from "@/components/marketing/home-tools";
 export const metadata: Metadata = {
   title: { absolute: "Kompi — Link in Bio, Digital Store, QR Codes & Short Links" },
@@ -49,7 +50,7 @@ function Hero() {
       <div className="ks-stage">
         <HeroCard/>
         <HomeAnchor className="ks-ticket" href="#codes" aria-label="Try the QR code generator">
-          <QRCode value="https://kompi.app/qr-code-generator" level="M" size={116} fgColor="#171717" bgColor="#ffe16a"/>
+          <QRCode value="https://kompi.app/qr-code-generator" level="M" size={116} fgColor="#171717" bgColor="#ffffff"/>
           <span>Make a QR code <ArrowUpRight size={16}/></span>
         </HomeAnchor>
         <HomeAnchor className="ks-snapshot" href="#analytics">
@@ -60,13 +61,6 @@ function Hero() {
         </HomeAnchor>
       </div>
     </div>
-    <nav className="kh-wrap ks-shortcuts" aria-label="Explore Kompi">
-      <HomeAnchor href="#cards"><ContactRound/>Kompi Cards</HomeAnchor>
-      <HomeAnchor href="#store"><ShoppingBag/>Sell products</HomeAnchor>
-      <HomeAnchor href="#analytics"><ChartNoAxesColumn/>Analytics</HomeAnchor>
-      <HomeAnchor href="#codes"><QrCode/>QR codes</HomeAnchor>
-      <HomeAnchor href="#links"><Link2/>Short links</HomeAnchor>
-    </nav>
   </section>;
 }
 
@@ -94,6 +88,7 @@ export default function HomePage() {
     <StudioHeader/>
     <main>
       <Hero/>
+      <ToolFolders/>
       <section className="kh-section kh-cards" id="cards"><CardEditor/></section>
       <ShopDemo/>
       <AnalyticsDemo/>
@@ -104,7 +99,7 @@ export default function HomePage() {
           <h2>Explore example Cards.</h2>
           <Link href="/customers" className="kh-cta"><ArrowRight/><span>Explore use cases</span></Link>
         </div>
-        <CardGallery/>
+        <CreatorFolders/>
       </section>
       <Pricing/>
       <section id="faq" className="kh-wrap kh-block">

@@ -112,7 +112,6 @@ export function CardEditor() {
   const [shop,setShop] = useState(true);
   return <div className="kh-wrap kh-split ks-editor">
     <div className="kh-copy">
-      <span className="ks-kicker">Kompi Cards</span>
       <h2><span>Style your</span><br/><CloudLine before="link in" word="bio."/></h2>
       <p>Try your name on a Kompi Card. Switch themes, drag or resize the stickers and see how a free download looks next to your links.</p>
       <div className="ks-controls">
@@ -131,19 +130,10 @@ export function CardEditor() {
       <small>Preview only. Windows 95 and Terminal are paid themes.</small>
       <Link className="kh-cta" href="/features/kompi-cards">Explore Kompi Cards <ArrowUpRight size={19}/></Link>
     </div>
-    <div className="ks-device ks-edit-device">
-      <div className="ks-screen"><ExampleCard person={creators[0]} name={name} tone={tone} preset={preset} decals={stickers} onStickersChange={setStickers} shop={shop}/></div>
+    <div className="kh-art">
+      <div className="ks-device ks-edit-device">
+        <div className="ks-screen"><ExampleCard person={creators[0]} name={name} tone={tone} preset={preset} decals={stickers} onStickersChange={setStickers} shop={shop}/></div>
+      </div>
     </div>
-  </div>;
-}
-
-export function CardGallery(){
-  return <div className="kh-gallery kh-examples">
-    {creators.map(p=><div className="ks-example" key={p.slug}>
-      <div className="ks-thumb" inert><ExampleCard person={p} compact/></div>
-      <a href={demoPath(p)} target="_blank" rel="noreferrer" aria-label={"Open " + p.name + "’s sample Card"}>
-        <span>{p.role}</span><ArrowUpRight size={21}/>
-      </a>
-    </div>)}
   </div>;
 }

@@ -14,7 +14,7 @@ export function HomeMotion() {
       }
     }, { rootMargin: "0px 0px -3% 0px" });
 
-    const targets = root.querySelectorAll<HTMLElement>(".kh-art, .kh-copy, .kh-row, .kh-examples, .kh-stories, .kh-end h2");
+    const targets = root.querySelectorAll<HTMLElement>(".kh-art, .kh-copy, .kh-row, .kh-folders, .kh-stories, .kh-end h2");
     targets.forEach(el => observer.observe(el));
     root.classList.add("kh-moving");
     return () => {

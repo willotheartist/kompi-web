@@ -22,7 +22,6 @@ export function ShopDemo() {
   return <section className="kh-section ks-store" id="store">
     <div className="kh-wrap kh-split">
       <div className="kh-copy">
-        <span className="ks-kicker">Products & payments</span>
         <h2><CloudLine word="Sell" after="straight"/><br/><span>from your bio.</span></h2>
         <p>Turn a follower into a customer without sending them to another shop. Add a product to your Card and connect Stripe to get paid.</p>
         <div className="ks-catalogue" role="group" aria-label="Explore product types">
@@ -83,7 +82,6 @@ export function AnalyticsDemo() {
   return <section className="kh-section ks-analytics" id="analytics">
     <div className="kh-wrap kh-split">
       <div className="kh-copy">
-        <span className="ks-kicker">Analytics</span>
         <h2><span>What made</span><br/><CloudLine before="them" word="click?"/></h2>
         <p>Compare the link in your Instagram bio with the QR code on a flyer. Track clicks, Card views, new subscribers and messages over 7, 30 or 90 days.</p>
         <p>Find your best traffic sources, see which devices people use and compare campaigns before you run the next one.</p>
@@ -162,7 +160,6 @@ export function QRDemo(){
   return <section id="codes" className="kh-section kh-codes">
     <div className="kh-wrap kh-split">
       <div className="kh-copy">
-        <span className="ks-kicker">QR code generator</span>
         <h2><span>From print</span><br/><CloudLine before="to your" word="page."/></h2>
         <p>Put a menu, a booking page or your Kompi Card on a poster. Paste a URL and download a print-ready SVG for free.</p>
         <p>Need to change the destination later? Create a dynamic code in Kompi to edit the link and measure visits after printing.</p>
@@ -199,7 +196,6 @@ export function LinkDemo(){
   return <section className="kh-section kh-links" id="links">
     <div className="kh-wrap kh-split">
       <div className="kh-copy">
-        <span className="ks-kicker">Link shortener</span>
         <h2><CloudLine before="Shorten" word="links."/><br/><span>Track clicks.</span></h2>
         <p>Give a long address a name people can remember. Use a different campaign link for each channel to see where clicks come from.</p>
         <p>Try a custom code and copy the tagged destination here. Sign up to check availability and publish a short link.</p>
