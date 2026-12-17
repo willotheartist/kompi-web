@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ComponentProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, Sparkles, UserRound, X } from "lucide-react";
@@ -16,6 +16,19 @@ const navigation = [
   ["Support", "/support"],
 ];
 
+// Keep fragment visits in Next's navigation history, including a second
+// visit to the same section after the reader has scrolled away.
+export function HomeAnchor({ href, onClick, ...props }: ComponentProps<"a"> & { href: string }) {
+  return <Link {...props} href={href} prefetch={false} onClick={event => {
+    onClick?.(event);
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+    if (window.location.hash === href) {
+      event.preventDefault();
+      document.getElementById(href.slice(1))?.scrollIntoView();
+    }
+  }}/>;
+}
+
 function Mark() {
   return <svg width="34" height="32" viewBox="0 0 34 32" fill="none" aria-hidden="true">
     <path d="M4 4v24M26 4 14 16l12 12M16 4l-6 6m0 12 6 6" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -25,14 +38,14 @@ function Mark() {
 export function StudioHeader() {
   const menu = useRef<HTMLDialogElement>(null);
   const close = () => menu.current?.close();
-  const brand = <a href="#hero" className="kh-brand" aria-label="Kompi home" onClick={close}><Mark/>Kompi</a>;
+  const brand = <HomeAnchor href="#hero" className="kh-brand" aria-label="Kompi home" onClick={close}><Mark/>Kompi</HomeAnchor>;
   return <header className="kh-header">
     <div className="kh-nav">
       {brand}
       <nav aria-label="Main" className="kh-quick">
-        <a href="#products">Products</a><span>/</span>
+        <HomeAnchor href="#products">Products</HomeAnchor><span>/</span>
         <Link href="/tools">Tools</Link><span>/</span>
-        <a href="#pricing">Pricing</a>
+        <HomeAnchor href="#pricing">Pricing</HomeAnchor>
         <a href={appUrl("/signin")}><UserRound size={17} strokeWidth={1.7}/> Sign in</a>
       </nav>
       <div className="kh-actions">
@@ -47,7 +60,7 @@ export function StudioHeader() {
           {navigation.map(([label, url], i) => {
             const content = <><span className="kh-meta">0{i+1}</span>{label}<ArrowUpRight/></>;
             return url.startsWith("#")
-              ? <a key={url} href={url} onClick={close}>{content}</a>
+              ? <HomeAnchor key={url} href={url} onClick={close}>{content}</HomeAnchor>
               : <Link key={url} href={url} onClick={close} prefetch={false}>{content}</Link>;
           })}
         </nav>
@@ -61,7 +74,7 @@ export function StudioHeader() {
             <Link href="/customers" onClick={close}>Use cases</Link>
             <Link href="/creator-tools" onClick={close}>Creator tools</Link>
             <Link href="/qr-code/dynamic" onClick={close}>Dynamic QR</Link>
-            <a href="#faq" onClick={close}>FAQs</a>
+            <HomeAnchor href="#faq" onClick={close}>FAQs</HomeAnchor>
           </div>
         </aside>
       </div>

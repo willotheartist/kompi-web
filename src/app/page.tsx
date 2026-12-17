@@ -6,7 +6,7 @@ import QRCode from "react-qr-code";
 import { ArrowRight, ArrowDown, ArrowUpRight, Plus, Link2, Sparkles, Globe, Mail, Camera } from "lucide-react";
 import { FooterCTA } from "@/components/footer-cta";
 import { HomeMotion } from "@/components/marketing/home-motion";
-import { CardFan, StudioHeader } from "@/components/marketing/home-studio";
+import { CardFan, HomeAnchor, StudioHeader } from "@/components/marketing/home-studio";
 import { appUrl } from "@/lib/urls";
 import { PLANS, PLAN_LIMITS } from "@/lib/plan-limits";
 import "@/components/marketing/home.css";
@@ -79,7 +79,7 @@ function Hero() {
           <div className="kh-intro">
             <h2>One link in bio.</h2>
             <p>Bring your work, socials and contact details together on a Kompi Card that feels like you.</p>
-            <a href="#products" className="kh-jump">Explore products <ArrowDown size={17}/></a>
+            <HomeAnchor href="#products" className="kh-jump">Explore products <ArrowDown size={17}/></HomeAnchor>
           </div>
           <CardFan/>
           <div className="kh-start">
