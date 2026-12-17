@@ -58,7 +58,7 @@
 .kh-quick details a:last-child:hover {background:var(--green)}
 .kh-actions {margin-left:auto;gap:7px}
 .kh .kh-menu-btn {display:none}
-.kh dialog.kh-menu {margin:auto;pointer-events:auto;border:none;padding:0;max-height:100dvh;overscroll-behavior:contain}
+.kh dialog.kh-menu {margin:auto;pointer-events:auto;border:none;max-height:100dvh;overscroll-behavior:contain}
 .kh dialog.kh-menu::backdrop {background:#141414bc}
 html:has(.kh dialog[open]) {overflow:hidden}
 .kh .kh-menu {position:fixed;inset:0 0 auto;max-width:none;width:100%;background:white;color:var(--ink);padding:20px var(--gutter) 26px;border-radius:0 0 26px 26px}
