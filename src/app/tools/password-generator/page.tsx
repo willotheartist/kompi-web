@@ -5,7 +5,7 @@ import { FooterCTA } from "@/components/footer-cta";
 
 export const metadata: Metadata = {
   title:
-    "Free Online Password Generator | Create Strong Passwords | Kompi Tools",
+    "Free Online Password Generator | Create Strong Passwords",
   description:
     "Create strong, random passwords in seconds with Kompi's free password generator. Choose length, symbols, numbers and more to keep your online accounts safer.",
   alternates: {
@@ -144,7 +144,7 @@ export default function PublicPasswordGeneratorPage() {
       >
         <div className="mx-auto max-w-3xl rounded-[2rem] bg-[#1E2330] p-[1px] shadow-xl shadow-[#1E2330]/30">
           <div className="rounded-[1.9rem] bg-[#FFFFFF] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
-            <PasswordGenerator variant="public" />
+            <PasswordGenerator headingAs="h2" variant="public" />
           </div>
         </div>
       </section>

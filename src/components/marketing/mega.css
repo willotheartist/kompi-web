@@ -1,0 +1,119 @@
+.km-head {
+  --km-top:12px;--km-height:72px;--km-side:clamp(26px,2.7vw,44px);
+  --km-ink:#17191e;--km-grey:#5b6067;--km-line:#e5e6e8;--km-fill:#f1f2f1;
+  position:fixed;inset:0 0 auto;z-index:85;height:0;color:var(--km-ink);pointer-events:none;
+  font:540 17px/1.25 var(--font-primary),Arial,sans-serif;letter-spacing:-.018em;
+}
+.km-head.km-home {--km-top:var(--nav-top);--km-height:var(--nav-height)}
+.km-head.km-compact {--km-top:10px}
+.km-head [hidden]{display:none!important}
+.km-head a,.km-head button{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;cursor:pointer}
+.km-head button{border:0;background:none;padding:0}
+.km-head :focus-visible{outline:3px solid #395dcf;outline-offset:2px}
+.km-head :is(.km-bar,.km-actions,.km-desktop,.km-brand,.km-toggle,.km-top,.km-account){display:flex;align-items:center}
+.km-head .km-bar {
+  width:min(1320px,90%);height:var(--km-height);margin:auto;position:relative;top:var(--km-top);
+  padding:10px 12px 10px clamp(24px,2.4vw,36px);gap:clamp(22px,3vw,60px);border-radius:90px;
+  background:#fff;box-shadow:0 2px 24px #0d17210d,0 0 0 1px #09131d09;pointer-events:auto;transition:top .25s;
+}
+.km-head .km-brand{font-size:34px;letter-spacing:-.065em;font-weight:800;gap:.22em;line-height:1;color:#171717}
+.km-brand img{display:block;flex:none;height:1.18em;width:auto;filter:drop-shadow(0 .045em .038em #24298735)}
+.km-head .km-desktop button,.km-head .km-desktop>a {display:flex;padding:12px clamp(12px,1vw,20px);border-radius:14px;white-space:nowrap}
+.km-head .km-desktop button:is(:hover,[aria-expanded=true]),.km-head .km-desktop>a:hover,.km-head .km-actions a:first-child:hover{background:var(--km-fill)}
+.km-head .km-actions{margin-left:auto;gap:6px;white-space:nowrap}
+.km-head .km-actions a,.km-head .km-account a{display:grid;place-items:center;padding:0 18px;min-height:calc(var(--km-height) - 22px);border-radius:55px}
+.km-head a.km-join{background:#17191e;color:white;padding-inline:24px}
+.km-head a.km-join:hover{background:#304578}
+.km-head .km-actions button{display:none}
+.km-head .km-panel{pointer-events:auto;position:absolute;inset:100% 0 auto;padding-top:10px}
+.km-sheet{
+  padding:clamp(26px,3.6vh,48px) var(--km-side) 24px;border-radius:clamp(26px,2.35vw,42px);
+  background:white;box-shadow:0 16px 48px #151a2c24,0 0 0 1px #18191e0d;
+  max-height:calc(100dvh - var(--km-top) - var(--km-height) - 26px);overflow:auto;overscroll-behavior:contain;
+}
+.km-head :is(.km-highlights,.km-columns){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.7vw,32px)}
+.km-highlights{border-bottom:1px solid var(--km-line);padding-bottom:clamp(22px,3.2vh,40px);margin-bottom:clamp(22px,3.2vh,40px)}
+.km-head .km-highlights a{display:flex;align-items:center;gap:13px}
+.km-highlights a>span{display:grid;place-items:center;flex:none;width:clamp(48px,4.1vw,64px);aspect-ratio:1;background:#fce5f5;border-radius:18px}
+.km-highlights a:nth-child(2)>span{background:#fff4bf}
+.km-highlights a:nth-child(3)>span{background:#e5f5df}
+.km-highlights a:nth-child(4)>span{background:#e6edff}
+.km-highlights svg{width:46%;height:auto}
+.km-head strong{display:block;font-size:clamp(17px,1.32vw,21px);font-weight:610;line-height:1.22}
+.km-head small{display:block;font-size:14px;line-height:1.4;color:var(--km-grey);font-weight:470;letter-spacing:-.005em;margin-top:4px}
+.km-head .km-group p{font-size:14px;text-transform:uppercase;font-weight:680;color:#686d74;margin:9px 0 15px;letter-spacing:.02em}
+.km-head .km-group a{display:flex;gap:clamp(12px,1.15vw,19px);align-items:center;min-height:clamp(46px,5.65vh,61px);margin-left:-10px;padding:8px 10px;border-radius:13px}
+.km-group svg{flex:none}
+.km-head .km-group a:hover{background:#f3f5f8}
+.km-head .km-feature{display:flex;align-items:flex-start;flex-direction:column;background:#edf5ff;padding:18px;border-radius:24px}
+.km-visual{display:flex;position:relative;align-items:center;justify-content:center;width:100%;aspect-ratio:1.94;overflow:hidden;border-radius:15px;background:#eda9dd;margin-bottom:16px}
+.km-head .km-visual img{width:100%;height:100%;object-fit:cover;object-position:50% 37%}
+.km-visual.km-portraits{background:#ffe16a;padding:9% 6% 0}
+.km-head .km-portraits img{width:33%;height:118%;border:4px solid #151515;border-radius:12px;transform:rotate(-9deg);object-position:center}
+.km-head .km-portraits img:nth-child(2){transform:rotate(3deg) translateY(-6%);z-index:1}
+.km-head .km-portraits img:last-child{transform:rotate(11deg)}
+.km-head .km-qr{background:#ffe16a}
+.km-qr svg{padding:7px;background:white;color:#121212;width:72%;height:82%;border-radius:9px}
+.km-head .km-feature span{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:580;margin-top:14px}
+.km-head .km-foot{margin-top:clamp(22px,3vh,40px);border-top:1px solid var(--km-line);padding-top:22px;display:flex;justify-content:flex-end}
+.km-head .km-foot a{display:flex;align-items:center;gap:9px;padding:12px 20px;border-radius:42px;background:var(--km-fill);font-size:16px}
+.km-head .km-foot a:hover{background:#17191e;color:white}
+.km-head .km-dialog {pointer-events:auto;position:fixed;inset:0 0 auto;border:0;max-width:none;margin:0;width:100%;max-height:100dvh;
+  padding:0 max(18px,5vw) max(24px,env(safe-area-inset-bottom));color:var(--km-ink);background:white;border-radius:0 0 28px 28px;overscroll-behavior:contain}
+.km-dialog::backdrop{background:#10121787}
+html:has(.km-dialog[open]){overflow:hidden}
+.km-head .km-top{height:76px;background:#fff;position:sticky;top:0;z-index:2;justify-content:space-between}
+.km-head .km-top button,.km-head .km-actions button{width:42px;height:44px;place-items:center}
+.km-head .km-top button{display:grid}
+.km-head .km-toggle{width:100%;min-height:64px;border-top:1px solid var(--km-line);justify-content:space-between;font-size:24px;font-weight:570;scroll-margin-top:76px}
+.km-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.km-head .km-account{justify-content:space-between;margin-top:14px}
+.km-head .km-account a{background:#f3f4f6;min-height:48px;width:47%;padding:0}
+.km-head .km-account .km-join{background:var(--km-ink)}
+@media(max-width:1200px){
+  .km-head .km-bar{width:94%;gap:18px}
+  .km-head .km-desktop button,.km-head .km-desktop>a{padding:11px}
+  .km-head .km-brand{font-size:30px}
+  .km-head .km-actions a{padding-inline:16px}
+  .km-head .km-highlights a{gap:10px}
+  .km-head .km-feature{padding:14px}
+}
+@media(max-width:1000px){
+  .km-head .km-desktop{display:none}
+  .km-head .km-actions button{display:grid}
+  .km-head .km-bar{padding-right:8px}
+  .km-head .km-highlights,.km-head .km-columns{grid-template-columns:1fr 1fr;gap:14px}
+  .km-head .km-highlights{padding:6px 0 20px;margin-bottom:12px}
+  .km-head .km-highlights small{display:none}
+  .km-head .km-highlights strong{font-size:16px}
+  .km-head .km-highlights a>span{width:38px;border-radius:11px}
+  .km-head .km-group p{margin:5px 0 8px}
+  .km-head .km-group a{min-height:44px}
+  .km-head .km-foot{margin:0;padding:16px 0 20px;justify-content:flex-start;border:0}
+}
+@media(max-width:760px){
+  .km-head{--km-height:64px;--km-top:12px}
+  .km-head .km-bar{width:calc(100% - 26px);padding-left:18px;gap:4px}
+  .km-head .km-brand{font-size:26px;gap:.2em}
+  .km-head .km-actions{gap:4px}
+  .km-head .km-actions a{font-size:14px;min-height:45px;padding-inline:12px}
+  .km-head .km-actions a:first-child{padding-inline:9px}
+  .km-head .km-actions button{width:37px}
+  .km-head .km-columns{grid-template-columns:1fr}
+}
+@media(max-width:370px){
+  .km-head .km-bar{padding-left:13px;width:calc(100% - 16px)}
+  .km-head .km-brand{font-size:23px}
+  .km-head .km-actions a{padding-inline:9px}
+  .km-head .km-actions a:first-child{padding-inline:4px}
+  .km-head .km-highlights{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+  .km-sheet,.km-dialog[open],.km-dialog nav [id]:not([hidden]){animation:km-in .24s cubic-bezier(.22,.8,.2,1)}
+  .km-brand img,.km-highlights a>span,.km-feature img,.km-group svg{transition:transform .35s cubic-bezier(.2,.9,.3,1.35)}
+  .km-brand:hover img,.km-highlights a:hover>span{transform:rotate(7deg) scale(1.07)}
+  .km-feature:hover .km-visual:not(.km-portraits) img{transform:scale(1.06)}
+  .km-group a:hover svg{transform:rotate(-8deg)}
+}
+@keyframes km-in{from{transform:translateY(-8px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.km-head .km-bar{transition:none}}

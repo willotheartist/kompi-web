@@ -17,7 +17,7 @@ import { FooterCTA } from "@/components/footer-cta";
 import CaseConverter from "@/components/tools/CaseConverter";
 
 const SITE_NAME = "Kompi";
-const SITE_URL = "https://kompi.ai";
+const SITE_URL = "https://kompi.app";
 const SLUG = "/case-converter-online";
 const CANONICAL_URL = `${SITE_URL}${SLUG}`;
 const SEO_VIDEO_SRC = "/seo/case-converter-online.mp4";
@@ -26,7 +26,7 @@ const SEO_VIDEO_SRC = "/seo/case-converter-online.mp4";
    Metadata
 ---------------------------------------------- */
 export const metadata: Metadata = {
-  title: "Case Converter Online (Uppercase, Lowercase, Title Case) | Kompi",
+  title: "Case Converter Online (Uppercase, Lowercase, Title Case)",
   description:
     "Free online case converter to instantly change text to uppercase, lowercase, title case, sentence case, or toggle case. Fast, private, and built for writers, developers, and marketers.",
   keywords: [
@@ -393,15 +393,15 @@ function CaseLongFormArticle() {
 
               <p className="mt-10 mx-auto max-w-3xl text-center text-base md:text-lg leading-relaxed text-neutral-700">
                 Related tools:{" "}
-                <Link href="/word-counter" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                <Link href="/tools/word-counter" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                   Word Counter
                 </Link>
                 ,{" "}
-                <Link href="/character-counter" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                <Link href="/tools/character-counter" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                   Character Counter
                 </Link>
                 ,{" "}
-                <Link href="/json-formatter" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                <Link href="/tools/json-formatter" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                   JSON Formatter
                 </Link>
                 .
@@ -561,9 +561,9 @@ function CaseTrustSection() {
 
 function CaseRelatedLinksSection() {
   const links = [
-    { href: "/word-counter", label: "Word Counter" },
-    { href: "/character-counter", label: "Character Counter" },
-    { href: "/json-formatter", label: "JSON Formatter" },
+    { href: "/tools/word-counter", label: "Word Counter" },
+    { href: "/tools/character-counter", label: "Character Counter" },
+    { href: "/tools/json-formatter", label: "JSON Formatter" },
     { href: "/tools", label: "All Kompi tools" },
   ];
 

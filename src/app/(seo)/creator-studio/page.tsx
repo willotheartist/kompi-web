@@ -17,7 +17,7 @@ import {
 import { FooterCTA } from "@/components/footer-cta";
 
 const SITE_NAME = "Kompi";
-const SITE_URL = "https://kompi.ai";
+const SITE_URL = "https://kompi.app";
 const SLUG_PATH = "/creator-studio";
 const CANONICAL_URL = `${SITE_URL}${SLUG_PATH}`;
 const SEO_VIDEO_SRC = "/seo/creator-studio.mp4";
@@ -69,7 +69,7 @@ const FAQS: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Creator Studio | Build, Track & Share Your Creator Workflow | Kompi",
+  title: "Creator Studio | Build, Track & Share Your Creator Workflow",
   description:
     "Kompi Creator Studio helps creators publish faster: link hubs, campaign links, UTMs, QR codes (with logo), KR Codes, and QR menus—one connected workflow for growth.",
   keywords: [
@@ -268,7 +268,7 @@ function CreatorStudioIntroSection() {
               Explore the studio workflow
             </a>
             <Link
-              href="/k-cards"
+              href="/features/kompi-cards"
               className="inline-flex items-center justify-center rounded-full border border-[#1E2330] bg-white px-8 py-3.5 text-sm font-semibold text-[#1E2330] shadow-sm hover:bg-[#F7F7F3]"
             >
               Start with K Cards
@@ -342,13 +342,13 @@ function CreatorStudioToolSection() {
 
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               <ToolCard
-                href="/k-cards"
+                href="/features/kompi-cards"
                 badge="Destination"
                 title="K Cards"
                 desc="Your creator hub / link-in-bio — one durable URL you keep updating."
               />
               <ToolCard
-                href="/links"
+                href="/features/url-shortener"
                 badge="Routing"
                 title="Kompi Links"
                 desc="Campaign-friendly routing and share pages for brands and teams."
@@ -372,13 +372,13 @@ function CreatorStudioToolSection() {
                 desc="Make scans feel trustworthy with your logo — while staying scan-friendly."
               />
               <ToolCard
-                href="/qr-menus"
+                href="/qr-code/for-restaurant"
                 badge="Hospitality"
                 title="QR Menus"
                 desc="Publish mobile-friendly menus you can update anytime — no reprints."
               />
               <ToolCard
-                href="/kr-codes"
+                href="/free-qr-code-generator"
                 badge="System"
                 title="KR Codes"
                 desc="A brand-forward, structured code system for consistent campaign assets."
@@ -487,14 +487,14 @@ function CreatorStudioVideoSection() {
               <p className="text-sm text-neutral-600 leading-relaxed">
                 Start with{" "}
                 <Link
-                  href="/k-cards"
+                  href="/features/kompi-cards"
                   className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
                 >
                   K Cards
                 </Link>{" "}
                 or{" "}
                 <Link
-                  href="/links"
+                  href="/features/url-shortener"
                   className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
                 >
                   Links
@@ -599,14 +599,14 @@ function CreatorStudioLongForm() {
                   <p className="text-base text-neutral-700 leading-relaxed">
                     Use{" "}
                     <Link
-                      href="/k-cards"
+                      href="/features/kompi-cards"
                       className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
                     >
                       K Cards
                     </Link>{" "}
                     for your creator hub, or{" "}
                     <Link
-                      href="/links"
+                      href="/features/url-shortener"
                       className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
                     >
                       Links
@@ -658,14 +658,14 @@ function CreatorStudioLongForm() {
                   <p className="text-base text-neutral-700 leading-relaxed">
                     If you’re running repeatable campaigns, explore{" "}
                     <Link
-                      href="/kr-codes"
+                      href="/free-qr-code-generator"
                       className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
                     >
                       KR Codes
                     </Link>{" "}
                     for consistent assets. For venues, publish{" "}
                     <Link
-                      href="/qr-menus"
+                      href="/qr-code/for-restaurant"
                       className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
                     >
                       QR Menus
@@ -708,7 +708,7 @@ function CreatorStudioUseCases() {
       title: "Link hub + QR for real-world growth",
       body: "Keep one destination, track platforms, and convert posters/merch/events into measurable action.",
       links: [
-        { href: "/k-cards", label: "Create a K Card" },
+        { href: "/features/kompi-cards", label: "Create a K Card" },
         { href: "/qr-code/with-logo", label: "Brand your QR" },
       ],
       bg: "bg-[#F7F7F3]",
@@ -719,8 +719,8 @@ function CreatorStudioUseCases() {
       title: "Campaign routing you can reuse",
       body: "Route campaigns through Links, tag everything with UTMs, and keep assets consistent across placements.",
       links: [
-        { href: "/links", label: "Use Links" },
-        { href: "/kr-codes", label: "Explore KR Codes" },
+        { href: "/features/url-shortener", label: "Use Links" },
+        { href: "/free-qr-code-generator", label: "Explore KR Codes" },
       ],
       bg: "bg-[#DCFCE7]",
       ring: "ring-2 ring-[#1E2330]",
@@ -731,7 +731,7 @@ function CreatorStudioUseCases() {
       title: "Menus as content (not PDFs)",
       body: "Publish mobile-first QR menus you can update anytime — and measure table vs window placements with UTMs.",
       links: [
-        { href: "/qr-menus", label: "Build QR Menus" },
+        { href: "/qr-code/for-restaurant", label: "Build QR Menus" },
         { href: "/tools/utm-builder", label: "Track with UTMs" },
       ],
       bg: "bg-[#E0F2FE]",
@@ -809,7 +809,7 @@ function CreatorStudioStrip() {
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/k-cards"
+              href="/features/kompi-cards"
               className="inline-flex items-center justify-center rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-[#111827] hover:bg-[#F7F7F3]"
             >
               Create a K Card
@@ -931,7 +931,7 @@ function CreatorStudioComparison() {
 
               <p className="mt-8 text-center text-base md:text-lg text-neutral-600">
                 Fastest path:{" "}
-                <Link href="/k-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                <Link href="/features/kompi-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                   K Cards
                 </Link>{" "}
                 +{" "}
@@ -1066,13 +1066,13 @@ function CreatorStudioTrust() {
 
 function CreatorStudioRelatedLinks() {
   const links = [
-    { href: "/k-cards", label: "K Cards — creator destination hub" },
-    { href: "/links", label: "Kompi Links — branded routing & share pages" },
+    { href: "/features/kompi-cards", label: "K Cards — creator destination hub" },
+    { href: "/features/url-shortener", label: "Kompi Links — branded routing & share pages" },
     { href: "/tools/utm-builder", label: "UTM Builder for tracking" },
     { href: "/qr-code-generator", label: "QR Code Generator" },
     { href: "/qr-code/with-logo", label: "QR Code With Logo" },
-    { href: "/qr-menus", label: "QR Menus for hospitality" },
-    { href: "/kr-codes", label: "KR Codes — structured campaign system" },
+    { href: "/qr-code/for-restaurant", label: "QR Menus for hospitality" },
+    { href: "/free-qr-code-generator", label: "KR Codes — structured campaign system" },
   ];
 
   return (

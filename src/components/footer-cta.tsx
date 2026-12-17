@@ -4,7 +4,7 @@ import "./marketing/launch.css";
 import "./marketing/site-footer.css";
 
 const columns = [
-  { title: "Product", links: [["Kompi Cards", "/features/kompi-cards"], ["QR code generator", "/qr-code-generator"], ["Short links", "/features/url-shortener"], ["Free QR generator", "/free-qr-code-generator"], ["QR menus", "/qr-menus"], ["Kompi Chat", "/chat"], ["Kompi Suite", "/kompi-suite"]] },
+  { title: "Product", links: [["Kompi Cards", "/features/kompi-cards"], ["QR code generator", "/qr-code-generator"], ["Short links", "/features/url-shortener"], ["Free QR generator", "/free-qr-code-generator"], ["Restaurant QR codes", "/qr-code/for-restaurant"], ["Digital products", "/features/digital-products"], ["Analytics", "/features/analytics"], ["All features", "/features"], ["Kompi Chat", "/chat"], ["Kompi Suite", "/kompi-suite"]] },
   { title: "Made for", links: [["All use cases", "/customers"], ["Creators", "/customers/creators"], ["Small businesses", "/customers/small-business"], ["Brands", "/customers/brands"], ["Agencies", "/customers/agencies"], ["Communities", "/customers/communities"], ["Events", "/customers/events"]] },
   { title: "Tools & resources", links: [["Browse all tools", "/tools"], ["Journal & guides", "/blog"], ["Creator Studio", "/creator-studio"], ["UTM builder", "/tools/utm-builder"], ["Password generator", "/tools/password-generator"], ["Image to PDF", "/tools/image-to-pdf"], ["PDF converter", "/tools/pdf-converter"]] },
   { title: "Kompi", links: [["Pricing", "/pricing"], ["Help & support", "/support"], ["Dashboard", appUrl("/dashboard")], ["Sign in", appUrl("/signin")], ["Create an account", appUrl("/signup")], ["Forgot password", appUrl("/forgot-password")]] },

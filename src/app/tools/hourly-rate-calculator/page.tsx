@@ -7,7 +7,7 @@ import { FooterCTA } from "@/components/footer-cta";
 export const metadata: Metadata = {
   alternates: { canonical: "https://kompi.app/tools/hourly-rate-calculator" },
   title:
-    "Hourly Rate Calculator for Freelancers | Free Business Tool | Kompi",
+    "Hourly Rate Calculator for Freelancers | Free Business Tool",
   description:
     "Work out a realistic minimum hourly rate as a freelancer or solo business owner. Factor in income goals, expenses, and billable time with Kompi's free hourly rate calculator.",
 };

@@ -7,6 +7,7 @@ type Variant = "public" | "dashboard";
 
 interface PasswordGeneratorProps {
   variant?: Variant;
+  headingAs?: "h1"|"h2";
 }
 
 const LOWERCASE = "abcdefghijklmnopqrstuvwxyz";
@@ -66,6 +67,7 @@ function generatePassword(length: number, charset: string): string {
 
 export default function PasswordGenerator({
   variant = "public",
+  headingAs: Heading = "h1",
 }: PasswordGeneratorProps) {
   const [length, setLength] = useState(16);
   const [includeLowercase, setIncludeLowercase] = useState(true);
@@ -124,9 +126,9 @@ export default function PasswordGenerator({
     <div className="w-full max-w-2xl mx-auto">
       {variant === "public" && (
         <div className="mb-6 text-center space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <Heading className="text-2xl font-semibold tracking-tight">
             Password generator
-          </h1>
+          </Heading>
           <p className="text-sm text-muted-foreground">
             Create a strong, secure password instantly.
           </p>

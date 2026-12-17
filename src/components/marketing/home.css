@@ -26,48 +26,13 @@
 .kh :is(h1,h2,h3):where(:not(.ks-render *)) {letter-spacing:-.039em;font-weight:800;line-height:1.01;text-wrap:balance}
 .kh h2:where(:not(.ks-render *)) {font-size:clamp(48px,5.3vw,82px)}
 .kh p:where(:not(.ks-render *)) {font-size:clamp(18px,1.46vw,22px);line-height:1.42;font-weight:500}
-.kh-wrap,.kh-nav {width:min(1320px,100% - 2*var(--gutter));margin-inline:auto}
+.kh-wrap {width:min(1320px,100% - 2*var(--gutter));margin-inline:auto}
 .kh :is(section,div)[id] {scroll-margin-top:calc(var(--nav-height) + var(--nav-top) + 12px)}
-.kh .kh-cta,.kh .kh-login {display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:17px;font-weight:600;letter-spacing:-.012em;border-radius:100px;min-height:58px;padding:0 28px;transition:transform .22s,background .22s,color .22s;white-space:nowrap}
+.kh .kh-cta {display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:17px;font-weight:600;letter-spacing:-.012em;border-radius:100px;min-height:58px;padding:0 28px;transition:transform .22s,background .22s,color .22s;white-space:nowrap}
 .kh .kh-cta {background:var(--ink);color:white}
 .kh .kh-cta:hover {transform:translateY(-3px);background:#383838}
 .kh .kh-cta:active {transform:scale(.97)}
 .kh .kh-cta:focus-visible {outline-color:var(--blue)}
-.kh .kh-login {padding-inline:22px}
-.kh .kh-login:hover {background:#f1f1ed}
-.kh-header {position:sticky;top:0;z-index:20;height:0;overflow:visible;pointer-events:none}
-.kh-nav {display:flex;align-items:center;background:white;color:var(--ink);border-radius:100px;gap:min(4vw,58px);height:var(--nav-height);padding:10px 13px 10px 32px;pointer-events:auto;position:relative;top:var(--nav-top);box-shadow:0 3px 24px #0000000c}
-.kh-brand,.kh-quick,.kh-quick summary,.kh-actions,.kh-menu>div,.kh-menu nav a,.kh-quick details a {display:flex;align-items:center}
-.kh .kh-brand {font-size:35px;letter-spacing:-.065em;font-weight:800;gap:.22em;line-height:1;white-space:nowrap}
-.kh-mark {display:block;flex:none;height:1.18em;width:auto;filter:drop-shadow(0 .045em .038em #24298735)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  a.kh-brand .kh-mark {transition:transform .38s cubic-bezier(.25,1.55,.47,1)}
-  a.kh-brand:is(:hover,:focus-visible) .kh-mark {transform:rotate(8deg) scale(1.1)}
-}
-.kh-quick {gap:clamp(22px,2.4vw,44px);font-size:17px;font-weight:550}
-.kh-quick details {position:relative}
-.kh :is(.kh-quick,.kh-faq) summary {list-style:none}
-.kh summary::-webkit-details-marker {display:none}
-.kh-quick summary {gap:6px;padding:13px 0}
-.kh-quick details[open] summary svg {rotate:180deg}
-.kh-quick summary:hover,.kh-quick>a:hover {text-decoration:underline;text-underline-offset:5px}
-.kh-quick details>div {position:absolute;background:white;top:calc(100% + 25px);left:-24px;width:260px;border-radius:22px;padding:10px;box-shadow:0 10px 55px #0002}
-.kh-quick details a {padding:15px;justify-content:space-between;border-radius:14px}
-.kh-quick details a:hover {background:var(--yellow)}
-.kh-quick details a:nth-child(2):hover {background:var(--pink)}
-.kh-quick details a:last-child:hover {background:var(--green)}
-.kh-actions {margin-left:auto;gap:7px}
-.kh .kh-menu-btn {display:none}
-.kh dialog.kh-menu {margin:auto;pointer-events:auto;border:none;max-height:100dvh;overscroll-behavior:contain}
-.kh dialog.kh-menu::backdrop {background:#141414bc}
-html:has(.kh dialog[open]) {overflow:hidden}
-.kh .kh-menu {position:fixed;inset:0 0 auto;max-width:none;width:100%;background:white;color:var(--ink);padding:20px var(--gutter) 26px;border-radius:0 0 26px 26px}
-.kh-menu>div,.kh-menu nav a {justify-content:space-between}
-.kh-menu>div>button {display:grid;place-items:center;width:44px;height:44px}
-.kh-menu nav {margin:20px 0}
-.kh-menu nav a {border-top:1px solid #0002;font-size:clamp(21px,3svh,32px);font-weight:650;padding:9px 0;letter-spacing:-.025em}
-.kh-menu nav a:nth-child(5) {margin-bottom:14px}
-
 /* Link-in-bio introduction */
 .kh-split {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);gap:clamp(48px,6.4vw,116px);align-items:center}
 .kh-hero {overflow:clip}
@@ -155,9 +120,6 @@ html:has(.kh dialog[open]) {overflow:hidden}
 
 @media (max-width:1199px) {
   .kh {--nav-height:74px;--nav-top:24px;--gutter:3.8vw}
-  .kh-nav {gap:30px;padding:9px 10px 9px 24px}
-  .kh-quick {gap:20px;font-size:16px}
-  .kh .kh-login {padding-inline:13px}
   .kh .kh-cta {min-height:54px;font-size:16px;padding-inline:21px}
   .kh-split {gap:42px}
   .kh-hero h1 {font-size:7.62vw}
@@ -168,9 +130,6 @@ html:has(.kh dialog[open]) {overflow:hidden}
 }
 @media (max-width:1000px) {
   .kh {--nav-height:70px;--nav-top:20px}
-  .kh-quick {display:none}
-  .kh .kh-menu-btn {display:grid;place-items:center;height:44px;width:44px}
-  .kh .kh-brand {font-size:30px}
   .kh-hero>.kh-wrap {padding-top:calc(var(--nav-top) + var(--nav-height) + 52px)}
   .kh-hero .kh-split {grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:26px}
   .kh-hero h1 {font-size:7.6vw}
@@ -185,13 +144,6 @@ html:has(.kh dialog[open]) {overflow:hidden}
 }
 @media (max-width:760px) {
   .kh {--gutter:clamp(18px,5vw,32px);--nav-height:64px;--nav-top:16px}
-  .kh-nav {width:calc(100% - 26px);padding:8px 8px 8px 18px;gap:4px}
-  .kh .kh-brand {gap:.2em;font-size:26px}
-  .kh-actions {gap:4px}
-  .kh-actions .kh-login,.kh-actions .kh-cta {font-size:14px;min-height:45px;padding:0 12px}
-  .kh-actions .kh-login {padding:0 9px}
-  .kh .kh-menu-btn {width:37px}
-  .kh-menu-btn svg {width:22px}
   .kh-split,.kh-hero .kh-split {display:flex;flex-direction:column;gap:35px;align-items:stretch}
   .kh-hero>.kh-wrap {padding:calc(var(--nav-height) + var(--nav-top) + 47px) 0 36px}
   .kh-hero .kh-intro {align-self:center;position:static;padding:0;text-align:center;width:min(100%,540px)}
@@ -235,9 +187,5 @@ html:has(.kh dialog[open]) {overflow:hidden}
   .kh .site-footer-bottom>div {gap:17px}
 }
 @media(max-width:370px){
-  .kh .kh-brand {font-size:23px}
-  .kh-actions .kh-login {padding:0 5px}
-  .kh-actions .kh-cta {padding:0 10px}
-  .kh-nav {padding-left:13px;width:calc(100% - 16px)}
   .kh-plan p {font-size:14px}
 }

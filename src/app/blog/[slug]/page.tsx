@@ -1,324 +1,80 @@
-// src/app/blog/[slug]/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
+import { FooterCTA } from "@/components/footer-cta";
+import { GuideBuilder } from "@/components/marketing/guide-builder";
+import { Related, Trail } from "@/components/marketing/guide-layout";
+import { entries, guideDescription, topics } from "@/lib/guides";
 
-import { buildPSEOPage } from "@/lib/pseo/page-builder";
-import { getAllPSEOPages, getPSEOPageBySlug, getSiblingPages } from "@/lib/pseo/dataset";
-import AutoLinkedContent from "@/components/seo/AutoLinkedContent";
-
-import { buildTLDR, extractExamples, buildPlaybook, buildTOC } from "@/lib/pseo/enhancers";
-
-import "../blog-article.css";
-
-type ParamsPromise = Promise<{ slug: string }>;
-
-const BASE_URL = "https://kompi.app";
-
-export async function generateStaticParams() {
-  return getAllPSEOPages().map((p) => ({ slug: p.slug }));
+type Props={params:Promise<{slug:string}>};
+const site="https://kompi.app";
+export function generateStaticParams(){return entries.map(({slug})=>({slug}));}
+export async function generateMetadata({params}:Props):Promise<Metadata>{
+  const {slug}=await params;
+  const entry=entries.find(e=>e.slug===slug);
+  if(!entry)return {};
+  const url=site+"/blog/"+slug,description=guideDescription(entry);
+  return {title:entry.title,description,alternates:{canonical:url},openGraph:{type:"article",title:entry.title,description,url,images:["/kompicollage.png"]}};
 }
 
-export async function generateMetadata({ params }: { params: ParamsPromise }): Promise<Metadata> {
-  const { slug } = await params;
-
-  const input = getPSEOPageBySlug(slug);
-  if (!input) return {};
-
-  const siblings = getSiblingPages(input);
-  const built = buildPSEOPage(input, siblings);
-
-  const url = `${BASE_URL}/blog/${input.slug}`;
-
-  return {
-    title: built.title,
-    description: built.description,
-
-    // ✅ Absolute canonical (safer)
-    alternates: { canonical: url },
-
-    // ✅ Social metadata
-    openGraph: {
-      type: "article",
-      url,
-      title: built.title,
-      description: built.description,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: built.title,
-      description: built.description,
-    },
-
-    // ✅ Respect the gate
-    robots: built.index ? { index: true, follow: true } : { index: false, follow: true },
+export default async function Guide({params}:Props){
+  const {slug}=await params;
+  const e=entries.find(g=>g.slug===slug);
+  if(!e)notFound();
+  const topic=topics[e.topic];
+  const same=entries.filter(g=>g.topic===e.topic && g.group===e.group);
+  const pos=same.findIndex(g=>g.slug===e.slug);
+  const suggestions=same.slice(pos+1).concat(same.slice(0,pos)).slice(0,3);
+  const schema={
+    "@context":"https://schema.org","@type":"Article",headline:e.title,description:guideDescription(e),
+    mainEntityOfPage:site+"/blog/"+slug,articleSection:topic.name,
+    author:{"@type":"Organization",name:"Kompi",url:site},publisher:{"@type":"Organization",name:"Kompi",url:site}
   };
-}
-
-function labelFromHref(href: string) {
-  const raw = href.replace("/blog/", "").replaceAll("-", " ").trim();
-  return raw.length ? raw : "Related article";
-}
-
-type CTAConfig = {
-  buttonHref: string;
-  buttonLabel: string;
-  body: string;
-  footLink?: { href: string; label: string };
-};
-
-function getCTA(cluster?: string): CTAConfig {
-  if (cluster === "utm") {
-    return {
-      buttonHref: "/tools/utm-builder",
-      buttonLabel: "Open UTM builder",
-      body: "Build consistent UTMs, then shorten and track clicks inside Kompi.",
-      footLink: { href: "/features/url-shortener", label: "Add a short link →" },
-    };
-  }
-
-  if (cluster === "bio") {
-    return {
-      buttonHref: "/links",
-      buttonLabel: "Create a link in bio",
-      body: "Make a clean bio link page and track clicks. Keep one primary CTA, then iterate based on results.",
-      footLink: { href: "/features/url-shortener", label: "Track each link →" },
-    };
-  }
-
-  return {
-    buttonHref: "/qr-code/dynamic",
-    buttonLabel: "Create a dynamic QR",
-    body: "Editable destination + tracking. Use one QR per placement to learn what actually works.",
-  };
-}
-
-export default async function PSEOPage({ params }: { params: ParamsPromise }) {
-  const { slug } = await params;
-
-  const input = getPSEOPageBySlug(slug);
-  if (!input) return notFound();
-
-  const siblings = getSiblingPages(input);
-  const built = buildPSEOPage(input, siblings);
-
-  const isUTM = input.cluster === "utm";
-  const isBio = input.cluster === "bio";
-
-  const cta = getCTA(input.cluster);
-
-  const currentUrl = `/blog/${input.slug}`;
-  const absoluteUrl = `${BASE_URL}${currentUrl}`;
-
-  const tldr = buildTLDR(built.sections);
-  const examples = extractExamples(built.sections, 24);
-  const playbook = buildPlaybook(built.title);
-  const toc = buildTOC(built.sections);
-
-  // ⚠️ Prefer a stable date from your dataset if available:
-  // const updated = input.updatedAt ?? input.publishedAt ?? "2025-12-20";
-  const updated = new Date().toISOString().slice(0, 10);
-
-  const jsonLd =
-    built.index
-      ? {
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: built.title,
-          description: built.description,
-          mainEntityOfPage: absoluteUrl,
-          author: { "@type": "Organization", name: "Kompi" },
-          publisher: { "@type": "Organization", name: "Kompi" },
-          dateModified: updated,
-        }
-      : null;
-
-  return (
-    <main className="k-article-wrap">
-      {/* ✅ Article structured data */}
-      {jsonLd ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      ) : null}
-
-      <div className="k-shell">
-        <div className="k-grid">
-          <article className="k-article" style={{ paddingLeft: 0, paddingRight: 0 }}>
-            {!built.index && (
-              <div
-                style={{
-                  marginBottom: 18,
-                  padding: 12,
-                  borderRadius: 12,
-                  background: "rgba(255, 200, 0, .12)",
-                  color: "rgba(0,0,0,.75)",
-                  fontSize: 13,
-                }}
-              >
-                This page is currently <strong>noindex</strong> (quality gate). It will still pass
-                internal links and can be improved later.
-              </div>
-            )}
-
-            <header>
-              <div className="k-eyebrow">Kompi Blog</div>
-              <h1 className="k-title">{built.title}</h1>
-              <p className="k-subtitle">{built.description}</p>
-
-              <div className="k-meta">
-                <span className="k-avatar" aria-hidden="true" />
-                <span>Kompi Editorial</span>
-                <span>·</span>
-                <span>Updated {updated}</span>
-              </div>
-
-              <div className="k-divider" />
-
-              {tldr.bullets.length > 0 && (
-                <div className="k-tldr">
-                  <h4>Key takeaways</h4>
-                  <ul>
-                    {tldr.bullets.map((b, i) => (
-                      <li key={i}>{b}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </header>
-
-            <section className="k-content k-dropcap">
-              {built.sections.map((s, idx) => (
-                <section key={s.id} id={toc[idx]?.id || s.id}>
-                  <h2>{s.title}</h2>
-                  <AutoLinkedContent text={s.content} currentUrl={currentUrl} className="k-prose" as="div" />
-                </section>
-              ))}
-
-              {examples.length > 0 && (
-                <section>
-                  <h2>Examples you can copy</h2>
-                  <p>
-                    {isUTM
-                      ? "Use these as starting points. Keep your naming consistent, measure results for a week, then iterate."
-                      : isBio
-                      ? "Use these as starting points. Keep one primary call-to-action, track clicks for a week, then iterate."
-                      : "Use these as starting points. Keep one QR per placement, measure results for a week, then iterate."}
-                  </p>
-
-                  <div className="k-examples">
-                    {examples.map((ex, i) => (
-                      <div key={i} className="k-example">
-                        <h5>{ex.title}</h5>
-                        <dl>
-                          {ex.linkTo && (
-                            <div>
-                              <dt>Link to</dt>
-                              <dd>{ex.linkTo}</dd>
-                            </div>
-                          )}
-                          {ex.cta && (
-                            <div>
-                              <dt>CTA</dt>
-                              <dd>{ex.cta}</dd>
-                            </div>
-                          )}
-                          {ex.tracking && (
-                            <div>
-                              <dt>Tracking</dt>
-                              <dd>{ex.tracking}</dd>
-                            </div>
-                          )}
-                        </dl>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              <section>
-                <h2>A simple 3-week playbook</h2>
-                <div className="k-playbook">
-                  {playbook.map((w, i) => (
-                    <div key={i} className="k-week">
-                      <h5>{w.title}</h5>
-                      <ul>
-                        {w.bullets.map((b, j) => (
-                          <li key={j}>{b}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            </section>
-
-            <aside className="k-related">
-              <h4>Related</h4>
-              {built.internalLinks.map((href) => (
-                <Link key={href} href={href}>
-                  {labelFromHref(href)}
-                </Link>
-              ))}
-            </aside>
-          </article>
-
-          <aside className="k-aside">
-            <div className="k-sticky">
-              <div className="k-panel">
-                <h4>Try Kompi</h4>
-
-                <Link className="k-btn" href={cta.buttonHref}>
-                  {cta.buttonLabel}
-                </Link>
-
-                <div
-                  style={{
-                    marginTop: 10,
-                    fontSize: 13,
-                    color: "rgba(0,0,0,.6)",
-                    lineHeight: 1.5,
-                  }}
-                >
-                  {cta.body}
-                </div>
-
-                {cta.footLink ? (
-                  <div style={{ marginTop: 10, fontSize: 13 }}>
-                    <Link href={cta.footLink.href}>{cta.footLink.label}</Link>
-                  </div>
-                ) : null}
-              </div>
-
-              <div className="k-panel">
-                <h4>On this page</h4>
-                <nav aria-label="On this page">
-                  <div style={{ display: "grid", gap: 8, fontSize: 13, lineHeight: 1.45 }}>
-                    {toc.map((t) => (
-                      <a key={t.id} href={`#${t.id}`}>
-                        {t.title}
-                      </a>
-                    ))}
-                  </div>
-                </nav>
-              </div>
-
-              <div className="k-panel">
-                <h4>More tools</h4>
-                <div style={{ display: "grid", gap: 8, fontSize: 13 }}>
-                  <Link href="/links">Link in bio</Link>
-                  <Link href="/features/url-shortener">URL shortener</Link>
-                  <Link href="/tools/utm-builder">UTM builder</Link>
-                  <Link href="/qr-code/dynamic">Dynamic QR</Link>
-                  <Link href="/qr-menus">QR menus</Link>
-                  <Link href="/qr-code/with-logo">QR with logo</Link>
-                </div>
-              </div>
-            </div>
-          </aside>
+  return <><main className={"kg kg-"+e.topic}>
+    <article className="kg-wrap">
+      <Trail items={[["Journal","/blog"],[topic.name,"/blog/"+topic.slug],[e.title,"/blog/"+slug]]}/>
+      <h1>{e.title}</h1>
+      <p className="kg-lede">{e.answer}</p>
+      <div className="kg-split">
+        <div className="kg-prose">
+          {e.topic==="qr"&&<>
+            <h2>What to print</h2>
+            <blockquote>{e.prompt}</blockquote>
+            <dl><dt>First placement</dt><dd>{e.placement}</dd><dt>Comparison</dt><dd>{e.second}</dd>
+              <dt>Example path</dt><dd>/{e.destination}</dd></dl>
+            <h2>How to test this placement</h2><p>{e.test}</p>
+            <p>{e.destination==="guest-wifi"?"The builder makes a web link to the instructions. Use the full QR designer for network credentials.":e.destination==="payment"?"Only use the public checkout option here. Verify the provider link before printing.":"For a public site you control, enable campaign tags and switch the placement before downloading the second code. The labels show up in compatible website analytics. A direct QR code does not send scan counts to Kompi."}</p>
+            <Link href="/qr-code/dynamic">When to choose a dynamic QR code</Link>
+          </>}
+          {e.topic==="utm"&&<>
+            <h2>Example campaign</h2>
+            <dl><dt>utm_source</dt><dd>{e.source}</dd><dt>utm_medium</dt><dd>{e.medium}</dd><dt>utm_campaign</dt><dd>{e.campaign}</dd><dt>utm_content</dt><dd>{e.first} or {e.second}</dd></dl>
+            <code>https://example.com/offer?utm_source={e.source}&amp;utm_medium={e.medium}&amp;utm_campaign={e.campaign}&amp;utm_content={e.first}</code>
+            <h2>Before you publish</h2><p>{e.test}</p>
+            <p>UTM labels are visible in the address. Use public campaign names and keep personal details out of the link. The destination needs compatible analytics to report the labels.</p>
+            <Link href="/features/url-shortener">How to share a tagged URL as a short link</Link>
+          </>}
+          {e.topic==="bio"&&<>
+            <h2>How to arrange the page</h2><p>{e.example}</p>
+            <h2>What to check</h2><p>{e.test}</p>
+            <p>On a Kompi Card you can combine external links with a product, a booking or a free download. Keep one main action high on the page and use the other options for visitors with a different goal.</p>
+            <Link href="/features/analytics">How Kompi measures clicks</Link>
+          </>}
+          <div><Link className="kg-pill" href={topic.link}>{topic.action} <ArrowUpRight size={19}/></Link></div>
         </div>
+        {e.topic==="bio"?<aside className="kg-sample">
+          <h2>Example button order</h2>
+          <ol>{[e.first,e.second,e.third].map(t=><li key={t}>{t}</li>)}</ol>
+          <Link href={e.slug.endsWith("restaurants")?"/qr-code/for-restaurant":"/demo/cards/"+e.demo}>{e.slug.endsWith("restaurants")?"Explore QR menus":"Open a sample Kompi Card"} ↗</Link>
+        </aside>:e.topic==="qr"?
+          <GuideBuilder key={slug} qr source={e.destination.replaceAll("-","_")} medium="qr" campaign="print" labels={[e.placement,e.second]} caption={e.prompt}/>:
+          <GuideBuilder key={slug} source={e.source} medium={e.medium} campaign={e.campaign} labels={[e.first,e.second]}/>}
       </div>
-    </main>
-  );
+      <section><h2>More in {topic.name.toLowerCase()}</h2>
+        <Related links={[...suggestions.map(g=>[g.title,"/blog/"+g.slug]),["All "+topic.name+" guides","/blog/"+topic.slug]]}/>
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
+    </article>
+  </main><FooterCTA/></>;
 }

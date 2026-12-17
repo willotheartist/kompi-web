@@ -4,7 +4,7 @@ import { QrGenerator } from "@/components/qr-code-generator/QrGenerator";
 import { FooterCTA } from "@/components/footer-cta";
 
 export const metadata: Metadata = {
-  title: "Email QR Codes | Free Email QR Code Generator | Kompi",
+  title: "Email QR Codes | Free Email QR Code Generator",
   description:
     "Create email QR codes that open a prefilled message in one scan. Use Kompi to generate email QR codes for support, bookings, events and more.",
   alternates: {
@@ -133,7 +133,7 @@ export default function EmailQrCodePage() {
       >
         <div className="mx-auto max-w-4xl rounded-[2rem] bg-[#111827] p-[1px] shadow-xl shadow-[#111827]/30">
           <div className="rounded-[1.9rem] bg-[#FFFFFF] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
-            <QrGenerator />
+            <QrGenerator headingAs="h2" />
           </div>
         </div>
       </section>

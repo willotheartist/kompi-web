@@ -323,7 +323,7 @@ function QrGenLongFormArticle() {
               <p className="mt-10 mx-auto max-w-3xl text-center text-base md:text-lg leading-relaxed text-neutral-700">
                 With Kompi, you can start with a simple static QR code, then upgrade to dynamic when you&apos;re ready for analytics and campaigns.
                 If you need fully flexible, trackable codes at scale, explore{" "}
-                <Link href="/kr-codes" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                <Link href="/free-qr-code-generator" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                   Kompi KR Codes
                 </Link>{" "}
                 for advanced QR code management.
@@ -346,7 +346,7 @@ function QrGenLongFormArticle() {
               <ul className="mt-8 mx-auto max-w-3xl space-y-4 text-left text-base md:text-lg leading-relaxed text-neutral-700 list-disc list-inside">
                 <li>
                   <strong>Restaurants & cafés:</strong> link to digital menus, order forms or feedback pages using{" "}
-                  <Link href="/qr-menus" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                  <Link href="/qr-code/for-restaurant" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                     QR menus
                   </Link>
                   .
@@ -359,7 +359,7 @@ function QrGenLongFormArticle() {
                 </li>
                 <li>
                   <strong>Creators & personal brands:</strong> use QR codes to link directly to your{" "}
-                  <Link href="/k-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                  <Link href="/features/kompi-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                     Kompi Card
                   </Link>{" "}
                   or link-in-bio page.
@@ -401,7 +401,7 @@ function QrGenLongFormArticle() {
 
               <p className="mt-10 mx-auto max-w-3xl text-center text-base md:text-lg leading-relaxed text-neutral-700">
                 If you&apos;re running campaigns, pair your QR codes with{" "}
-                <Link href="/links" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                <Link href="/features/url-shortener" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                   Kompi links
                 </Link>{" "}
                 and{" "}
@@ -517,7 +517,7 @@ function QrGenTypesSection() {
                 <h3 className="text-xl font-bold text-[#0B0F1A]">For restaurants & cafés</h3>
                 <p className="text-base text-neutral-700">
                   Link table tents, window stickers and flyers to{" "}
-                  <Link href="/qr-menus" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                  <Link href="/qr-code/for-restaurant" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                     QR menus
                   </Link>{" "}
                   you can update anytime.
@@ -554,7 +554,7 @@ function QrGenTypesSection() {
                 <h3 className="text-xl font-bold text-[#0B0F1A]">For profiles & link-in-bio</h3>
                 <p className="text-base text-neutral-700">
                   Drive scans to a{" "}
-                  <Link href="/k-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                  <Link href="/features/kompi-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                     Kompi Card
                   </Link>{" "}
                   or link-in-bio page that holds everything you want people to see.
@@ -849,8 +849,8 @@ function QrGenRelatedLinksSection() {
   const links = [
     { href: "/qr-code-generator", label: "Core QR code generator" },
     { href: "/qr-code/with-logo", label: "QR code generator with logo" },
-    { href: "/qr-menus", label: "QR menus for restaurants" },
-    { href: "/k-cards", label: "Kompi Cards – link in bio" },
+    { href: "/qr-code/for-restaurant", label: "QR menus for restaurants" },
+    { href: "/features/kompi-cards", label: "Kompi Cards – link in bio" },
   ];
 
   return (

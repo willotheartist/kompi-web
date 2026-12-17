@@ -1,104 +1,178 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import QRCode from "react-qr-code";
 import { appUrl } from "@/lib/urls";
-import { TOOL_DEFINITIONS } from "@/lib/tools-config";
-import "./marketing/launch.css";
-import "./marketing/navigation.css";
+import { sections, type MenuSection } from "./marketing/menu-data";
+import "./marketing/mega.css";
 
-const products = [
-  ["Kompi Cards", "/features/kompi-cards", "One page for your links and contact details."],
-  ["QR codes", "/qr-code-generator", "Create a code that belongs to your brand."],
-  ["Short links", "/features/url-shortener", "Memorable links. Editable destinations."],
-];
-const resources = [
-  ["Journal & guides", "/blog"], ["All tools", "/tools"],
-  ["Kompi Suite", "/kompi-suite"], ["Creator tools", "/creator-tools"],
-  ["Creator Studio", "/creator-studio"], ["Help & support", "/support"],
-];
-const customers = [
-  ["Creators", "/customers/creators"], ["Small businesses", "/customers/small-business"],
-  ["Agencies", "/customers/agencies"], ["Brands", "/customers/brands"],
-  ["Communities", "/customers/communities"], ["Events", "/customers/events"],
-];
+const portraits = ["/solutions/solutions23.png", "/kompiimage18.png", "/kompiimage7.png"];
+function Preview({ kind }: { kind: string }) {
+  if (kind === "code") return <div className="km-visual km-qr"><QRCode value="https://kompi.app/free-qr-code-generator" size={104} aria-hidden="true"/></div>;
+  const photos = kind === "portraits" ? portraits : [portraits[kind === "nico" ? 1 : 0]];
+  return <div className={"km-visual km-" + kind} aria-hidden="true">{photos.map(src =>
+    <Image key={src} src={src} width={360} height={220} sizes="(max-width: 900px) 1px, 270px" alt=""/>
+  )}</div>;
+}
 
-export function Navbar() {
-  const pathname = usePathname();
-  const cinematic = pathname === "/";
-  const [open, setOpen] = useState<string | null>(null);
-  const [scrolled, setScrolled] = useState(false);
-  const header = useRef<HTMLElement>(null);
-  const trigger = useRef<HTMLButtonElement | null>(null);
-
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 28);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
-  useEffect(() => {
-    const dismiss = (event: PointerEvent) => {
-      if (!header.current?.contains(event.target as Node)) setOpen(null);
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setOpen(null); trigger.current?.focus(); }
-    };
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("keydown", escape);
-    };
-  }, []);
-
-  const close = () => setOpen(null);
-  const toggle = (name: string, button: HTMLButtonElement) => {
-    trigger.current = button;
-    setOpen(current => current === name ? null : name);
-  };
-
-  return (
-    <header ref={header} className={`kompi-nav restored-nav ${cinematic ? "restored-nav--cinematic" : ""} ${scrolled || open ? "restored-nav--solid" : ""}`}>
-      <div className="kompi-nav-inner">
-        <Link className="kompi-wordmark" href="/" aria-label="Kompi home" onClick={close}>Kompi<span>.</span></Link>
-        <nav className="restored-nav-desktop" aria-label="Main navigation">
-          {["Products", "Tools", "Explore"].map(label => (
-            <button key={label} type="button" aria-expanded={open === label} aria-controls={`nav-${label.toLowerCase()}`} onClick={e => toggle(label, e.currentTarget)}>
-              {label}<ChevronDown size={14} className={open === label ? "rotated" : ""}/>
-            </button>
-          ))}
-          <Link href="/pricing" onClick={close}>Pricing</Link>
-        </nav>
-        <div className="kompi-nav-actions">
-          <a className="kompi-signin" href={appUrl("/signin")}>Sign in</a>
-          <a className="restored-nav-cta" href={appUrl("/signup")}>Try Kompi</a>
-          <button className="restored-nav-mobile-toggle" aria-label={open === "mobile" ? "Close menu" : "Open menu"} aria-expanded={open === "mobile"} aria-controls="nav-mobile" onClick={e => toggle("mobile", e.currentTarget)}>{open === "mobile" ? <X size={23}/> : <Menu size={23}/>}</button>
+function Panel({ section, mobile = false }: { section: MenuSection; mobile?: boolean }) {
+  const [title, description, href, action, kind] = section.feature;
+  return <>
+    {section.highlights && <div className="km-highlights">
+      {section.highlights.map(([Icon,label,to,note]) =>
+        <Link key={label} prefetch={false} href={to}><span><Icon strokeWidth={1.75}/></span>
+          <div><strong>{label}</strong><small>{note}</small></div>
+        </Link>
+      )}
+    </div>}
+    <div className="km-columns">
+      {section.groups.map(([heading,items]) =>
+        <div key={heading} className="km-group">
+          <p>{heading}</p>
+          {items.map(([Icon,label,to]) =>
+            <Link href={to} prefetch={false} key={label}><Icon size={20} strokeWidth={1.7}/>{label}</Link>
+          )}
         </div>
+      )}
+      {!mobile && <Link className="km-feature" href={href} prefetch={false}>
+        <Preview kind={kind}/>
+        <strong>{title}</strong>
+        <small>{description}</small>
+        <span>{action} <ArrowUpRight size={16}/></span>
+      </Link>}
+    </div>
+    <div className="km-foot"><Link href={section.all[1]} prefetch={false}>{section.all[0]} <ArrowRight size={18}/></Link></div>
+  </>;
+}
+
+function Brand({ home }: { home: boolean }) {
+  return <Link className="km-brand" href={home ? "#hero" : "/"} aria-label="Kompi home" prefetch={false}>
+    <Image src="/brand/kompi-cloud-k.webp" alt="" width={161} height={192} loading="eager" unoptimized/>Kompi
+  </Link>;
+}
+
+export function Navbar({ home = false }: { home?: boolean }) {
+  const path = usePathname();
+  const root = useRef<HTMLElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const active = useRef<HTMLButtonElement | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [open, setOpen] = useState("");
+  const [expanded, setExpanded] = useState("");
+  const [compact, setCompact] = useState(false);
+  const pinned = useRef("");
+  const close = () => {
+    clearTimeout(timer.current);
+    pinned.current = "";
+    setOpen("");
+  };
+  useEffect(() => {
+    close();
+    dialog.current?.close();
+    const outside = (e: Event) => {
+      if (!root.current?.contains(e.target as Node)) close();
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && root.current?.querySelector(".km-desktop button[aria-expanded=true]")) {
+        close();
+        active.current?.focus();
+      }
+    };
+    const resize = () => {
+      if (window.innerWidth > 1000) dialog.current?.close();
+      else close();
+    };
+    const scroll = () => setCompact(window.scrollY > 32);
+    scroll();
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    window.addEventListener("resize",resize);
+    window.addEventListener("scroll",scroll,{passive:true});
+    return () => {
+      clearTimeout(timer.current);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+      window.removeEventListener("resize",resize);
+      window.removeEventListener("scroll",scroll);
+    };
+  }, [path]);
+
+  return <header className={"km-head" + (home ? " km-home" : "") + (compact ? " km-compact" : "")} ref={root}
+    onClick={e => {
+      if ((e.target as Element).closest("a")) {
+        close();
+        dialog.current?.close();
+      }
+    }}>
+    <div className="km-bar" onPointerEnter={() => clearTimeout(timer.current)}
+      onPointerLeave={e => {
+        if (e.pointerType === "mouse" && !root.current?.querySelector(".km-panel:focus-within")) {
+          clearTimeout(timer.current);
+          timer.current = setTimeout(close, 165);
+        }
+      }}>
+      <div onPointerEnter={close} onFocus={close}><Brand home={home}/></div>
+      <nav className="km-desktop" aria-label="Main">
+        {sections.map((section,i) => {
+          const visible = open === section.name;
+          return <div key={section.name}>
+            <button type="button" aria-expanded={visible} aria-controls={"km-panel-"+i}
+              onPointerEnter={e => {
+                if (e.pointerType !== "mouse" || !matchMedia("(hover: hover)").matches) return;
+                clearTimeout(timer.current);
+                active.current = e.currentTarget;
+                pinned.current = "";
+                setOpen(section.name);
+              }}
+              onFocus={()=>{ if (open && !visible) close(); }}
+              onClick={e => {
+                clearTimeout(timer.current);
+                if (visible && (pinned.current === section.name || e.detail === 0)) return close();
+                active.current = e.currentTarget;
+                pinned.current = section.name;
+                setOpen(section.name);
+              }}>{section.name}</button>
+            <div className="km-panel" id={"km-panel-"+i} hidden={!visible}
+              onPointerEnter={()=>clearTimeout(timer.current)}>
+              <div className="km-sheet"><Panel section={section}/></div>
+            </div>
+          </div>;
+        })}
+        <Link href="/pricing" onPointerEnter={close} onFocus={close}>Pricing</Link>
+      </nav>
+      <div className="km-actions" onPointerEnter={close} onFocus={close}>
+        <a href={appUrl("/signin")}>Log in</a>
+        <a href={appUrl("/signup")} className="km-join">Sign up free</a>
+        <button type="button" aria-label="Open menu" aria-controls="km-menu" aria-haspopup="dialog"
+          onClick={()=>{setExpanded("");dialog.current?.showModal();}}><Menu/></button>
       </div>
-      {open === "Products" && <nav id="nav-products" className="restored-nav-panel" aria-label="Products">
-        <div className="restored-product-links">{products.map(([label, href, description]) => <Link href={href} key={href} onClick={close}><strong>{label}</strong><span>{description}</span></Link>)}</div>
-        <div className="restored-nav-secondary"><span>More from Kompi</span><Link href="/free-qr-code-generator" onClick={close}>Free QR generator</Link><Link href="/qr-menus" onClick={close}>QR menus</Link><Link href="/chat" onClick={close}>Kompi Chat</Link><Link href="/kompi-suite" onClick={close}>Kompi Suite</Link></div>
-      </nav>}
-      {open === "Tools" && <nav id="nav-tools" className="restored-nav-panel" aria-label="Tools">
-        <div className="restored-nav-panel-heading"><div><strong>Your everyday toolkit.</strong><p>All your existing tools, in one place.</p></div><Link href="/tools" onClick={close}>Browse all tools</Link></div>
-        <div className="restored-tool-links">{TOOL_DEFINITIONS.filter(tool => tool.status === "available").map(tool => <Link href={tool.publicPath} key={tool.id} onClick={close}>{tool.name}</Link>)}</div>
-      </nav>}
-      {open === "Explore" && <nav id="nav-explore" className="restored-nav-panel restored-explore-panel" aria-label="Explore Kompi">
-        <div><p className="restored-nav-label">Resources</p>{resources.map(([label, href]) => <Link href={href} key={href} onClick={close}>{label}</Link>)}</div>
-        <div><p className="restored-nav-label">Made for you</p>{customers.map(([label, href]) => <Link href={href} key={href} onClick={close}>{label}</Link>)}</div>
-        <div><p className="restored-nav-label">QR code guides</p>{[["Dynamic QR codes", "/qr-code/dynamic"], ["Static QR codes", "/qr-code/static"], ["QR codes with a logo", "/qr-code/with-logo"], ["Restaurant QR codes", "/qr-code/for-restaurant"], ["Email QR codes", "/qr-code/email"]].map(([label, href]) => <Link href={href} key={href} onClick={close}>{label}</Link>)}</div>
-      </nav>}
-      {open === "mobile" && <nav id="nav-mobile" className="restored-mobile-panel" aria-label="Mobile navigation">
-        {products.map(([label, href]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}
-        <Link href="/pricing" onClick={close}>Pricing</Link>
-        <details><summary>Tools<ChevronDown size={16}/></summary>{TOOL_DEFINITIONS.filter(tool => tool.status === "available").map(tool => <Link key={tool.id} href={tool.publicPath} onClick={close}>{tool.name}</Link>)}<Link href="/tools" onClick={close}>Browse all tools</Link></details>
-        <details><summary>Explore<ChevronDown size={16}/></summary>{[...resources, ...customers, ["QR menus", "/qr-menus"], ["Kompi Chat", "/chat"]].map(([label, href]) => <Link key={href} href={href} onClick={close}>{label}</Link>)}</details>
-        <a href={appUrl("/signin")}>Sign in</a>
-      </nav>}
-    </header>
-  );
+    </div>
+    <dialog ref={dialog} id="km-menu" className="km-dialog" aria-label="Site menu" onClick={e=>{
+      if (e.target===e.currentTarget && e.clientY>e.currentTarget.getBoundingClientRect().bottom) dialog.current?.close();
+    }}>
+      <div className="km-top"><Brand home={home}/><button aria-label="Close menu" type="button" onClick={()=>dialog.current?.close()}><X/></button></div>
+      <nav aria-label="Mobile">
+        {sections.map((section,i) => {
+          const visible = section.name === expanded;
+          return <div key={section.name}>
+            <button type="button" className="km-toggle" aria-controls={"km-mobile-"+i} aria-expanded={visible}
+              onClick={e=>{
+                setExpanded(visible ? "" : section.name);
+                const target=e.currentTarget;
+                requestAnimationFrame(()=>{if (target.getBoundingClientRect().top<80) target.scrollIntoView({block:"start",behavior:"instant"});});
+              }}>{section.name}<ChevronDown size={21}/></button>
+            <div hidden={!visible} id={"km-mobile-"+i}><Panel section={section} mobile/></div>
+          </div>;
+        })}
+        <Link href="/pricing" className="km-toggle">Pricing <ArrowUpRight size={21}/></Link>
+      </nav>
+      <div className="km-account"><a href={appUrl("/signin")}>Log in</a><a className="km-join" href={appUrl("/signup")}>Sign up free</a></div>
+    </dialog>
+  </header>;
 }

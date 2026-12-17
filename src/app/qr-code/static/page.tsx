@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FooterCTA } from "@/components/footer-cta";
 
 export const metadata: Metadata = {
-  title: "Static QR Codes | Free Static QR Code Generator | Kompi",
+  title: "Static QR Codes | Free Static QR Code Generator",
   description:
     "Create static QR codes for links, Wi-Fi, contact details and more. Simple, free QR codes that never expire as long as the destination stays live.",
   alternates: {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FooterCTA } from "@/components/footer-cta";
 
 export const metadata: Metadata = {
-  title: "QR Codes for Restaurants | Free Menu QR Code Generator | Kompi",
+  title: "QR Codes for Restaurants | Free Menu QR Code Generator",
   description:
     "Create QR codes for restaurant menus, tables and takeaway packaging. Link guests to up-to-date menus and specials without reprinting.",
   alternates: {
@@ -127,10 +127,10 @@ export default function RestaurantQrCodesPage() {
                 Create a free menu QR code
               </Link>
               <Link
-                href="/qr-menus"
+                href="/blog/qr-code-ideas-for-restaurants"
                 className="text-[12px] font-medium text-neutral-800 underline-offset-4 hover:underline"
               >
-                Explore Kompi QR menus →
+                Compare restaurant QR placements →
               </Link>
             </div>
           </section>

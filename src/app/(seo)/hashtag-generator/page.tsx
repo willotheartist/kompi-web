@@ -67,7 +67,7 @@ const LSI_KEYWORDS: string[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Hashtag Generator (Free) – Instagram, TikTok & YouTube Hashtags | Kompi",
+  title: "Hashtag Generator (Free) – Instagram, TikTok & YouTube Hashtags",
   description:
     "Generate high-performing hashtags in seconds. Kompi’s free hashtag generator helps you find trending + niche hashtags for Instagram, TikTok, and YouTube—plus practical tips to grow reach.",
   keywords: LSI_KEYWORDS,
@@ -325,7 +325,7 @@ function HashtagHeroBand() {
 
           <p className="text-lg md:text-xl leading-relaxed text-neutral-900/80 max-w-xl">
             Generate relevant hashtag ideas in seconds — then build a clean set that matches intent (not spam). Pair your posts with{" "}
-            <Link href="/links" className="underline underline-offset-4 decoration-black/20 hover:decoration-black/60">
+            <Link href="/features/url-shortener" className="underline underline-offset-4 decoration-black/20 hover:decoration-black/60">
               Kompi Links
             </Link>{" "}
             +{" "}
@@ -405,7 +405,7 @@ function HashtagToolBand() {
           description={
             <>
               Use the generator below, copy your best set, then post with intent. Track outcomes with{" "}
-              <Link href="/links" className="underline underline-offset-4 decoration-white/30 hover:decoration-white/80">
+              <Link href="/features/url-shortener" className="underline underline-offset-4 decoration-white/30 hover:decoration-white/80">
                 Links
               </Link>{" "}
               +{" "}
@@ -451,7 +451,7 @@ function HashtagToolBand() {
                   <p className="text-xl font-bold text-[#0B0F1A]">Track outcomes</p>
                   <p className="text-base text-neutral-700">
                     Use{" "}
-                    <Link href="/links" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                    <Link href="/features/url-shortener" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                       trackable links
                     </Link>{" "}
                     and{" "}
@@ -503,7 +503,7 @@ function HashtagShareBand() {
             </Link>
 
             <Link
-              href="/links"
+              href="/features/url-shortener"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-7 py-3 text-sm font-semibold text-white hover:bg-white/10"
             >
               <Link2 className="h-4 w-4" />
@@ -568,7 +568,7 @@ function HashtagAnalyzeBand() {
               Build UTMs
             </Link>
             <Link
-              href="/links"
+              href="/features/url-shortener"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-neutral-950 ring-1 ring-black/10 hover:bg-white/80"
             >
               <ArrowUpRight className="h-4 w-4" />
@@ -718,7 +718,7 @@ function HashtagGuideBand() {
             <>
               Think of hashtags like shelves. Put your post on the right shelf (intent + niche), and the right people can find it.
               Connect discovery to outcomes using{" "}
-              <Link href="/links" className="underline underline-offset-4 decoration-black/20 hover:decoration-black/60">
+              <Link href="/features/url-shortener" className="underline underline-offset-4 decoration-black/20 hover:decoration-black/60">
                 Links
               </Link>{" "}
               +{" "}
@@ -745,7 +745,7 @@ function HashtagGuideBand() {
                   <Wand2 className="h-4 w-4" />
                   Generate a set
                 </Link>
-                <Link href="/links" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-950 ring-1 ring-black/10 hover:bg-white/80">
+                <Link href="/features/url-shortener" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-950 ring-1 ring-black/10 hover:bg-white/80">
                   <ArrowUpRight className="h-4 w-4" />
                   Add a destination link
                 </Link>
@@ -861,7 +861,7 @@ function PackCard({ pack }: { pack: HashtagPack }) {
           Generate similar
         </a>
         <Link
-          href="/links"
+          href="/features/url-shortener"
           className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-neutral-950 ring-1 ring-black/10 hover:bg-white/80"
         >
           <ArrowUpRight className="h-4 w-4" />
@@ -996,7 +996,7 @@ function HashtagTestimonialsBand() {
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/links" className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-semibold text-white hover:bg-black">
+                <Link href="/features/url-shortener" className="inline-flex items-center gap-2 rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-semibold text-white hover:bg-black">
                   <ArrowUpRight className="h-4 w-4" />
                   Build a link hub
                 </Link>
@@ -1044,7 +1044,7 @@ function HashtagFaqBand() {
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-3 text-sm font-semibold text-neutral-950 hover:bg-white/90"
           >
             <ArrowUpRight className="h-4 w-4" />
@@ -1136,13 +1136,13 @@ function TrustTile(props: { icon: LucideIcon; title: string; body: string }) {
 
 function HashtagRelatedLinksBand() {
   const links = [
-    { href: "/links", label: "Kompi Links" },
+    { href: "/features/url-shortener", label: "Kompi Links" },
     { href: "/tools/utm-builder", label: "UTM Builder" },
     { href: "/qr-code-generator", label: "QR Code Generator" },
     { href: "/qr-code/with-logo", label: "QR Code With Logo" },
-    { href: "/qr-menus", label: "QR Menus" },
-    { href: "/k-cards", label: "K-Cards" },
-    { href: "/kr-codes", label: "KR Codes" },
+    { href: "/qr-code/for-restaurant", label: "QR Menus" },
+    { href: "/features/kompi-cards", label: "K-Cards" },
+    { href: "/free-qr-code-generator", label: "KR Codes" },
   ];
 
   return (
@@ -1187,7 +1187,7 @@ function HashtagRelatedLinksBand() {
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
-                  href="/links"
+                  href="/features/url-shortener"
                   className="inline-flex items-center justify-center rounded-full bg-neutral-950 text-white px-6 py-3 text-sm font-semibold hover:bg-black"
                 >
                   Build a trackable link hub

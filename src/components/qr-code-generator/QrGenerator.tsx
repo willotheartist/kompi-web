@@ -81,7 +81,7 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
-export function QrGenerator() {
+export function QrGenerator({headingAs: Heading = "h1"}: {headingAs?: "h1"|"h2"} = {}) {
   const [activeType, setActiveType] = useState<QrType>("url");
 
   // Content
@@ -457,7 +457,7 @@ export function QrGenerator() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
             Free QR code generator
           </p>
-          <h1
+          <Heading
             className="text-[28px] font-semibold tracking-tight text-slate-950 sm:text-[32px]"
             style={{ letterSpacing: "-0.04em" }}
           >
@@ -465,7 +465,7 @@ export function QrGenerator() {
             <br />
             that just{" "}
             <span className="wf-serif-accent italic">work.</span>
-          </h1>
+          </Heading>
           <p className="max-w-2xl text-sm leading-tight text-slate-600">
             Paste a link or add content, style the QR card to match your brand,
             then download a sharp PNG that&apos;s ready for menus, flyers,

@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 
 const SITE_NAME = "Kompi";
-const SITE_URL = "https://kompi.ai";
+const SITE_URL = "https://kompi.app";
 const SLUG = "/creator-tools";
 const CANONICAL_URL = `${SITE_URL}${SLUG}`;
 const SEO_VIDEO_SRC = "/seo/creator-tools.mp4";
@@ -73,7 +73,7 @@ const FAQS: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Creator Tools | Free Tools for Creators, Brands & Small Businesses | Kompi",
+  title: "Creator Tools | Free Tools for Creators, Brands & Small Businesses",
   description:
     "Discover Kompi creator tools: QR code generators, link hubs, QR menus, KR Codes, and fast utility tools for content, campaigns, and growth tracking.",
   keywords: [
@@ -366,7 +366,7 @@ function HeroSection() {
               Explore tools
             </a>
             <Link
-              href="/k-cards"
+              href="/features/kompi-cards"
               className="inline-flex items-center justify-center rounded-2xl border border-neutral-200 bg-white px-6 py-3 text-sm font-semibold text-neutral-900 shadow-sm transition hover:bg-neutral-50"
             >
               Start with a destination (K Cards)
@@ -382,11 +382,11 @@ function HeroSection() {
                 </span>
                 <span>
                   Build a destination with{" "}
-                  <Link href="/k-cards" className="font-medium text-neutral-900">
+                  <Link href="/features/kompi-cards" className="font-medium text-neutral-900">
                     K Cards
                   </Link>{" "}
                   or{" "}
-                  <Link href="/links" className="font-medium text-neutral-900">
+                  <Link href="/features/url-shortener" className="font-medium text-neutral-900">
                     Links
                   </Link>
                   .
@@ -461,7 +461,7 @@ function ToolDirectorySection() {
             <BigToolCard
               title="Explore KR Codes"
               desc="A brand-forward, structured code system for repeatable campaign assets and consistent design language."
-              href="/kr-codes"
+              href="/free-qr-code-generator"
               cta="Explore KR Codes"
               badge="System"
               color="blue"
@@ -479,7 +479,7 @@ function ToolDirectorySection() {
             <BigToolCard
               title="QR Menus"
               desc="Publish mobile-friendly menus you can update anytime—perfect for cafes, bars, and venues."
-              href="/qr-menus"
+              href="/qr-code/for-restaurant"
               cta="Build a QR menu"
               badge="Hospitality"
               color="mint"
@@ -488,7 +488,7 @@ function ToolDirectorySection() {
             <BigToolCard
               title="K Cards"
               desc="A creator profile + link-in-bio hub. One destination you can keep reusing."
-              href="/k-cards"
+              href="/features/kompi-cards"
               cta="Create a K Card"
               badge="Creator"
               color="pink"
@@ -497,7 +497,7 @@ function ToolDirectorySection() {
             <BigToolCard
               title="Kompi Links"
               desc="Organize destinations, route campaigns, and keep your share layer clean and flexible."
-              href="/links"
+              href="/features/url-shortener"
               cta="Manage links"
               badge="Growth"
               color="orange"
@@ -524,7 +524,7 @@ function ToolDirectorySection() {
             <BigToolCard
               title="Track Offers"
               desc="Turn promos into measurable campaigns with UTMs + Links, then drive scans via QR."
-              href="/links"
+              href="/features/url-shortener"
               cta="Start workflow"
               badge="Best combo"
               color="blue"
@@ -543,7 +543,7 @@ function ToolDirectorySection() {
                 </p>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Link
-                    href="/k-cards"
+                    href="/features/kompi-cards"
                     className="inline-flex items-center justify-center rounded-2xl bg-neutral-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-neutral-800"
                   >
                     Start with K Cards
@@ -616,11 +616,11 @@ function VideoSection() {
             <p className="mt-2 text-sm font-semibold text-neutral-900">Build your destination</p>
             <p className="mt-1 text-sm text-neutral-600">
               Start with{" "}
-              <Link href="/k-cards" className="font-medium text-neutral-900">
+              <Link href="/features/kompi-cards" className="font-medium text-neutral-900">
                 K Cards
               </Link>{" "}
               or{" "}
-              <Link href="/links" className="font-medium text-neutral-900">
+              <Link href="/features/url-shortener" className="font-medium text-neutral-900">
                 Links
               </Link>
               .
@@ -685,14 +685,14 @@ function LongFormArticleSection() {
         <ul>
           <li>
             Use{" "}
-            <Link href="/k-cards" className="font-medium text-neutral-900">
+            <Link href="/features/kompi-cards" className="font-medium text-neutral-900">
               K Cards
             </Link>{" "}
             when you want a clean link-in-bio hub, creator profile, or single shareable page.
           </li>
           <li>
             Use{" "}
-            <Link href="/links" className="font-medium text-neutral-900">
+            <Link href="/features/url-shortener" className="font-medium text-neutral-900">
               Kompi Links
             </Link>{" "}
             when you want routing, organization, and flexible campaign destinations.
@@ -729,7 +729,7 @@ function LongFormArticleSection() {
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <Link
-              href="/k-cards"
+              href="/features/kompi-cards"
               className="inline-flex items-center justify-center rounded-2xl bg-neutral-900 px-5 py-3 text-sm font-semibold text-white hover:bg-neutral-800"
             >
               Create a K Card
@@ -758,25 +758,25 @@ function UseCasesSection() {
     {
       title: "Creators & influencers",
       points: ["Link-in-bio that stays updated", "QR codes for posters and merch", "UTM tracking for campaigns"],
-      primaryLink: { href: "/k-cards", label: "Use K Cards" },
+      primaryLink: { href: "/features/kompi-cards", label: "Use K Cards" },
       secondaryLink: { href: "/qr-code/with-logo", label: "QR with logo" },
     },
     {
       title: "Small businesses",
       points: ["QR codes for offers and reviews", "Links for promotions & routing", "Brand consistency across materials"],
-      primaryLink: { href: "/links", label: "Use Links" },
+      primaryLink: { href: "/features/url-shortener", label: "Use Links" },
       secondaryLink: { href: "/qr-code-generator", label: "QR generator" },
     },
     {
       title: "Restaurants & cafes",
       points: ["Mobile-friendly menus", "Update without reprinting", "Measure placement performance"],
-      primaryLink: { href: "/qr-menus", label: "Build QR menus" },
+      primaryLink: { href: "/qr-code/for-restaurant", label: "Build QR menus" },
       secondaryLink: { href: "/tools/utm-builder", label: "Track with UTMs" },
     },
     {
       title: "Brands & teams",
       points: ["Repeatable campaign assets", "Structured code systems", "Consistent design language"],
-      primaryLink: { href: "/kr-codes", label: "Explore KR Codes" },
+      primaryLink: { href: "/free-qr-code-generator", label: "Explore KR Codes" },
       secondaryLink: { href: "/qr-code/with-logo", label: "Brand your QR" },
     },
   ];
@@ -889,7 +889,7 @@ function ComparisonSection() {
           <h3 className="text-lg font-semibold text-neutral-900">If you’re starting today</h3>
           <p className="mt-2 text-sm leading-relaxed text-neutral-600">
             Create a destination with{" "}
-            <Link href="/k-cards" className="font-medium text-neutral-900">
+            <Link href="/features/kompi-cards" className="font-medium text-neutral-900">
               K Cards
             </Link>{" "}
             and drive traffic via{" "}
@@ -907,7 +907,7 @@ function ComparisonSection() {
               UTM Builder
             </Link>{" "}
             and manage destinations via{" "}
-            <Link href="/links" className="font-medium text-neutral-900">
+            <Link href="/features/url-shortener" className="font-medium text-neutral-900">
               Links
             </Link>
             .
@@ -976,12 +976,12 @@ function TrustSection() {
 
 function RelatedLinksSection() {
   const links = [
-    { href: "/k-cards", title: "K Cards", desc: "A creator profile and link-in-bio hub you can share everywhere.", icon: <IdCard className="h-5 w-5" /> },
-    { href: "/links", title: "Kompi Links", desc: "Organize destinations and route campaigns with clarity.", icon: <Link2 className="h-5 w-5" /> },
+    { href: "/features/kompi-cards", title: "K Cards", desc: "A creator profile and link-in-bio hub you can share everywhere.", icon: <IdCard className="h-5 w-5" /> },
+    { href: "/features/url-shortener", title: "Kompi Links", desc: "Organize destinations and route campaigns with clarity.", icon: <Link2 className="h-5 w-5" /> },
     { href: "/qr-code-generator", title: "QR Code Generator", desc: "Drive offline conversions and make scanning effortless.", icon: <QrCode className="h-5 w-5" /> },
     { href: "/qr-code/with-logo", title: "QR Code With Logo", desc: "Brand your QR assets and improve scan trust.", icon: <Sparkles className="h-5 w-5" /> },
-    { href: "/qr-menus", title: "QR Menus", desc: "Publish editable menus for restaurants and venues.", icon: <UtensilsCrossed className="h-5 w-5" /> },
-    { href: "/kr-codes", title: "KR Codes", desc: "A brand-forward structured code system for campaigns.", icon: <Boxes className="h-5 w-5" /> },
+    { href: "/qr-code/for-restaurant", title: "QR Menus", desc: "Publish editable menus for restaurants and venues.", icon: <UtensilsCrossed className="h-5 w-5" /> },
+    { href: "/free-qr-code-generator", title: "KR Codes", desc: "A brand-forward structured code system for campaigns.", icon: <Boxes className="h-5 w-5" /> },
     { href: "/tools/utm-builder", title: "UTM Builder", desc: "Add consistent tracking to campaigns and QR placements.", icon: <BarChart3 className="h-5 w-5" /> },
   ];
 
@@ -1022,7 +1022,7 @@ function RelatedLinksSection() {
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-neutral-600 md:text-base">
           If you want a simple, repeatable workflow: create a destination with{" "}
-          <Link href="/k-cards" className="font-medium text-neutral-900">
+          <Link href="/features/kompi-cards" className="font-medium text-neutral-900">
             K Cards
           </Link>
           , track with{" "}
@@ -1037,7 +1037,7 @@ function RelatedLinksSection() {
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <Link
-            href="/k-cards"
+            href="/features/kompi-cards"
             className="inline-flex items-center justify-center rounded-2xl bg-neutral-900 px-5 py-3 text-sm font-semibold text-white hover:bg-neutral-800"
           >
             Start with K Cards
@@ -1181,7 +1181,7 @@ export default function Page() {
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <Link
-                    href="/k-cards"
+                    href="/features/kompi-cards"
                     className="inline-flex items-center justify-center rounded-2xl bg-neutral-900 px-5 py-3 text-sm font-semibold text-white hover:bg-neutral-800"
                   >
                     Create a K Card

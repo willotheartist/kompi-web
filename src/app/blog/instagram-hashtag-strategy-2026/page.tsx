@@ -7,7 +7,7 @@ import Script from "next/script";
 
 import { FooterCTA } from "@/components/footer-cta";
 
-const SITE_URL = "https://kompi.io";
+const SITE_URL = "https://kompi.app";
 const SLUG = "instagram-hashtag-strategy-2026";
 const CANONICAL_URL = `${SITE_URL}/blog/${SLUG}`;
 const OG_IMAGE = `${SITE_URL}/og/${SLUG}.png`;
@@ -35,7 +35,7 @@ const KEYWORDS: string[] = [
 ];
 
 export const metadata: Metadata = {
-  title: `${TITLE} | Kompi Blog`,
+  title: `${TITLE}`,
   description: DESCRIPTION,
   keywords: KEYWORDS,
   alternates: {
@@ -158,7 +158,7 @@ export default function Page() {
                 UTMs
               </Link>{" "}
               and{" "}
-              <Link href="/links" className="underline underline-offset-4">
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
                 trackable links
               </Link>
               .
@@ -194,7 +194,7 @@ export default function Page() {
                 </p>
                 <div className="flex flex-wrap gap-2 pt-2">
                   <PillLink href="/hashtag-generator" label="Hashtag Generator" />
-                  <PillLink href="/links" label="Kompi Links" />
+                  <PillLink href="/features/url-shortener" label="Kompi Links" />
                   <PillLink href="/tools/utm-builder" label="UTM Builder" />
                   <PillLink href="/qr-code-generator" label="QR Code Generator" />
                 </div>
@@ -371,7 +371,7 @@ function ArticleBody() {
               Generate hashtags from a topic
             </Link>
             <Link
-              href="/links"
+              href="/features/url-shortener"
               className="inline-flex items-center justify-center rounded-2xl bg-white border border-neutral-200 px-5 py-3 font-medium hover:bg-neutral-100 transition"
             >
               Set up a tracked link hub
@@ -497,7 +497,7 @@ function ArticleBody() {
               <Dot />
               <span>
                 Link clicks (business metric) — track with{" "}
-                <Link href="/links" className="underline underline-offset-4">
+                <Link href="/features/url-shortener" className="underline underline-offset-4">
                   Kompi Links
                 </Link>{" "}
                 and{" "}
@@ -567,7 +567,7 @@ function ArticleBody() {
             <StepNumber n={5} />
             <div>
               Track clicks using{" "}
-              <Link href="/links" className="underline underline-offset-4">
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
                 Kompi Links
               </Link>{" "}
               +{" "}
@@ -595,7 +595,7 @@ function ArticleBody() {
             Open Hashtag Generator
           </Link>
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-white border border-neutral-200 px-5 py-3 font-medium hover:bg-neutral-100 transition"
           >
             Create a trackable link hub
@@ -631,13 +631,13 @@ function CalloutTrackSection() {
           description={
             <>
               Create a clean link hub or short link using{" "}
-              <Link href="/links" className="underline underline-offset-4">
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
                 Kompi Links
               </Link>
               .
             </>
           }
-          href="/links"
+          href="/features/url-shortener"
           cta="Open Links"
         />
         <ActionCard
@@ -678,19 +678,19 @@ function CalloutTrackSection() {
 
       <div className="flex flex-wrap gap-3">
         <Link
-          href="/kr-codes"
+          href="/free-qr-code-generator"
           className="rounded-2xl bg-neutral-50 border border-neutral-200 px-4 py-2 font-medium hover:bg-neutral-100 transition"
         >
           Explore KR Codes
         </Link>
         <Link
-          href="/qr-menus"
+          href="/qr-code/for-restaurant"
           className="rounded-2xl bg-neutral-50 border border-neutral-200 px-4 py-2 font-medium hover:bg-neutral-100 transition"
         >
           Build QR Menus
         </Link>
         <Link
-          href="/k-cards"
+          href="/features/kompi-cards"
           className="rounded-2xl bg-neutral-50 border border-neutral-200 px-4 py-2 font-medium hover:bg-neutral-100 transition"
         >
           Create K-Cards
@@ -708,13 +708,13 @@ function RelatedPostsSection() {
       desc: "Common pitfalls and the simplest fixes for better relevance and distribution.",
     },
     {
-      title: "How Many Hashtags Should You Use on Reels vs Carousels in 2026?",
-      href: "/blog/how-many-hashtags-instagram-2026",
-      desc: "A practical range and how to tailor your count by content type.",
+      title: "Create hashtag sets for Instagram",
+      href: "/tools/hashtag-generator",
+      desc: "Generate a shortlist of tags and choose the ones that describe your post.",
     },
     {
       title: "How to Track Instagram Post Performance with UTMs (So You Stop Guessing)",
-      href: "/blog/track-instagram-utm-links",
+      href: "/blog/utm-builder-instagram",
       desc: "Turn posts into measurable campaigns using UTMs + short links.",
     },
   ];
@@ -752,7 +752,7 @@ function RelatedPostsSection() {
           </Link>{" "}
           to get ideas, then curate with the Broad + Niche + Intent + Branded
           structure. When you’re ready to measure outcomes, start with{" "}
-          <Link href="/links" className="underline underline-offset-4">
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
             Links
           </Link>{" "}
           and{" "}
@@ -770,7 +770,7 @@ function RelatedPostsSection() {
             Open Hashtag Generator
           </Link>
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-white border border-neutral-200 px-5 py-3 font-medium hover:bg-neutral-100 transition"
           >
             Create tracked links

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FooterCTA } from "@/components/footer-cta";
 
 export const metadata: Metadata = {
-  title: "QR Codes with Logo | Branded QR Code Generator | Kompi",
+  title: "QR Codes with Logo | Branded QR Code Generator",
   description:
     "Create QR codes with your logo in the middle. Use brand colours, rounded dots and borders while keeping every QR fast and reliable to scan.",
   alternates: {

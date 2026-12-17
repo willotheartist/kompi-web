@@ -7,7 +7,7 @@ import Script from "next/script";
 
 import { FooterCTA } from "@/components/footer-cta";
 
-const SITE_URL = "https://kompi.io";
+const SITE_URL = "https://kompi.app";
 const SLUG = "qr-code-generator-that-people-actually-scan";
 const CANONICAL_URL = `${SITE_URL}/blog/${SLUG}`;
 const OG_IMAGE = `${SITE_URL}/og/${SLUG}.png`;
@@ -40,7 +40,7 @@ const KEYWORDS: string[] = [
 ];
 
 export const metadata: Metadata = {
-  title: `${TITLE} | Kompi Blog`,
+  title: `${TITLE}`,
   description: DESCRIPTION,
   keywords: KEYWORDS,
   alternates: { canonical: CANONICAL_URL },
@@ -299,7 +299,7 @@ function HeroSection(props: { published: string }) {
             Create a QR code with logo
           </Link>
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-white border border-neutral-200 px-5 py-3 font-medium hover:bg-neutral-100 transition"
           >
             Build a trackable destination
@@ -312,7 +312,7 @@ function HeroSection(props: { published: string }) {
             description={
               <>
                 QR →{" "}
-                <Link href="/links" className="underline underline-offset-4">
+                <Link href="/features/url-shortener" className="underline underline-offset-4">
                   link hub
                 </Link>{" "}
                 → action (so you can update without reprinting).
@@ -324,7 +324,7 @@ function HeroSection(props: { published: string }) {
             description={
               <>
                 Use{" "}
-                <Link href="/qr-menus" className="underline underline-offset-4">
+                <Link href="/qr-code/for-restaurant" className="underline underline-offset-4">
                   QR Menus
                 </Link>{" "}
                 for fast, table-friendly scanning.
@@ -420,7 +420,7 @@ function QuickAnswerSection() {
           <li>5) Place it where scanning feels natural (waiting moments).</li>
           <li>
             6) Track outcomes using{" "}
-            <Link href="/links" className="underline underline-offset-4">
+            <Link href="/features/url-shortener" className="underline underline-offset-4">
               Links
             </Link>{" "}
             +{" "}
@@ -528,7 +528,7 @@ function MakePeopleWantToScanSection() {
         <p className="text-neutral-700 leading-relaxed">
           If multiple actions are possible, don’t cram them into one destination page.
           Use a mini hub that presents 2–5 clear options. Build that destination with{" "}
-          <Link href="/links" className="underline underline-offset-4">
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
             Kompi Links
           </Link>{" "}
           and update it anytime without changing the printed QR.
@@ -536,7 +536,7 @@ function MakePeopleWantToScanSection() {
 
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-black text-white px-5 py-3 font-medium hover:opacity-90 transition"
           >
             Create a link hub
@@ -626,7 +626,7 @@ function SizeAndPrintSection() {
             Generate a print-ready QR
           </Link>
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-white border border-neutral-200 px-5 py-3 font-medium hover:bg-neutral-100 transition"
           >
             Create destination link
@@ -660,7 +660,7 @@ function PlacementSection() {
             UTMs
           </Link>{" "}
           so “Poster A” and “Poster B” don’t get lumped together in analytics. Then send every UTM URL through{" "}
-          <Link href="/links" className="underline underline-offset-4">
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
             Links
           </Link>{" "}
           for a clean destination.
@@ -684,19 +684,19 @@ function DestinationsSection() {
           <ul className="space-y-2 text-neutral-700">
             <Bullet>
               A focused mini landing page / hub via{" "}
-              <Link href="/links" className="underline underline-offset-4">
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
                 /links
               </Link>
             </Bullet>
             <Bullet>
               A restaurant menu via{" "}
-              <Link href="/qr-menus" className="underline underline-offset-4">
+              <Link href="/qr-code/for-restaurant" className="underline underline-offset-4">
                 /qr-menus
               </Link>
             </Bullet>
             <Bullet>
               A contact card via{" "}
-              <Link href="/k-cards" className="underline underline-offset-4">
+              <Link href="/features/kompi-cards" className="underline underline-offset-4">
                 /k-cards
               </Link>
             </Bullet>
@@ -731,7 +731,7 @@ function TrackingSection() {
           <ol className="space-y-2 text-neutral-700">
             <li>
               1) Create the destination link or hub in{" "}
-              <Link href="/links" className="underline underline-offset-4">
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
                 Links
               </Link>
               .
@@ -780,7 +780,7 @@ function UseCasesSection() {
           title="Restaurants & cafes"
           desc="Menu, ordering, Wi-Fi, loyalty, reviews."
           hrefs={[
-            { href: "/qr-menus", label: "QR Menus" },
+            { href: "/qr-code/for-restaurant", label: "QR Menus" },
             { href: "/qr-code/with-logo", label: "QR with logo" },
           ]}
           bullets={[
@@ -794,8 +794,8 @@ function UseCasesSection() {
           title="Networking & sales"
           desc="Contact card, calendar link, portfolio, pricing."
           hrefs={[
-            { href: "/k-cards", label: "K-Cards" },
-            { href: "/links", label: "Links" },
+            { href: "/features/kompi-cards", label: "K-Cards" },
+            { href: "/features/url-shortener", label: "Links" },
           ]}
           bullets={[
             "Send to a contact card + next actions",
@@ -808,7 +808,7 @@ function UseCasesSection() {
           title="Events & pop-ups"
           desc="Check-in, schedule, signups, lead capture."
           hrefs={[
-            { href: "/links", label: "Link hub" },
+            { href: "/features/url-shortener", label: "Link hub" },
             { href: "/tools/utm-builder", label: "UTM Builder" },
           ]}
           bullets={[
@@ -837,14 +837,14 @@ function UseCasesSection() {
         <h3 className="text-2xl font-semibold">Want a modern QR experience?</h3>
         <p className="text-neutral-700 leading-relaxed">
           Explore{" "}
-          <Link href="/kr-codes" className="underline underline-offset-4">
+          <Link href="/free-qr-code-generator" className="underline underline-offset-4">
             KR Codes
           </Link>{" "}
           for more branded, modern QR-style experiences that feel premium and trustworthy.
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href="/kr-codes"
+            href="/free-qr-code-generator"
             className="inline-flex items-center justify-center rounded-2xl bg-black text-white px-5 py-3 font-medium hover:opacity-90 transition"
           >
             Explore KR Codes
@@ -920,7 +920,7 @@ function ChecklistSection() {
             Generate your QR code
           </Link>
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-white border border-neutral-200 px-5 py-3 font-medium hover:bg-neutral-100 transition"
           >
             Create a destination hub
@@ -946,7 +946,7 @@ function FaqSection() {
         description={
           <>
             If you want the fastest “works everywhere” setup, build a destination in{" "}
-            <Link href="/links" className="underline underline-offset-4">
+            <Link href="/features/url-shortener" className="underline underline-offset-4">
               Links
             </Link>{" "}
             and track placements with{" "}
@@ -980,7 +980,7 @@ function RelatedLinksSection() {
       desc: "Add branding for trust and recognition at scan time.",
     },
     {
-      href: "/links",
+      href: "/features/url-shortener",
       title: "Links",
       desc: "Create trackable mini pages and link hubs for QR destinations.",
     },
@@ -990,12 +990,12 @@ function RelatedLinksSection() {
       desc: "Measure placements and campaigns with clean attribution.",
     },
     {
-      href: "/qr-menus",
+      href: "/qr-code/for-restaurant",
       title: "QR Menus",
       desc: "Mobile-first menus designed for fast table scanning.",
     },
     {
-      href: "/k-cards",
+      href: "/features/kompi-cards",
       title: "K-Cards",
       desc: "Digital business cards and mini landing pages for networking.",
     },
@@ -1029,17 +1029,17 @@ function RelatedLinksSection() {
 function RelatedPostsSection() {
   const related = [
     {
-      href: "/blog/static-vs-dynamic-qr-codes",
-      title: "Static vs Dynamic QR Codes: What’s the Difference?",
-      desc: "When to use each—and what marketers should choose by default.",
+      href: "/qr-code/dynamic",
+      title: "How editable QR codes work",
+      desc: "Decide when you need a changeable destination.",
     },
     {
-      href: "/blog/qr-code-size-and-placement-guide",
-      title: "QR Code Size & Placement Guide (Print Specs That Maximize Scans)",
-      desc: "A practical sizing guide for posters, tables, and packaging.",
+      href: "/blog/qr-codes",
+      title: "QR placement ideas by industry",
+      desc: "Compare positions and destinations before committing to a print run.",
     },
     {
-      href: "/blog/track-offline-marketing-with-qr-codes-and-utms",
+      href: "/blog/utm-builder-qr-codes",
       title: "How to Track Offline Marketing with QR Codes + UTMs",
       desc: "Attribute results by placement so you can scale what works.",
     },

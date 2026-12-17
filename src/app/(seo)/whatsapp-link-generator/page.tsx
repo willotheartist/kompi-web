@@ -95,7 +95,7 @@ const howToSteps: HowToStep[] = [
 
 export const metadata: Metadata = {
   title:
-    "Free WhatsApp Link Generator | Create Click-to-Chat Links & QR Codes | Kompi",
+    "Free WhatsApp Link Generator | Create Click-to-Chat Links & QR Codes",
   description:
     "Create WhatsApp click-to-chat links in seconds. Use Kompi’s free WhatsApp link generator to add pre-filled messages, tracking and QR codes for sites, bios, menus and campaigns.",
   keywords: [
@@ -280,7 +280,7 @@ function WhatsappToolSection() {
               </Link>{" "}
               and{" "}
               <Link
-                href="/links"
+                href="/features/url-shortener"
                 className="font-medium text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
               >
                 Kompi links
@@ -295,14 +295,14 @@ function WhatsappToolSection() {
             <p>
               Pair WhatsApp links with{" "}
               <Link
-                href="/k-cards"
+                href="/features/kompi-cards"
                 className="font-medium text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
               >
                 K-Cards
               </Link>{" "}
               and{" "}
               <Link
-                href="/qr-menus"
+                href="/qr-code/for-restaurant"
                 className="font-medium text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
               >
                 QR menus
@@ -434,7 +434,7 @@ function WhatsappLongFormArticleSection() {
             <li>
               <strong>Restaurants & cafés:</strong> Add a WhatsApp link to your{" "}
               <Link
-                href="/qr-menus"
+                href="/qr-code/for-restaurant"
                 className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
               >
                 QR menu
@@ -444,7 +444,7 @@ function WhatsappLongFormArticleSection() {
             <li>
               <strong>Creators & coaches:</strong> Use a WhatsApp link on your{" "}
               <Link
-                href="/k-cards"
+                href="/features/kompi-cards"
                 className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
               >
                 K-Card
@@ -522,7 +522,7 @@ function WhatsappLongFormArticleSection() {
             You end up with a short, clean link or QR code that fits wherever
             you need it — from your{" "}
             <Link
-              href="/links"
+              href="/features/url-shortener"
               className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
             >
               Kompi links
@@ -580,7 +580,7 @@ function WhatsappLongFormArticleSection() {
             <li>
               Wrap your WhatsApp URL with a{" "}
               <Link
-                href="/links"
+                href="/features/url-shortener"
                 className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
               >
                 Kompi short link
@@ -622,7 +622,7 @@ function WhatsappLongFormArticleSection() {
             <li>
               Add a WhatsApp button to your{" "}
               <Link
-                href="/k-cards"
+                href="/features/kompi-cards"
                 className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
               >
                 K-Card
@@ -632,7 +632,7 @@ function WhatsappLongFormArticleSection() {
             <li>
               Place a WhatsApp QR code next to contact sections on{" "}
               <Link
-                href="/qr-menus"
+                href="/qr-code/for-restaurant"
                 className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
               >
                 QR menus
@@ -642,7 +642,7 @@ function WhatsappLongFormArticleSection() {
             <li>
               Combine WhatsApp links with dynamic QR codes from{" "}
               <Link
-                href="/kr-codes"
+                href="/free-qr-code-generator"
                 className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
               >
                 Kompi KR Codes
@@ -695,7 +695,7 @@ function WhatsappUseCasesSection() {
               <p className="text-sm text-[#4b5563]">
                 Put “Chat on WhatsApp” links on{" "}
                 <Link
-                  href="/qr-menus"
+                  href="/qr-code/for-restaurant"
                   className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
                 >
                   QR menus
@@ -788,7 +788,7 @@ function WhatsappWhyKompiSection() {
             <p className="text-xs text-neutral-600 md:text-sm">
               Use WhatsApp links alongside QR codes,{" "}
               <Link
-                href="/links"
+                href="/features/url-shortener"
                 className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
               >
                 short links
@@ -1017,7 +1017,7 @@ function WhatsappRelatedLinksSection() {
         <ul className="grid gap-3 text-xs md:grid-cols-2 md:text-sm">
           <li>
             <Link
-              href="/links"
+              href="/features/url-shortener"
               className="inline-flex w-full items-center justify-between rounded-2xl border border-neutral-200 bg-white px-4 py-3 transition-colors hover:border-neutral-400"
             >
               <span>Kompi Links – branded short links</span>
@@ -1044,7 +1044,7 @@ function WhatsappRelatedLinksSection() {
           </li>
           <li>
             <Link
-              href="/k-cards"
+              href="/features/kompi-cards"
               className="inline-flex w-full items-center justify-between rounded-2xl border border-neutral-200 bg-white px-4 py-3 transition-colors hover:border-neutral-400"
             >
               <span>K-Cards – link-in-bio with WhatsApp</span>

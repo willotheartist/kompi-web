@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FooterCTA } from "@/components/footer-cta";
 
 export const metadata: Metadata = {
-  title: "Dynamic QR Codes | Editable QR Code Generator with Analytics | Kompi",
+  title: "Dynamic QR Codes | Editable QR Code Generator with Analytics",
   description:
     "Create dynamic QR codes you can edit later without reprinting. Point scans at Kompi short links to change destinations, add tracking and see analytics.",
   alternates: {

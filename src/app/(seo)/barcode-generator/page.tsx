@@ -319,7 +319,7 @@ function BarcodeToolSection() {
                 <p>
                   Use barcodes alongside{" "}
                   <Link
-                    href="/kr-codes"
+                    href="/free-qr-code-generator"
                     className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
                   >
                     KR Codes
@@ -332,7 +332,7 @@ function BarcodeToolSection() {
                 <p>
                   Pair offline materials with branded URLs via{" "}
                   <Link
-                    href="/links"
+                    href="/features/url-shortener"
                     className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700"
                   >
                     Kompi Links
@@ -802,7 +802,7 @@ function BarcodeComparisonSection() {
                   QR gen online
                 </Link>{" "}
                 and routes through{" "}
-                <Link href="/links" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                <Link href="/features/url-shortener" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                   Kompi Links
                 </Link>
                 .
@@ -940,8 +940,8 @@ function BarcodeRelatedLinksSection() {
   const links = [
     { href: "/qr-code-generator", label: "QR code generator" },
     { href: "/qr-code/with-logo", label: "QR code generator with logo" },
-    { href: "/links", label: "Kompi Links — branded short links" },
-    { href: "/k-cards", label: "Kompi Cards — digital business cards" },
+    { href: "/features/url-shortener", label: "Kompi Links — branded short links" },
+    { href: "/features/kompi-cards", label: "Kompi Cards — digital business cards" },
   ];
 
   return (

@@ -34,7 +34,14 @@ function buildUtmUrl(baseUrl: string, params: UtmParams): string {
   const normalised = normaliseBaseUrl(baseUrl);
   if (!normalised) return "";
 
-  const url = new URL(normalised);
+  if (/^[a-z][\w+.-]*:/i.test(baseUrl.trim()) && !/^https?:\/\//i.test(baseUrl.trim())) return "";
+  let url: URL;
+  try {
+    url = new URL(normalised);
+  } catch {
+    return "";
+  }
+  if (!url.hostname.includes(".") || url.username || url.password || url.hostname.endsWith(".")) return "";
 
   const insertParam = (key: string, value: string) => {
     if (!value.trim()) return;
@@ -59,8 +66,8 @@ export function UtmBuilder({ variant = "public" }: UtmBuilderProps) {
   const [utmContent, setUtmContent] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const hasAnyParam =
-    utmSource || utmMedium || utmCampaign || utmTerm || utmContent;
+  const hasAnyParam = Boolean(utmSource.trim() && utmMedium.trim());
+  const [failed, setFailed] = useState(false);
 
   const resultUrl = useMemo(
     () =>
@@ -76,15 +83,21 @@ export function UtmBuilder({ variant = "public" }: UtmBuilderProps) {
     [baseUrl, hasAnyParam, utmSource, utmMedium, utmCampaign, utmTerm, utmContent]
   );
 
-  function handleCopy() {
+  React.useEffect(() => {
+    setFailed(false);
+    setCopied(false);
+  }, [resultUrl]);
+
+  async function handleCopy() {
     if (!resultUrl) return;
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(resultUrl).catch(() => {
-        // ignore
-      });
+    try {
+      await navigator.clipboard.writeText(resultUrl);
+      setFailed(false);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setFailed(true);
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1600);
   }
 
   const wrapperPadding =
@@ -109,13 +122,13 @@ export function UtmBuilder({ variant = "public" }: UtmBuilderProps) {
               Base URL
             </label>
             <input
-              type="url"
+              type="url" aria-label="Base URL"
               value={baseUrl}
               onChange={(e) => setBaseUrl(e.target.value)}
               placeholder="https://example.com/landing-page"
               className="w-full border-0 border-b border-black/80 bg-transparent px-0 pb-1.5 text-[18px] font-normal tracking-tight outline-none placeholder:text-[rgba(156,163,175,1)] focus-visible:border-[rgba(129,140,248,1)]"
             />
-            <p className="text-xs text-[#8B8B8B]">
+            <p className="text-sm text-[#55585e]">
               Paste the page you want people to land on. We&apos;ll layer UTM
               parameters on top.
             </p>
@@ -123,7 +136,7 @@ export function UtmBuilder({ variant = "public" }: UtmBuilderProps) {
 
           {/* Quick presets */}
           <div className="space-y-3">
-            <p className="text-sm font-medium text-[#6B6B6B]">
+            <p className="text-sm font-medium text-[#54555b]">
               Quick presets
             </p>
             <div className="flex flex-wrap gap-2">
@@ -199,7 +212,7 @@ export function UtmBuilder({ variant = "public" }: UtmBuilderProps) {
 
           {/* CTA */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <p className="max-w-xs text-xs text-[#8B8B8B]">
+            <p className="max-w-xs text-sm text-[#55585e]">
               Add at least a <span className="font-medium">source</span> and{" "}
               <span className="font-medium">medium</span> to generate a clean
               tracking link.
@@ -223,25 +236,26 @@ export function UtmBuilder({ variant = "public" }: UtmBuilderProps) {
         {/* RIGHT – preview */}
         <div className="space-y-4">
           <div className="space-y-2">
-            <h3 className="text-sm font-medium tracking-tight text-[#111111]">
+            {failed && <p role="alert">Select the link below and copy it manually. Clipboard access is unavailable.</p>}
+            <p className="text-lg font-semibold tracking-tight text-[#111111]">
               Generated URL
-            </h3>
-            <div className="rounded-2xl border border-[#E4E4DE] bg-[#FBFBF8] px-3 py-3 text-xs">
+            </p>
+            <div className="rounded-2xl border border-[#E4E4DE] bg-[#FBFBF8] px-3 py-3 text-sm">
               {resultUrl ? (
                 <p className="break-all text-[#111827]">{resultUrl}</p>
               ) : (
-                <p className="text-[#9CA3AF]">
-                  Your full UTM link will appear here once you add details.
+                <p className="text-[#55585e]">
+                  {hasAnyParam && baseUrl.trim() ? "Enter a valid website address, such as https://example.com." : "Add a website address, source and medium to preview your link."}
                 </p>
               )}
             </div>
           </div>
 
           <div className="space-y-2">
-            <h4 className="text-xs font-semibold tracking-[0.18em] text-[#6B7280]">
+            <h4 className="text-sm font-semibold tracking-[0.18em] text-[#6B7280]">
               UTM PARAMETERS
             </h4>
-            <div className="rounded-2xl border border-[#E5E5E0] bg-[#F7F7F3] p-3 text-xs">
+            <div className="rounded-2xl border border-[#E5E5E0] bg-[#F7F7F3] p-3 text-sm">
               <ParamRow label="utm_source" value={utmSource} />
               <ParamRow label="utm_medium" value={utmMedium} />
               <ParamRow label="utm_campaign" value={utmCampaign} />
@@ -250,10 +264,8 @@ export function UtmBuilder({ variant = "public" }: UtmBuilderProps) {
             </div>
           </div>
 
-          <p className="text-[11px] text-[#8B8B8B]">
-            Paste this link into ads, bios, and emails. Kompi or your analytics
-            tool will classify traffic based on the UTM fields you&apos;ve
-            filled in.
+          <p className="text-sm text-[#55585e]">
+            Open a test link and check the final address after any redirects. Campaign labels are visible to anyone with the URL. Leave customer details out.
           </p>
         </div>
       </div>
@@ -270,18 +282,18 @@ function Field(props: {
 }) {
   return (
     <div className="space-y-1.5">
-      <label className="block text-xs font-medium text-[#111827]">
+      <label className="block text-sm font-medium text-[#111827]">
         {props.label}
       </label>
       <input
-        type="text"
-        value={props.value}
+        type="text" aria-label={props.label}
+        style={{fontSize:16}} value={props.value}
         onChange={(e) => props.onChange(e.target.value)}
         placeholder={props.placeholder}
-        className="w-full rounded-xl border border-[#E5E5E0] bg-white px-3 py-2 text-xs outline-none placeholder:text-[#9CA3AF] focus-visible:border-[rgba(129,140,248,1)]"
+        className="w-full rounded-xl border border-[#E5E5E0] bg-white px-3 py-2 text-sm outline-none placeholder:text-[#55585e] focus-visible:border-[rgba(129,140,248,1)]"
       />
       {props.helper && (
-        <p className="text-[11px] text-[#9CA3AF]">{props.helper}</p>
+        <p className="text-sm text-[#55585e]">{props.helper}</p>
       )}
     </div>
   );
@@ -290,9 +302,9 @@ function Field(props: {
 function ParamRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between border-b border-dashed border-[#E5E5E0] py-1 last:border-none">
-      <span className="font-mono text-[11px] text-[#6B7280]">{label}</span>
-      <span className="max-w-[60%] truncate text-[11px] text-[#111827]">
-        {value || <span className="text-[#D1D5DB]">– not set –</span>}
+      <span className="font-mono text-sm text-[#6B7280]">{label}</span>
+      <span className="max-w-[60%] truncate text-sm text-[#111827]">
+        {value || <span className="text-[#62636a]">– not set –</span>}
       </span>
     </div>
   );
@@ -309,7 +321,7 @@ function PresetPill({
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center justify-center rounded-full border border-[#E5E5E0] bg-[#F7F7F3] px-3 py-1.5 text-xs font-medium text-[#111827] hover:bg-black hover:text-white transition"
+      className="inline-flex items-center justify-center rounded-full border border-[#E5E5E0] bg-[#F7F7F3] px-3 py-1.5 text-sm font-medium text-[#111827] hover:bg-black hover:text-white transition"
     >
       {label}
     </button>

@@ -26,7 +26,7 @@ import { FooterCTA } from "@/components/footer-cta";
  */
 
 const SITE_NAME = "Kompi";
-const SITE_URL = "https://kompi.ai";
+const SITE_URL = "https://kompi.app";
 const SLUG_PATH = "/landing-page-creator";
 const CANONICAL_URL = `${SITE_URL}${SLUG_PATH}`;
 const SEO_VIDEO_SRC = "/seo/landing-page-creator.mp4";
@@ -273,7 +273,7 @@ function LandingPageCreatorHero() {
               Explore the workflow
             </a>
             <Link
-              href="/k-cards"
+              href="/features/kompi-cards"
               className="inline-flex items-center justify-center rounded-full border border-[#1E2330] bg-white px-8 py-3.5 text-sm font-semibold text-[#1E2330] shadow-sm hover:bg-[#F7F7F3]"
             >
               Create a K Card
@@ -346,13 +346,13 @@ function LandingPageCreatorMap() {
 
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               <ToolCard
-                href="/k-cards"
+                href="/features/kompi-cards"
                 badge="Destination"
                 title="K Cards"
                 desc="Create a focused landing page / link hub with one durable URL you keep updating."
               />
               <ToolCard
-                href="/links"
+                href="/features/url-shortener"
                 badge="Routing"
                 title="Kompi Links"
                 desc="Campaign-friendly routing and share pages for teams, partners, and multi-destination flows."
@@ -376,19 +376,19 @@ function LandingPageCreatorMap() {
                 desc="Boost scan trust with a logo while staying scan-friendly."
               />
               <ToolCard
-                href="/qr-menus"
+                href="/qr-code/for-restaurant"
                 badge="Hospitality"
                 title="QR Menus"
                 desc="Publish mobile-first menus you can update anytime — ideal for table tents and windows."
               />
               <ToolCard
-                href="/kr-codes"
+                href="/free-qr-code-generator"
                 badge="System"
                 title="KR Codes"
                 desc="A brand-forward, structured code system for consistent campaign assets."
               />
               <ToolCard
-                href="/k-cards"
+                href="/features/kompi-cards"
                 badge="Recommended"
                 title="Fastest landing page setup"
                 desc="K Cards → UTMs → QR. Simple, repeatable, measurable."
@@ -506,7 +506,7 @@ function LandingPageCreatorVideo() {
               <h3 className="text-lg font-semibold text-[#0B0F1A]">Build the destination</h3>
               <p className="text-sm text-neutral-600 leading-relaxed">
                 Publish a focused landing page with{" "}
-                <Link href="/k-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                <Link href="/features/kompi-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                   K Cards
                 </Link>
                 .
@@ -598,11 +598,11 @@ function LandingPageCreatorLongForm() {
                   <h4 className="text-xl font-bold text-[#0B0F1A]">Choose a stable destination</h4>
                   <p className="text-base text-neutral-700 leading-relaxed">
                     Start with{" "}
-                    <Link href="/k-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                    <Link href="/features/kompi-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                       K Cards
                     </Link>{" "}
                     as your landing page. If you’re routing multiple campaigns, add{" "}
-                    <Link href="/links" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                    <Link href="/features/url-shortener" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                       Links
                     </Link>
                     .
@@ -642,11 +642,11 @@ function LandingPageCreatorLongForm() {
                   <h4 className="text-xl font-bold text-[#0B0F1A]">Add specialized destinations</h4>
                   <p className="text-base text-neutral-700 leading-relaxed">
                     For hospitality, publish{" "}
-                    <Link href="/qr-menus" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                    <Link href="/qr-code/for-restaurant" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                       QR Menus
                     </Link>
                     . For structured campaign assets, explore{" "}
-                    <Link href="/kr-codes" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                    <Link href="/free-qr-code-generator" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                       KR Codes
                     </Link>
                     .
@@ -665,7 +665,7 @@ function LandingPageCreatorLongForm() {
                 </ul>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    href="/k-cards"
+                    href="/features/kompi-cards"
                     className="inline-flex items-center justify-center rounded-full bg-[#1E2330] px-6 py-3 text-sm font-semibold text-white hover:bg-black"
                   >
                     Build a K Card
@@ -714,7 +714,7 @@ function LandingPageCreatorUseCases() {
       title: "Link-in-bio landing page that stays updated",
       body: "One durable destination for key links, CTAs, offers, and updates — optimized for mobile traffic.",
       links: [
-        { href: "/k-cards", label: "Build with K Cards" },
+        { href: "/features/kompi-cards", label: "Build with K Cards" },
         { href: "/tools/utm-builder", label: "Add UTMs" },
       ],
       bg: "bg-[#F7F7F3]",
@@ -737,7 +737,7 @@ function LandingPageCreatorUseCases() {
       title: "Campaign routing you can reuse",
       body: "Route offers through Links, tag everything with UTMs, and keep destinations consistent across partners.",
       links: [
-        { href: "/links", label: "Use Links" },
+        { href: "/features/url-shortener", label: "Use Links" },
         { href: "/tools/utm-builder", label: "Track campaigns" },
       ],
       bg: "bg-[#DCFCE7]",
@@ -749,7 +749,7 @@ function LandingPageCreatorUseCases() {
       title: "Menus as landing pages",
       body: "Publish mobile-first menus you can update anytime — then measure scans by placement with UTMs.",
       links: [
-        { href: "/qr-menus", label: "Build QR Menus" },
+        { href: "/qr-code/for-restaurant", label: "Build QR Menus" },
         { href: "/qr-code/with-logo", label: "Brand your QR" },
       ],
       bg: "bg-[#FFF7ED]",
@@ -854,7 +854,7 @@ function LandingPageCreatorWhy() {
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <Link
-                    href="/k-cards"
+                    href="/features/kompi-cards"
                     className="inline-flex items-center justify-center rounded-full bg-[#1E2330] px-6 py-3 text-sm font-semibold text-white hover:bg-black"
                   >
                     Create a K Card
@@ -939,7 +939,7 @@ function LandingPageCreatorComparison() {
 
               <p className="mt-8 text-center text-base md:text-lg text-neutral-600">
                 Recommended flow:{" "}
-                <Link href="/k-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
+                <Link href="/features/kompi-cards" className="underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-700">
                   K Cards
                 </Link>{" "}
                 +{" "}
@@ -1024,7 +1024,7 @@ function LandingPageCreatorTrust() {
 
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link
-                  href="/k-cards"
+                  href="/features/kompi-cards"
                   className="inline-flex items-center justify-center rounded-full bg-[#1E2330] px-6 py-3 text-sm font-semibold text-white hover:bg-black"
                 >
                   Create a K Card
@@ -1046,13 +1046,13 @@ function LandingPageCreatorTrust() {
 
 function LandingPageCreatorRelatedLinks() {
   const links = [
-    { href: "/k-cards", label: "K Cards — landing destination + link hub" },
-    { href: "/links", label: "Kompi Links — routing & share pages" },
+    { href: "/features/kompi-cards", label: "K Cards — landing destination + link hub" },
+    { href: "/features/url-shortener", label: "Kompi Links — routing & share pages" },
     { href: "/tools/utm-builder", label: "UTM Builder — consistent tracking" },
     { href: "/qr-code-generator", label: "QR Code Generator" },
     { href: "/qr-code/with-logo", label: "QR Code With Logo" },
-    { href: "/qr-menus", label: "QR Menus — hospitality landing pages" },
-    { href: "/kr-codes", label: "KR Codes — structured campaign system" },
+    { href: "/qr-code/for-restaurant", label: "QR Menus — hospitality landing pages" },
+    { href: "/free-qr-code-generator", label: "KR Codes — structured campaign system" },
   ];
 
   return (
@@ -1087,7 +1087,7 @@ function LandingPageCreatorRelatedLinks() {
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
-                href="/k-cards"
+                href="/features/kompi-cards"
                 className="inline-flex items-center justify-center rounded-full bg-[#1E2330] px-8 py-3.5 text-sm font-semibold text-white hover:bg-black"
               >
                 Create a K Card

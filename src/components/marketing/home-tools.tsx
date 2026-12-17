@@ -15,8 +15,8 @@ import "./home-tools.css";
 
 const shopIcons = [FileDown, CalendarDays, Gift, Lock, Heart];
 
-export function ShopDemo() {
-  const [index, setIndex] = useState(0);
+export function ShopDemo({ initial = 0 }: {initial?: number}) {
+  const [index, setIndex] = useState(initial);
   const [open, setOpen] = useState(false);
   const item = offers[index];
   return <section className="kh-section ks-store" id="store">
