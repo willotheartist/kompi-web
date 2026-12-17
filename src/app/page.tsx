@@ -42,23 +42,25 @@ const guides = [
 
 function LightTrails() {
   return <div className="kh-light" aria-hidden="true">
-    <svg viewBox="0 0 1440 880" preserveAspectRatio="none" fill="none" strokeLinecap="round">
-      <defs>
-        <filter id="kh-soft" x="-50%" y="-60%" width="200%" height="220%" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation="28"/></filter>
-        <filter id="kh-glint" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
-        <path id="kh-ray" d="M-140 844 Q430 -266 1160 -70 T1690 116"/>
-        <path id="kh-river" d="M-260 474 Q412 192 -157 46 M855 -155 C562 40 424 160 733 427 S1163 908 929 1060 M1850 556 C1500 529 1040 148 1182 499 S735 690 226 962"/>
-      </defs>
-      <g className="kh-glow" filter="url(#kh-soft)">
-        <use href="#kh-river" stroke="#ed204a" strokeWidth="178" opacity=".32"/>
-        <use href="#kh-river" stroke="#ffb84f" strokeWidth="51" opacity=".76"/>
-        <use href="#kh-ray" stroke="#ee3b35" strokeWidth="51" opacity=".4"/>
-      </g>
-      <g className="kh-thread" filter="url(#kh-glint)">
-        <use href="#kh-ray" stroke="#fa803c" strokeWidth="17" opacity=".17"/>
-        <use href="#kh-ray" stroke="#ffd375" strokeWidth="4" opacity=".8"/>
-      </g>
-    </svg>
+    <div className="kh-glow">
+      <svg viewBox="0 0 1440 880" preserveAspectRatio="none" fill="none" strokeLinecap="round">
+        <defs>
+          <filter id="kh-soft" x="-50%" y="-60%" width="200%" height="220%" colorInterpolationFilters="sRGB"><feGaussianBlur stdDeviation="28"/></filter>
+          <filter id="kh-glint" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+          <path id="kh-ray" d="M-140 844 Q430 -266 1160 -70 T1690 116"/>
+          <path id="kh-river" d="M-260 474 Q412 192 -157 46 M855 -155 C562 40 424 160 733 427 S1163 908 929 1060 M1850 556 C1500 529 1040 148 1182 499 S735 690 226 962"/>
+        </defs>
+        <g filter="url(#kh-soft)">
+          <use href="#kh-river" stroke="#ed204a" strokeWidth="178" opacity=".32"/>
+          <use href="#kh-river" stroke="#ffb84f" strokeWidth="51" opacity=".76"/>
+          <use href="#kh-ray" stroke="#ee3b35" strokeWidth="51" opacity=".4"/>
+        </g>
+        <g filter="url(#kh-glint)">
+          <use href="#kh-ray" stroke="#fa803c" strokeWidth="17" opacity=".17"/>
+          <use href="#kh-ray" stroke="#ffd375" strokeWidth="4" opacity=".8"/>
+        </g>
+      </svg>
+    </div>
   </div>;
 }
 
