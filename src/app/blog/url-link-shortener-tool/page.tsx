@@ -18,7 +18,7 @@ const FEATURED_IMAGE_ALT = "URL link shortener tool by Kompi";
 const FEATURED_VIDEO_PATH = "/kompivideo.mp4";
 
 export const metadata: Metadata = {
-  title: "URL Link Shortener Tool by Kompi",
+  title: "When to use a URL shortener",
   description:
     "Kompi is a URL link shortener tool built for cleaner links, better branding, and clear insight into how your shared URLs perform across social, email, QR codes, and offline.",
   alternates: { canonical: CANONICAL },

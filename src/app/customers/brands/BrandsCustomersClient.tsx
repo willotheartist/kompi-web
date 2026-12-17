@@ -156,18 +156,9 @@ export default function BrandsCustomersClient() {
                 <span>Customers · Brands & marketing teams</span>
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">
-                Smarter links and{" "}
-                <span className="bg-gradient-to-r from-[#A3CF3D] to-[#4B9FFF] bg-clip-text text-transparent">
-                  Kompi Codes™
-                </span>{" "}
-                for campaigns that need clean reporting.
-              </h1>
+              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">Track a launch from shelf to social</h1>
 
-              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">
-                Control every click, scan, and route across campaigns — with branded links, scannable codes,
-                and workflows designed for multi-channel teams.
-              </p>
+              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">Give the product insert, creator post and launch email distinct campaign links. Compare visits in Kompi and check orders in your shop.</p>
 
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <PrimaryLink href="/signup">
@@ -267,11 +258,11 @@ export default function BrandsCustomersClient() {
               />
               <Feature
                 icon={<QrCode className="h-5 w-5 text-[#0B0F1A]" />}
-                title="Kompi Codes™ for OOH & packaging"
+                title="QR codes for OOH & packaging"
                 desc="On-brand QR experiences with routing, UTM presets, and scan analytics built in."
               />
               <div className="flex flex-wrap gap-3 pt-2">
-                <PrimaryLink href="/links">
+                <PrimaryLink href="/features/url-shortener">
                   Build campaign links <ArrowRight className="h-4 w-4" />
                 </PrimaryLink>
                 <SecondaryLink href="/qr-code/with-logo">Brand a QR</SecondaryLink>
@@ -412,7 +403,7 @@ export default function BrandsCustomersClient() {
                 Give your campaigns a better link and QR layer.
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-base md:text-lg text-white/80 leading-relaxed">
-                Standardise how your team ships links and Kompi Codes™ so every campaign is easier to measure and optimise.
+                Standardise how your team ships links and QR codes so every campaign is easier to measure and optimise.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link
@@ -422,7 +413,7 @@ export default function BrandsCustomersClient() {
                   Start free in 30 seconds <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/links"
+                  href="/features/url-shortener"
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap leading-none rounded-full border border-white/30 bg-transparent px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
                 >
                   Build campaign links

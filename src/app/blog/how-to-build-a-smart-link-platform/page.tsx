@@ -356,9 +356,9 @@ export default function Page() {
                   managed link can change where it sends people.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
-                  <Link href="/kr-codes" className="rounded-full border border-[#D8D8D1] bg-white px-4 py-2 text-sm font-medium">KR Codes</Link>
+                  <Link href="/qr-code-generator" className="rounded-full border border-[#D8D8D1] bg-white px-4 py-2 text-sm font-medium">KR Codes</Link>
                   <Link href="/qr-code-generator" className="rounded-full border border-[#D8D8D1] bg-white px-4 py-2 text-sm font-medium">QR generator</Link>
-                  <Link href="/analytics" className="rounded-full border border-[#D8D8D1] bg-white px-4 py-2 text-sm font-medium">Analytics</Link>
+                  <Link href="/features/analytics" className="rounded-full border border-[#D8D8D1] bg-white px-4 py-2 text-sm font-medium">Analytics</Link>
                 </div>
               </Section>
 

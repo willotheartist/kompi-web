@@ -217,19 +217,7 @@ export function UtmBuilder({ variant = "public" }: UtmBuilderProps) {
               <span className="font-medium">medium</span> to generate a clean
               tracking link.
             </p>
-            <Button
-              type="button"
-              size="sm"
-              className="rounded-full px-5 text-sm font-medium bg-black text-white hover:bg-black/90"
-              onClick={handleCopy}
-              disabled={!resultUrl}
-            >
-              {copied
-                ? "Copied!"
-                : resultUrl
-                ? "Copy tracking link"
-                : "Add UTM details"}
-            </Button>
+
           </div>
         </div>
 
@@ -251,6 +239,10 @@ export function UtmBuilder({ variant = "public" }: UtmBuilderProps) {
             </div>
           </div>
 
+          <Button type="button" onClick={handleCopy} disabled={!resultUrl}
+            className="rounded-full px-6 py-6 text-base font-semibold bg-black text-white hover:bg-black/80">
+            {copied ? "Copied!" : "Copy tracking link"}
+          </Button>
           <div className="space-y-2">
             <h4 className="text-sm font-semibold tracking-[0.18em] text-[#6B7280]">
               UTM PARAMETERS

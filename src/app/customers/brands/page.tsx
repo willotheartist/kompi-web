@@ -5,8 +5,7 @@ import { FooterCTA } from "@/components/footer-cta";
 export const metadata: Metadata = {
   alternates: { canonical: "https://kompi.app/customers/brands" },
   title: "Kompi for Brands & Marketing Teams",
-  description:
-    "Route, track and brand every campaign touchpoint. Kompi gives marketing teams smart links, Kompi Codes™ and workspaces with clean analytics.",
+  description: "Give the product insert, creator post and launch email distinct campaign links. Compare visits in Kompi and check orders in your shop.",
 };
 
 export default function BrandsCustomersPage() {
@@ -16,4 +15,4 @@ export default function BrandsCustomersPage() {
       <FooterCTA />
     </>
   );
-} 
+}

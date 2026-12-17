@@ -152,18 +152,9 @@ export default function CommunitiesCustomersClient() {
                 <span>Customers · Communities & memberships</span>
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">
-                One living hub for your community{" "}
-                <span className="bg-gradient-to-r from-[#A3CF3D] to-[#4B9FFF] bg-clip-text text-transparent">
-                  events, links, and updates
-                </span>
-                .
-              </h1>
+              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">One link for your community</h1>
 
-              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">
-                Share what’s happening next — events, resources, and member-only links — from one always-current page
-                you can put behind a link or QR code.
-              </p>
+              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">Put the next meetup, joining form and member portal on a Kompi Card. Print its QR code on posters and update the page as dates change.</p>
 
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <PrimaryLink href="/signup">
@@ -267,7 +258,7 @@ export default function CommunitiesCustomersClient() {
                 desc="Forms, docs, recordings, guidelines — a single hub members can rely on."
               />
               <div className="flex flex-wrap gap-3 pt-2">
-                <PrimaryLink href="/k-cards">
+                <PrimaryLink href="/features/kompi-cards">
                   Build your hub <ArrowRight className="h-4 w-4" />
                 </PrimaryLink>
                 <SecondaryLink href="/qr-code-generator">Generate a QR</SecondaryLink>
@@ -311,7 +302,7 @@ export default function CommunitiesCustomersClient() {
               />
               <Feature
                 icon={<Link2 className="h-5 w-5 text-[#0B0F1A]" />}
-                title="Organiser & volunteer K Cards"
+                title="Organiser & volunteer Kompi Cards"
                 desc="Give organisers a scannable card that routes people to sign-ups, info packs, and contact details."
               />
             </div>
@@ -415,10 +406,10 @@ export default function CommunitiesCustomersClient() {
                   Start free in 30 seconds <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/k-cards"
+                  href="/features/kompi-cards"
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap leading-none rounded-full border border-white/30 bg-transparent px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
                 >
-                  Build a K Card
+                  Build a Kompi Card
                 </Link>
               </div>
             </div>

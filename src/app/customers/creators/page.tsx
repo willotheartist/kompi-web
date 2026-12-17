@@ -6,8 +6,7 @@ import { FooterCTA } from "@/components/footer-cta";
 export const metadata: Metadata = {
   alternates: { canonical: "https://kompi.app/customers/creators" },
   title: "Kompi for Creators & Personal Brands",
-  description:
-    "Turn every link, QR code and K-Card into a branded touchpoint. Kompi helps creators share links, Kompi Codes™ and K-Cards from one simple workspace.",
+  description: "Publish your work, digital downloads and paid sessions on a Kompi Card. Share the same page on your social profiles and see which buttons people use.",
 };
 
 export default function CreatorsCustomersPage() {
@@ -18,4 +17,3 @@ export default function CreatorsCustomersPage() {
     </>
   );
 }
- 

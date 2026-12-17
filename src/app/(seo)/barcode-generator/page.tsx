@@ -104,7 +104,7 @@ const howToSteps: HowToStep[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Free Online Barcode Generator | Create Barcodes Fast with Kompi",
+  title: "Free Online Barcode Generator",
   description:
     "Generate barcodes online in seconds. Use Kompi’s free barcode generator to create Code 128, EAN-13, UPC and more. Download print-ready PNG or SVG barcodes for products, inventory and logistics.",
   keywords: [

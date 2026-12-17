@@ -5,8 +5,7 @@ import { FooterCTA } from "@/components/footer-cta";
 export const metadata: Metadata = {
   alternates: { canonical: "https://kompi.app/customers/agencies" },
   title: "Kompi for Studios & Agencies",
-  description:
-    "Client-ready workspaces for links, Kompi Codes™ and reporting. Kompi helps studios and agencies manage branded campaigns across accounts.",
+  description: "Give each client a campaign name, tag every destination and use separate short links for each placement. Compare visits before you hand over the report.",
 };
 
 export default function AgenciesCustomersPage() {
@@ -16,4 +15,4 @@ export default function AgenciesCustomersPage() {
       <FooterCTA />
     </>
   );
-} 
+}

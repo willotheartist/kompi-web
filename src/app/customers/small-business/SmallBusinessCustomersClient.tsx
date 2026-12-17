@@ -156,18 +156,9 @@ export default function SmallBusinessCustomersClient() {
                 <span>Customers · Small businesses</span>
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">
-                QR menus, offers, and local campaigns{" "}
-                <span className="bg-gradient-to-r from-[#A3CF3D] to-[#4B9FFF] bg-clip-text text-transparent">
-                  in one branded hub
-                </span>
-                .
-              </h1>
+              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">QR menus and offers for local businesses</h1>
 
-              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">
-                Connect every flyer, poster, menu, receipt, and profile to one always-current destination. Update
-                once — your links, Kompi Codes™, and K Cards stay in sync everywhere.
-              </p>
+              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">Link a table sign to your menu, a window poster to your booking page and a receipt to a return offer. A dynamic QR code lets you change the destination after printing.</p>
 
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <PrimaryLink href="/signup">
@@ -290,7 +281,7 @@ export default function SmallBusinessCustomersClient() {
                 <PrimaryLink href="/signup">
                   Start free <ArrowRight className="h-4 w-4" />
                 </PrimaryLink>
-                <SecondaryLink href="/qr-menus">Build a QR menu</SecondaryLink>
+                <SecondaryLink href="/qr-code/for-restaurant">Build a QR menu</SecondaryLink>
               </div>
             </div>
           </div>
@@ -332,7 +323,7 @@ export default function SmallBusinessCustomersClient() {
               />
               <Feature
                 icon={<Store className="h-5 w-5 text-[#0B0F1A]" />}
-                title="K Cards for partners & suppliers"
+                title="Kompi Cards for partners & suppliers"
                 desc="Share a digital business card with the right links when you meet vendors or collaborators."
               />
             </div>
@@ -389,7 +380,7 @@ export default function SmallBusinessCustomersClient() {
                 <span className="text-neutral-500 hidden group-open:inline">−</span>
               </summary>
               <p className="mt-3 text-sm md:text-base leading-relaxed text-neutral-600">
-                Yes. Kompi Codes™ are managed — you can change the destination anytime while keeping the same printed
+                Yes. QR codes are managed — you can change the destination anytime while keeping the same printed
                 code on tables, doors, flyers, and packaging.
               </p>
             </details>
@@ -439,7 +430,7 @@ export default function SmallBusinessCustomersClient() {
                   Start free in 30 seconds <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/qr-menus"
+                  href="/qr-code/for-restaurant"
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap leading-none rounded-full border border-white/30 bg-transparent px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
                 >
                   Build a QR menu

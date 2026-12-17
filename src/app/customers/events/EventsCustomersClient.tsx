@@ -156,18 +156,9 @@ export default function EventsCustomersClient() {
                 <span>Customers · Events & venues</span>
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">
-                QR schedules, menus, and sponsor links{" "}
-                <span className="bg-gradient-to-r from-[#A3CF3D] to-[#4B9FFF] bg-clip-text text-transparent">
-                  that stay up to date
-                </span>
-                .
-              </h1>
+              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">An event guide guests can scan</h1>
 
-              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">
-                Give guests one place to scan or tap for programs, maps, menus, Wi-Fi, feedback, and sponsor promos —
-                and update it live without changing the QR code.
-              </p>
+              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">Share a schedule, venue map and sponsor links on one Card. Print a QR code on each badge and edit the page if a session moves.</p>
 
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <PrimaryLink href="/signup">
@@ -332,7 +323,7 @@ export default function EventsCustomersClient() {
               />
               <Feature
                 icon={<QrCode className="h-5 w-5 text-[#0B0F1A]" />}
-                title="Staff & crew K Cards"
+                title="Staff & crew Kompi Cards"
                 desc="Give staff digital cards for contacts, internal docs, and backstage tools — easy to share on-site."
               />
             </div>

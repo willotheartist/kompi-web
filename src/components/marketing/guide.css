@@ -2,7 +2,7 @@
 .kg-wrap{width:min(90%,1160px);margin:auto}
 .kg :is(h1,h2,h3,p,blockquote){margin:0}
 .kg a{text-decoration:none;color:inherit}
-.kg h1{font-size:clamp(44px,6vw,90px);max-width:19ch;font-weight:790;line-height:1;letter-spacing:-.046em;text-wrap:balance;margin:27px 0}
+.kg h1{font-size:clamp(44px,6vw,90px);max-width:19ch;font-weight:790;line-height:1;letter-spacing:-.037em;word-spacing:.025em;text-wrap:balance;margin:27px 0}
 .kg h2{font-size:clamp(28px,3vw,44px);letter-spacing:-.035em;line-height:1.1;font-weight:730}
 .kg h3{font-size:23px;line-height:1.18;letter-spacing:-.027em;font-weight:660}
 .kg .kg-lede{max-width:46em;font-size:clamp(19px,1.75vw,24px);line-height:1.42;text-wrap:pretty}
@@ -59,7 +59,7 @@
 .kg-sample li{border-radius:18px;padding:16px;margin:10px 0;background:white}
 .kg-sample li:first-child{background:#171719;color:#fff}
 .kg-step{background:#f0f2f6}
-.kg-step h3{margin-top:24px}
+.kg-step h3{margin-top:0}
 .kg-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;padding-top:28px;border-top:1px solid #d4d4d4}
 .kg-detail p+p{margin-top:14px}
 .kg-compact{padding:55px 0 75px}

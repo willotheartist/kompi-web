@@ -79,7 +79,7 @@ const FAQS: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Landing Page Creator for Creators & Brands | K Cards by Kompi",
+  title: "Landing Page Creator for Creators and Brands",
   description:
     "Create a high-converting landing page in minutes—no code, no heavy builder. K Cards are a clean landing page creator alternative built for creators, QR scans, and campaigns. Track performance with UTMs.",
   keywords: [

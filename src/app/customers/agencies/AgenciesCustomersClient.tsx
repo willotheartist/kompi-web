@@ -156,18 +156,9 @@ export default function AgenciesCustomersClient() {
                 <span>Customers · Studios & agencies</span>
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">
-                Client-ready workspaces for links, Kompi Codes™, and{" "}
-                <span className="bg-gradient-to-r from-[#A3CF3D] to-[#4B9FFF] bg-clip-text text-transparent">
-                  clean reporting
-                </span>
-                .
-              </h1>
+              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">Short links and QR campaigns for agencies</h1>
 
-              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">
-                Standardise how you create, launch, and report on links and Kompi Codes™ across multiple clients —
-                without shared logins, spreadsheets, or ad-hoc tools.
-              </p>
+              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">Give each client a campaign name, tag every destination and use separate short links for each placement. Compare visits before you hand over the report.</p>
 
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <PrimaryLink href="/signup">
@@ -207,7 +198,7 @@ export default function AgenciesCustomersClient() {
 
                 <div className="absolute inset-x-6 bottom-6 rounded-2xl bg-white/85 p-5 backdrop-blur ring-1 ring-white/40">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600">
-                    Client workspaces, not shared logins
+                    Campaigns organised by client
                   </p>
                   <p className="mt-1 text-sm font-semibold text-neutral-900">
                     Keep each client’s links, QR experiences, and reports neatly separated
@@ -289,7 +280,7 @@ export default function AgenciesCustomersClient() {
                 <PrimaryLink href="/signup">
                   Start free <ArrowRight className="h-4 w-4" />
                 </PrimaryLink>
-                <SecondaryLink href="/links">Explore Links</SecondaryLink>
+                <SecondaryLink href="/features/url-shortener">Explore Links</SecondaryLink>
               </div>
             </div>
           </div>
@@ -437,10 +428,10 @@ export default function AgenciesCustomersClient() {
                   Start free in 30 seconds <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/links"
+                  href="/features/url-shortener"
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap leading-none rounded-full border border-white/30 bg-transparent px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
                 >
-                  View Links workflows
+                  Explore short links
                 </Link>
               </div>
             </div>

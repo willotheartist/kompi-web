@@ -156,18 +156,9 @@ export default function CreatorsCustomersClient() {
                 <span>Customers · Creators & personal brands</span>
               </div>
 
-              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">
-                Grow your creator brand with{" "}
-                <span className="bg-linear-to-r from-[#A3CF3D] to-[#4B9FFF] bg-clip-text text-transparent">
-                  K Cards, Kompi Codes™
-                </span>{" "}
-                and smarter links.
-              </h1>
+              <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight text-[#0B0F1A]">A link in bio for creators</h1>
 
-              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">
-                One workspace for your link hub, QR assets, and share pages — so your audience always lands
-                on something that feels like you (and you can measure what works).
-              </p>
+              <p className="mx-auto max-w-2xl text-lg md:text-xl leading-relaxed text-neutral-700">Publish your work, digital downloads and paid sessions on a Kompi Card. Share the same page on your social profiles and see which buttons people use.</p>
 
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <PrimaryLink href="/signup">
@@ -210,10 +201,10 @@ export default function CreatorsCustomersClient() {
                     Creator preview
                   </p>
                   <p className="mt-1 text-sm font-semibold text-neutral-900">
-                    linktr.ee/yourname → kompi.bio/you
+                    linktr.ee/yourname → your Kompi Card
                   </p>
                   <p className="mt-1 text-sm text-neutral-700">
-                    Swap to a branded hub with K Cards, Kompi Codes™, and real analytics — in minutes.
+                    Swap to a branded hub with Kompi Cards, QR codes, and real analytics — in minutes.
                   </p>
                 </div>
               </div>
@@ -257,7 +248,7 @@ export default function CreatorsCustomersClient() {
             </h2>
             <p className="mx-auto max-w-2xl text-base md:text-lg leading-relaxed text-neutral-700">
               Update once and everything stays synced across your socials, merch, podcasts, and events —
-              links, K Cards, and Kompi Codes™ included.
+              links, Kompi Cards, and QR codes included.
             </p>
           </div>
 
@@ -286,8 +277,8 @@ export default function CreatorsCustomersClient() {
                 desc="Track clicks, scans, and visits by platform, country, and campaign."
               />
               <div className="flex flex-wrap gap-3 pt-2">
-                <PrimaryLink href="/k-cards">
-                  Create your K Card <ArrowRight className="h-4 w-4" />
+                <PrimaryLink href="/features/kompi-cards">
+                  Create your Kompi Card <ArrowRight className="h-4 w-4" />
                 </PrimaryLink>
                 <SecondaryLink href="/tools/utm-builder">Add UTMs</SecondaryLink>
               </div>
@@ -327,11 +318,11 @@ export default function CreatorsCustomersClient() {
               <Feature
                 icon={<QrCode className="h-5 w-5 text-[#0B0F1A]" />}
                 title="QR codes for the real world"
-                desc="Put Kompi Codes™ on stickers, prints, and event signage — and track every scan."
+                desc="Use a different dynamic QR code for each print placement and compare visits."
               />
               <Feature
                 icon={<ArrowRight className="h-5 w-5 text-[#0B0F1A]" />}
-                title="K Cards for collabs & clients"
+                title="Kompi Cards for collabs & clients"
                 desc="Share a digital card that routes partners to your deck, media kit, or booking form."
               />
             </div>
@@ -341,7 +332,7 @@ export default function CreatorsCustomersClient() {
               <div className="relative aspect-16/10 w-full">
                 <Image
                   src="/kompiimage18.png"
-                  alt="Creators using Kompi Codes and K Cards"
+                  alt="Creators using Kompi Codes and Kompi Cards"
                   fill
                   className="object-cover"
                 />
@@ -388,7 +379,7 @@ export default function CreatorsCustomersClient() {
                 <span className="text-neutral-500 hidden group-open:inline">−</span>
               </summary>
               <p className="mt-3 text-sm md:text-base leading-relaxed text-neutral-600">
-                Existing QR codes keep working as they do now. New Kompi Codes™ are managed, so you can change
+                Existing QR codes keep working as they do now. New QR codes are managed, so you can change
                 destinations later without reprinting.
               </p>
             </details>
@@ -427,7 +418,7 @@ export default function CreatorsCustomersClient() {
                 Ready to give your creator brand a real home?
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-base md:text-lg text-white/80 leading-relaxed">
-                Launch your first K Card, link-in-bio, or Kompi Code™ in minutes. No credit card required.
+                Launch your first Kompi Card, link-in-bio, or Kompi Code™ in minutes. No credit card required.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <Link
@@ -437,10 +428,10 @@ export default function CreatorsCustomersClient() {
                   Start free in 30 seconds <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/k-cards"
+                  href="/features/kompi-cards"
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap leading-none rounded-full border border-white/30 bg-transparent px-8 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
                 >
-                  Create a K Card
+                  Create a Kompi Card
                 </Link>
               </div>
             </div>

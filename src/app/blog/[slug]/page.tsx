@@ -71,8 +71,8 @@ export default async function Guide({params}:Props){
           <GuideBuilder key={slug} qr source={e.destination.replaceAll("-","_")} medium="qr" campaign="print" labels={[e.placement,e.second]} caption={e.prompt}/>:
           <GuideBuilder key={slug} source={e.source} medium={e.medium} campaign={e.campaign} labels={[e.first,e.second]}/>}
       </div>
-      <section><h2>More in {topic.name.toLowerCase()}</h2>
-        <Related links={[...suggestions.map(g=>[g.title,"/blog/"+g.slug]),["All "+topic.name+" guides","/blog/"+topic.slug]]}/>
+      <section><h2>{e.topic==="qr"?"More QR code ideas":e.topic==="utm"?"More UTM examples":"More link in bio guides"}</h2>
+        <Related links={[...suggestions.map(g=>[g.title,"/blog/"+g.slug]),[e.topic==="qr"?"All QR code guides":"All "+topic.name+" guides","/blog/"+topic.slug]]}/>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/>
     </article>

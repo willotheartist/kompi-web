@@ -15,7 +15,7 @@ const SEO_VIDEO_ABS = `${DOMAIN}${SEO_VIDEO_SRC}`;
 const SEO_THUMBNAIL_ABS = `${DOMAIN}/kompi-platform.png`;
 
 export const metadata: Metadata = {
-  title: "Free QR Gen Online | Fast QR Code Generator by Kompi",
+  title: "How to Generate a QR Code Online",
   description:
     "Use Kompi's free qr gen tool to create custom QR codes online in seconds. Generate QR codes with colors, logos, tracking and high-quality downloads – no design skills needed.",
   keywords: [

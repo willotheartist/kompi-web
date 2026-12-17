@@ -193,9 +193,9 @@ export default function Page() {
             </p>
             <p>
               Kompi was built around that broader product problem. Links are one layer; the application also connects{" "}
-              <Link href="/kr-codes" className="article-link">KR Codes</Link>,{" "}
-              <Link href="/k-cards" className="article-link">K-Cards</Link>,{" "}
-              <Link href="/analytics" className="article-link">analytics</Link>, QR experiences and workspace-level tools.
+              <Link href="/qr-code-generator" className="article-link">KR Codes</Link>,{" "}
+              <Link href="/features/kompi-cards" className="article-link">K-Cards</Link>,{" "}
+              <Link href="/features/analytics" className="article-link">analytics</Link>, QR experiences and workspace-level tools.
             </p>
           </ArticleSection>
 
@@ -354,9 +354,9 @@ export default function Page() {
                 <h2 className="text-3xl font-normal tracking-[-0.035em] md:text-4xl">See the product in action.</h2>
                 <div className="mt-8 flex flex-wrap gap-2.5">
                   <PillLink href="/features/url-shortener">Smart links</PillLink>
-                  <PillLink href="/kr-codes">KR Codes</PillLink>
-                  <PillLink href="/k-cards">K-Cards</PillLink>
-                  <PillLink href="/analytics">Analytics</PillLink>
+                  <PillLink href="/qr-code-generator">KR Codes</PillLink>
+                  <PillLink href="/features/kompi-cards">K-Cards</PillLink>
+                  <PillLink href="/features/analytics">Analytics</PillLink>
                   <a href={WALL_AND_FIFTH_URL} className="rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white">
                     Wall & Fifth
                   </a>

@@ -48,7 +48,7 @@ export const sections: MenuSection[] = [
   {
     name: "Features",
     highlights: [
-      [ContactRound,"Link in bio",cards,"Your links, work and shop on a Card"],
+      [ContactRound,"Link in bio",cards,"Your links and shop together"],
       [ShoppingBag,"Digital products",shop,"Sell downloads and private links"],
       [QrCode,"QR codes",qr,"Take people from print to a page"],
       [ChartNoAxesColumn,"Analytics",metrics,"See what people visit and click"]
