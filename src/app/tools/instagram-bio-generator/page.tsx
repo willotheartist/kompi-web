@@ -1,3 +1,4 @@
+import { Trail, Related } from "@/components/marketing/guide-layout";
 // src/app/tools/instagram-bio-generator/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -5,10 +6,8 @@ import { InstagramBioGenerator } from "@/components/tools/InstagramBioGenerator"
 import { FooterCTA } from "@/components/footer-cta";
 
 export const metadata: Metadata = {
-  title:
-    "Free Instagram Bio Generator | Aesthetic, Playful & Professional Bios | Kompi Tools",
-  description:
-    "Generate aesthetic, playful, or professional Instagram bios tailored to your niche in a few clicks. Free, no login. Perfect for creators, small brands, and personal accounts.",
+  title: "Free Instagram bio generator",
+  description: "Choose a tone and add a niche or a few keywords to generate an Instagram bio. Compare aesthetic, professional and playful versions before you paste one into your profile.",
   alternates: {
     canonical: "https://kompi.app/tools/instagram-bio-generator",
   },
@@ -67,65 +66,18 @@ export default function PublicInstagramBioGeneratorPage() {
   return (
     <main className="min-h-screen bg-[#F7F7F3] text-foreground">
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 top-[-7rem] -z-10 transform-gpu blur-3xl">
-          <div className="mx-auto h-64 max-w-3xl bg-gradient-to-r from-[#FF66C4] via-[#FF8AE2] to-[#FFD6F6] opacity-60" />
-        </div>
-
-        <div className="mx-auto flex min-h-[90vh] max-w-5xl flex-col items-center justify-center px-4 text-center sm:px-6 lg:px-8">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-medium text-[#1E2330] ring-1 ring-[#FFE0F5]">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#FF66C4] text-[10px] font-semibold text-white">
-              K
-            </span>
-            <span>Kompi Tools · Instagram bio generator</span>
-          </div>
-
-          <div className="space-y-7">
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-              Write{" "}
-              <span className="bg-gradient-to-r from-[#FF66C4] to-[#FF8AE2] bg-clip-text text-transparent">
-                an Instagram bio that actually feels like you
-              </span>{" "}
-              — in a few clicks.
-            </h1>
-
-            <p className="mx-auto max-w-3xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
-              Choose your tone, add your niche, sprinkle in a few keywords, and
-              Kompi will generate a stack of aesthetic, playful, or
-              professional bios you&apos;ll actually want to use.
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#instagram-bio-generator-tool"
-                className="inline-flex items-center justify-center rounded-full bg-[#1E2330] px-7 py-3 text-sm font-medium text-[#F7F7F3] shadow-md shadow-[#1E2330]/25 transition hover:bg-black"
-              >
-                Generate Instagram bios
-              </a>
-              <Link
-                href="/signup"
-                className="inline-flex items-center justify-center rounded-full border border-[#1E2330] bg-[#FFFFFF] px-7 py-3 text-sm font-medium text-[#1E2330] shadow-sm hover:bg-[#F7F7F3]"
-              >
-                Add to my Kompi dashboard
-              </Link>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-[#6B7280] sm:text-sm">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 ring-1 ring-[#FFE0F5]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-                Runs 100% in your browser
-              </div>
-              <span>• No login or email required</span>
-              <span>• Works on desktop, tablet & mobile</span>
-            </div>
-          </div>
+      <section className="kg" style={{background:"transparent",paddingBottom:30}}>
+        <div className="kg-wrap" style={{maxWidth:940}}>
+          <Trail items={[["Free tools","/tools"],["Instagram bio generator","/tools/instagram-bio-generator"]]}/>
+          <h1 style={{maxWidth:"none",fontSize:"clamp(42px,5vw,70px)",margin:"22px 0 15px"}}>Free Instagram bio generator</h1>
+          <p className="kg-lede">Choose a tone and add a niche or a few keywords to generate an Instagram bio. Compare aesthetic, professional and playful versions before you paste one into your profile.</p>
         </div>
       </section>
 
       {/* TOOL SECTION */}
       <section
         id="instagram-bio-generator-tool"
-        className="-mt-10 bg-[#F7F7F3] px-4 pb-20 pt-0 sm:px-6 lg:px-8"
+        className="scroll-mt-32 bg-[#F7F7F3] px-4 pb-20 pt-0 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-3xl rounded-[2rem] border border-[#FF66C4] bg-[#FFFFFF] p-[1px]">
           <div className="rounded-[1.9rem] bg-[#FFFFFF] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
@@ -133,6 +85,12 @@ export default function PublicInstagramBioGeneratorPage() {
           </div>
         </div>
       </section>
+      <aside className="kg" style={{background:"transparent",padding:"0 0 54px"}}>
+        <div className="kg-wrap" style={{maxWidth:940}}>
+          <h2 style={{marginBottom:16}}>Make the last line useful</h2>
+          <p>For a portrait photographer, try “Soft light, honest portraits · Bristol · Book a mini session ↓”. Match the first button on your Card to that invitation and put the portfolio second.</p><Related links={[["Try a photographer’s Card","/demo/cards/theo"],["Arrange an Instagram bio link","/blog/link-in-bio-for-instagram"]]}/>
+        </div>
+      </aside>
 
       {/* PLAN-STYLE CARDS */}
       <section className="bg-[#FFFFFF] px-4 py-20 sm:px-6 lg:px-8">

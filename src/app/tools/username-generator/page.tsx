@@ -1,3 +1,4 @@
+import { Trail, Related } from "@/components/marketing/guide-layout";
 // src/app/tools/username-generator/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,10 +7,8 @@ import { FooterCTA } from "@/components/footer-cta";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://kompi.app/tools/username-generator" },
-  title:
-    "Free Username Generator | Create Brandable Usernames & Social Handles | Kompi Tools",
-  description:
-    "Generate clean, brandable usernames and social media handles with Kompi's free username generator. Perfect for creators, brands, gamertags, TikTok, Instagram, YouTube and more.",
+  title: "Free username generator",
+  description: "Get username ideas for a creator account, business or personal profile. Use a name, topic or keyword to start a shortlist, then check availability on each platform.",
 };
 
 const faqs = [
@@ -80,65 +79,18 @@ export default function PublicUsernameGeneratorPage() {
   return (
     <main className="min-h-screen bg-[#F7F7F3] text-foreground">
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 top-[-8rem] -z-10 transform-gpu blur-3xl">
-          <div className="mx-auto h-64 max-w-3xl bg-gradient-to-r from-[#F4C6FF] via-[#A3CF3D] to-[#9BDFD1] opacity-60" />
-        </div>
-
-        <div className="mx-auto flex min-h-[90vh] max-w-5xl flex-col items-center justify-center px-4 text-center sm:px-6 lg:px-8">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-medium text-[#1E2330] shadow-sm ring-1 ring-[#E3F2FF]">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#006B81] text-[10px] font-semibold text-white">
-              K
-            </span>
-            <span>Kompi Tools · Username generator</span>
-          </div>
-
-          <div className="space-y-7">
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-              Find{" "}
-              <span className="bg-[#E8F739] px-2 text-[#1E2330]">
-                the perfect username
-              </span>{" "}
-              for your next account in a few clicks.
-            </h1>
-
-            <p className="mx-auto max-w-3xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
-              Type a word, pick a vibe, and generate clean, brandable usernames
-              for TikTok, Instagram, YouTube, Twitch, and more. No spreadsheets,
-              no overthinking—just ideas you actually want to use.
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#username-generator-tool"
-                className="inline-flex items-center justify-center rounded-full bg-[#1E2330] px-7 py-3 text-sm font-medium text-[#F7F7F3] shadow-md shadow-[#1E2330]/30 transition hover:bg-black"
-              >
-                Generate usernames
-              </a>
-              <Link
-                href="/signup"
-                className="inline-flex items-center justify-center rounded-full border border-[#1E2330] bg-[#FFFFFF] px-7 py-3 text-sm font-medium text-[#1E2330] shadow-sm hover:bg-[#F7F7F3]"
-              >
-                Add to my Kompi dashboard
-              </Link>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-[#6B7280] sm:text-sm">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 ring-1 ring-[#E3F2FF]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#A3CF3D]" />
-                Runs 100% in your browser
-              </div>
-              <span>• No login or email required</span>
-              <span>• Works on desktop, tablet & mobile</span>
-            </div>
-          </div>
+      <section className="kg" style={{background:"transparent",paddingBottom:30}}>
+        <div className="kg-wrap" style={{maxWidth:940}}>
+          <Trail items={[["Free tools","/tools"],["username generator","/tools/username-generator"]]}/>
+          <h1 style={{maxWidth:"none",fontSize:"clamp(42px,5vw,70px)",margin:"22px 0 15px"}}>Free username generator</h1>
+          <p className="kg-lede">Get username ideas for a creator account, business or personal profile. Use a name, topic or keyword to start a shortlist, then check availability on each platform.</p>
         </div>
       </section>
 
       {/* TOOL SECTION */}
       <section
         id="username-generator-tool"
-        className="bg-[#F7F7F3] px-4 pb-20 pt-0 sm:px-6 lg:px-8 -mt-10"
+        className="bg-[#F7F7F3] px-4 pb-20 pt-0 sm:px-6 lg:px-8 scroll-mt-32"
       >
         <div className="mx-auto max-w-3xl rounded-[2rem] bg-[#1E2330] p-[1px] shadow-xl shadow-[#1E2330]/30">
           <div className="rounded-[1.9rem] bg-[#FFFFFF] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
@@ -146,6 +98,12 @@ export default function PublicUsernameGeneratorPage() {
           </div>
         </div>
       </section>
+      <aside className="kg" style={{background:"transparent",padding:"0 0 54px"}}>
+        <div className="kg-wrap" style={{maxWidth:940}}>
+          <h2 style={{marginBottom:16}}>Test the name before you claim it</h2>
+          <p>Say the handle out loud and ask someone to type it back. If “studio4” becomes “studiofour”, try an alternative. A generated name does not reserve an account or guarantee availability.</p><Related links={[["Check a Kompi name","/#hero"],["Explore Kompi Cards","/features/kompi-cards"]]}/>
+        </div>
+      </aside>
 
       {/* PLAN-STYLE CARDS */}
       <section className="bg-[#FFFFFF] px-4 py-20 sm:px-6 lg:px-8">

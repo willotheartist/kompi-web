@@ -1,13 +1,12 @@
+import { Trail, Related } from "@/components/marketing/guide-layout";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ColorPaletteGenerator } from "@/components/tools/ColorPaletteGenerator";
 import { FooterCTA } from "@/components/footer-cta";
 
 export const metadata: Metadata = {
-  title:
-    "Free Color Palette Generator | Brand, Web & UI Color Schemes | Kompi Tools",
-  description:
-    "Generate beautiful color palettes in seconds. Shuffle, lock, and copy hex codes for your brand, website, UI, and social graphics. Free browser-based color palette generator by Kompi.",
+  title: "Free color palette generator",
+  description: "Generate a color scheme for a brand, website or profile. Lock the shades you want to keep, shuffle the rest and copy the hex codes into your design.",
   alternates: {
     canonical: "https://kompi.app/tools/color-palette-generator",
   },
@@ -65,64 +64,17 @@ const jsonLd = {
 export default function PublicColorPaletteGeneratorPage() {
   return (
     <main className="min-h-screen bg-[#F7F7F3] text-foreground">
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 top-[-7rem] -z-10 transform-gpu blur-3xl">
-          <div className="mx-auto h-64 max-w-3xl bg-gradient-to-r from-[#334139] via-[#C52184] to-[#F9B4ED] opacity-60" />
-        </div>
-
-        <div className="mx-auto flex min-h-[90vh] max-w-5xl flex-col items-center justify-center px-4 text-center sm:px-6 lg:px-8">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-medium text-[#1E2330] ring-1 ring-[#E5ECFF]">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#334139] text-[10px] font-semibold text-white">
-              K
-            </span>
-            <span>Kompi Tools · Color palette generator</span>
-          </div>
-
-          <div className="space-y-7">
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-              Build{" "}
-              <span className="bg-gradient-to-r from-[#334139] via-[#C52184] to-[#F9B4ED] bg-clip-text text-transparent">
-                scroll-stopping color palettes
-              </span>{" "}
-              for brands, landing pages, and UI in seconds.
-            </h1>
-
-            <p className="mx-auto max-w-3xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
-              Tap the spacebar to shuffle fresh palettes, lock the swatches you
-              love, and copy hex codes straight into your design stack. No more
-              guessing hex values or wasting time inside clunky color pickers.
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#color-palette-generator-tool"
-                className="inline-flex items-center justify-center rounded-full bg-[#1E2330] px-7 py-3 text-sm font-medium text-[#F7F7F3] shadow-md shadow-[#1E2330]/25 transition hover:bg-black"
-              >
-                Generate color palettes
-              </a>
-              <Link
-                href="/signup"
-                className="inline-flex items-center justify-center rounded-full border border-[#1E2330] bg-[#FFFFFF] px-7 py-3 text-sm font-medium text-[#1E2330] shadow-sm hover:bg-[#F7F7F3]"
-              >
-                Add to my Kompi dashboard
-              </Link>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-[#6B7280] sm:text-sm">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 ring-1 ring-[#E5ECFF]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-                Runs 100% in your browser
-              </div>
-              <span>• No login or email required</span>
-              <span>• Built for designers, founders, and marketers</span>
-            </div>
-          </div>
+      <section className="kg" style={{background:"transparent",paddingBottom:30}}>
+        <div className="kg-wrap" style={{maxWidth:940}}>
+          <Trail items={[["Free tools","/tools"],["color palette generator","/tools/color-palette-generator"]]}/>
+          <h1 style={{maxWidth:"none",fontSize:"clamp(42px,5vw,70px)",margin:"22px 0 15px"}}>Free color palette generator</h1>
+          <p className="kg-lede">Generate a color scheme for a brand, website or profile. Lock the shades you want to keep, shuffle the rest and copy the hex codes into your design.</p>
         </div>
       </section>
 
       <section
         id="color-palette-generator-tool"
-        className="-mt-10 bg-[#F7F7F3] px-4 pb-20 pt-0 sm:px-6 lg:px-8"
+        className="scroll-mt-32 bg-[#F7F7F3] px-4 pb-20 pt-0 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-4xl rounded-[2rem] border border-[#334139] bg-[#FFFFFF] p-[1px]">
           <div className="rounded-[1.9rem] bg-[#FFFFFF] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
@@ -130,6 +82,12 @@ export default function PublicColorPaletteGeneratorPage() {
           </div>
         </div>
       </section>
+      <aside className="kg" style={{background:"transparent",padding:"0 0 54px"}}>
+        <div className="kg-wrap" style={{maxWidth:940}}>
+          <h2 style={{marginBottom:16}}>Give each color a job</h2>
+          <p>Use one shade for the page, one for text and one for a primary button. Preview the combination at phone size. Check contrast before using light text on a bright accent.</p><Related links={[["Explore the Card designer","/#cards"],["Get colors from a logo","/tools/brand-color-extractor"]]}/>
+        </div>
+      </aside>
 
       <section className="bg-[#FFFFFF] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl space-y-12">

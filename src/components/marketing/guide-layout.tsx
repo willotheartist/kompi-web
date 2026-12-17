@@ -28,7 +28,7 @@ export function GuideHub({topic}:{topic?: Topic}){
   return <><main className="kg">
     <div className="kg-wrap">
       <Trail items={t?[["Journal","/blog"],[t.name,"/blog/"+t.slug]]:[["Journal","/blog"]]}/>
-      <h1>{t?t.name+" guides":"The Kompi journal"}</h1>
+      <h1>{topic==="qr"?"QR code ideas by industry":t?t.name+" guides":"The Kompi journal"}</h1>
       <p className="kg-lede">{t?.intro||"Choose a destination, share it with a link or a printed code, then see which placement helped. Start with a guide for the job you have in mind."}</p>
       {t&&<Link className="kg-pill" href={t.link}>{t.action}<ArrowUpRight size={19}/></Link>}
       <div className="kg-topics">{topicIds.map(id=><Link key={id} aria-current={id===topic?"page":undefined} href={"/blog/"+topics[id].slug}>

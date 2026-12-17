@@ -1,15 +1,14 @@
+import { Trail, Related } from "@/components/marketing/guide-layout";
 // src/app/tools/image-to-pdf/page.tsx
 import type { Metadata } from "next";
-import Link from "next/link";
+
 import { ImageToPdf } from "@/components/tools/ImageToPdf";
 import { FooterCTA } from "@/components/footer-cta";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://kompi.app/tools/image-to-pdf" },
-  title:
-    "Image to PDF Converter | Combine Photos Into One PDF | Kompi Tools",
-  description:
-    "Combine multiple images into a single, clean PDF. Perfect for menus, product shots, carousels, and client previews.",
+  title: "Image to PDF converter",
+  description: "Combine photos or scans into one PDF. Check the page order and download the finished document for a menu, a lookbook or a client handout.",
 };
 
 const faqs = [
@@ -70,65 +69,18 @@ export default function PublicImageToPdfPage() {
   return (
     <main className="min-h-screen bg-[#F7F7F3] text-foreground">
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 top-[-8rem] -z-10 transform-gpu blur-3xl">
-          <div className="mx-auto h-64 max-w-3xl bg-gradient-to-r from-[#F4C6FF] via-[#A3CF3D] to-[#9BDFD1] opacity-60" />
-        </div>
-
-        <div className="mx-auto flex min-h-[90vh] max-w-5xl flex-col items-center justify-center px-4 text-center sm:px-6 lg:px-8">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-medium text-[#1E2330] shadow-sm ring-1 ring-[#E3F2FF]">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#1E2330] text-[10px] font-semibold text-white">
-              K
-            </span>
-            <span>Kompi Tools · Image to PDF</span>
-          </div>
-
-          <div className="space-y-7">
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-              Turn{" "}
-              <span className="bg-[#E8F739] px-2 text-[#1E2330]">
-                loose images
-              </span>{" "}
-              into a single shareable PDF.
-            </h1>
-
-            <p className="mx-auto max-w-3xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
-              Drag in screenshots, menu pages, product photos, or story frames.
-              Kompi lays them out as a single PDF that&apos;s easier to share,
-              download, and connect to your QR codes and link pages.
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#image-to-pdf-tool"
-                className="inline-flex items-center justify-center rounded-full bg-[#1E2330] px-7 py-3 text-sm font-medium text-[#F7F7F3] shadow-md shadow-[#1E2330]/30 transition hover:bg-black"
-              >
-                Combine images into a PDF
-              </a>
-              <Link
-                href="/signup"
-                className="inline-flex items-center justify-center rounded-full border border-[#1E2330] bg-[#FFFFFF] px-7 py-3 text-sm font-medium text-[#1E2330] shadow-sm hover:bg-[#F7F7F3]"
-              >
-                Save PDFs in my Kompi dashboard
-              </Link>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-[#6B7280] sm:text-sm">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 ring-1 ring-[#E3F2FF]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#A3CF3D]" />
-                Runs in your browser
-              </div>
-              <span>• No design software required</span>
-              <span>• Perfect for menus, lookbooks, and galleries</span>
-            </div>
-          </div>
+      <section className="kg" style={{background:"transparent",paddingBottom:30}}>
+        <div className="kg-wrap" style={{maxWidth:940}}>
+          <Trail items={[["Free tools","/tools"],["Image to PDF converter","/tools/image-to-pdf"]]}/>
+          <h1 style={{maxWidth:"none",fontSize:"clamp(42px,5vw,70px)",margin:"22px 0 15px"}}>Image to PDF converter</h1>
+          <p className="kg-lede">Combine photos or scans into one PDF. Check the page order and download the finished document for a menu, a lookbook or a client handout.</p>
         </div>
       </section>
 
       {/* TOOL SECTION */}
       <section
         id="image-to-pdf-tool"
-        className="bg-[#F7F7F3] px-4 pb-20 pt-0 sm:px-6 lg:px-8 -mt-10"
+        className="bg-[#F7F7F3] px-4 pb-20 pt-0 sm:px-6 lg:px-8 scroll-mt-32"
       >
         <div className="mx-auto max-w-3xl rounded-[2rem] bg-[#1E2330] p-[1px] shadow-xl shadow-[#1E2330]/30">
           <div className="rounded-[1.9rem] bg-[#FFFFFF] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
@@ -136,6 +88,12 @@ export default function PublicImageToPdfPage() {
           </div>
         </div>
       </section>
+      <aside className="kg" style={{background:"transparent",padding:"0 0 54px"}}>
+        <div className="kg-wrap" style={{maxWidth:940}}>
+          <h2 style={{marginBottom:16}}>Share the finished PDF</h2>
+          <p>For a café menu, put today’s prices on the first page and open the file on a phone. If you plan to replace it next month, use a stable public address or an editable QR destination.</p><Related links={[["Share a PDF by link","/tools/pdf-converter"],["Create a restaurant QR code","/qr-code/for-restaurant"]]}/>
+        </div>
+      </aside>
 
       {/* USE-CASE CARDS */}
       <section className="bg-[#FFFFFF] px-4 py-20 sm:px-6 lg:px-8">

@@ -1,3 +1,4 @@
+import { Trail, Related } from "@/components/marketing/guide-layout";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InstagramCaptionGenerator } from "@/components/tools/InstagramCaptionGenerator";
@@ -5,10 +6,8 @@ import { FooterCTA } from "@/components/footer-cta";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://kompi.app/tools/instagram-caption-generator" },
-  title:
-    "Free Instagram Caption Generator | Hooks, CTAs & Hashtags | Kompi Tools",
-  description:
-    "Generate Instagram captions with strong hooks, CTAs, and hashtag ideas tailored to your niche. Free, no login. Perfect for Reels, posts, stories, and carousels.",
+  title: "Free Instagram caption generator",
+  description: "Turn a post idea into caption options for an Instagram Reel, photo or carousel. Choose a tone and add details about what you want someone to do after reading.",
 };
 
 const faqs = [
@@ -64,65 +63,18 @@ export default function PublicInstagramCaptionGeneratorPage() {
   return (
     <main className="min-h-screen bg-[#F7F7F3] text-foreground">
       {/* HERO */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-x-0 top-[-7rem] -z-10 transform-gpu blur-3xl">
-          <div className="mx-auto h-64 max-w-3xl bg-gradient-to-r from-[#FF66C4] via-[#FF8AE2] to-[#FFD6F6] opacity-60" />
-        </div>
-
-        <div className="mx-auto flex min-h-[90vh] max-w-5xl flex-col items-center justify-center px-4 text-center sm:px-6 lg:px-8">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-medium text-[#1E2330] ring-1 ring-[#FFE0F5]">
-            <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#FF66C4] text-[10px] font-semibold text-white">
-              K
-            </span>
-            <span>Kompi Tools · Instagram caption generator</span>
-          </div>
-
-          <div className="space-y-7">
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-              Turn{" "}
-              <span className="bg-gradient-to-r from-[#FF66C4] to-[#FF8AE2] bg-clip-text text-transparent">
-                “caption later”
-              </span>{" "}
-              drafts into posts you actually hit publish on.
-            </h1>
-
-            <p className="mx-auto max-w-3xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
-              Choose your tone, post type, and topic. Kompi generates hooks,
-              body copy, CTAs, and simple hashtag ideas so you can stop staring
-              at the caption field and start posting.
-            </p>
-
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href="#instagram-caption-generator-tool"
-                className="inline-flex items-center justify-center rounded-full bg-[#1E2330] px-7 py-3 text-sm font-medium text-[#F7F7F3] shadow-md shadow-[#1E2330]/25 transition hover:bg-black"
-              >
-                Generate Instagram captions
-              </a>
-              <Link
-                href="/signup"
-                className="inline-flex items-center justify-center rounded-full border border-[#1E2330] bg-[#FFFFFF] px-7 py-3 text-sm font-medium text-[#1E2330] shadow-sm hover:bg-[#F7F7F3]"
-              >
-                Add to my Kompi dashboard
-              </Link>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-[#6B7280] sm:text-sm">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 ring-1 ring-[#FFE0F5]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
-                Runs 100% in your browser
-              </div>
-              <span>• No login or email required</span>
-              <span>• Works for posts, Reels, stories & carousels</span>
-            </div>
-          </div>
+      <section className="kg" style={{background:"transparent",paddingBottom:30}}>
+        <div className="kg-wrap" style={{maxWidth:940}}>
+          <Trail items={[["Free tools","/tools"],["Instagram caption generator","/tools/instagram-caption-generator"]]}/>
+          <h1 style={{maxWidth:"none",fontSize:"clamp(42px,5vw,70px)",margin:"22px 0 15px"}}>Free Instagram caption generator</h1>
+          <p className="kg-lede">Turn a post idea into caption options for an Instagram Reel, photo or carousel. Choose a tone and add details about what you want someone to do after reading.</p>
         </div>
       </section>
 
       {/* TOOL SECTION */}
       <section
         id="instagram-caption-generator-tool"
-        className="-mt-10 bg-[#F7F7F3] px-4 pb-20 pt-0 sm:px-6 lg:px-8"
+        className="scroll-mt-32 bg-[#F7F7F3] px-4 pb-20 pt-0 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-3xl rounded-[2rem] border border-[#FF8AE2] bg-[#FFFFFF] p-[1px]">
           <div className="rounded-[1.9rem] bg-[#FFFFFF] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
@@ -130,6 +82,12 @@ export default function PublicInstagramCaptionGeneratorPage() {
           </div>
         </div>
       </section>
+      <aside className="kg" style={{background:"transparent",padding:"0 0 54px"}}>
+        <div className="kg-wrap" style={{maxWidth:940}}>
+          <h2 style={{marginBottom:16}}>Connect the caption to the link</h2>
+          <p>For a workshop launch, finish with “Choose a Saturday in May from the link in my bio.” Put the date picker above the rest of your links. Use a different campaign label for the story sticker.</p><Related links={[["Tag your Instagram link","/blog/utm-builder-instagram"],["See paid bookings","/features/bookings"]]}/>
+        </div>
+      </aside>
 
       {/* PLAN-STYLE CARDS */}
       <section className="bg-[#FFFFFF] px-4 py-20 sm:px-6 lg:px-8">
