@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BioTitle } from "./bio-title";
 import { useState, useRef, useEffect } from "react";
 import { getImageProps } from "next/image";
 import { ArrowUpRight, ArrowLeft, ArrowRight, Check, X, Download, RotateCcw } from "lucide-react";
@@ -112,7 +113,7 @@ export function CardEditor() {
   return <div className="kh-wrap kh-split ks-editor">
     <div className="kh-copy">
       <span className="ks-kicker">Kompi Cards</span>
-      <h2>Style your<br/>link in bio.</h2>
+      <BioTitle/>
       <p>Try your name on a Kompi Card. Switch themes, drag or resize the stickers and see how a free download looks next to your links.</p>
       <div className="ks-controls">
         <label>Display name<input value={name} placeholder={creators[0].name} onChange={e=>setName(e.target.value)} maxLength={32}/></label>

@@ -25,3 +25,24 @@
   html:has(.kh),html:has(.kh) body {scroll-behavior:auto}
   .kh *,.kh *::before,.kh *::after {transition:none!important;animation:none!important}
 }
+
+/* The canvas follows the original baseline. The text sets the line width and
+   remains available for selection, screen readers and the static fallback. */
+.ks-bio-title>span,.ks-bio-word {display:inline-block;white-space:nowrap}
+.ks-bio-word {position:relative}
+.ks-bio-word canvas {
+  display:none;position:absolute;pointer-events:none;
+  top:-.172em;left:-.06em;width:2.4em;max-width:none;height:1.28em;
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .ks-bio-title[data-inflated]>span:first-child {transform:translateY(calc(-.055em * var(--bio-lift)))}
+  .ks-bio-title[data-inflated]>span:last-child {transform:translate(calc(var(--bio-shift,0em) * var(--bio-lift)),calc(.075em * var(--bio-lift)))}
+  .ks-bio-title[data-inflated] .ks-bio-word {color:transparent}
+  .ks-bio-title[data-inflated] canvas {
+    display:block;
+    filter:drop-shadow(.02em .047em .033em rgb(103 29 9 / calc(.34 * var(--bio-lift))));
+  }
+}
+@media (max-width:760px) {
+  .ks-bio-title {--bio-shift:-.31em}
+}
