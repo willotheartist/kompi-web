@@ -28,7 +28,7 @@ body:has(.ks-render) [data-kcard-contact-modal] form>p:last-child {color:#555;fo
 .ks-ticket span {margin-top:10px}
 .kh .ks-snapshot {left:-8%;bottom:26%;border-radius:16px;padding:16px;width:184px;font-size:var(--t-caption);font-weight:500;color:var(--muted)}
 .ks-snapshot b {display:block;font-size:var(--t-h3);font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:4px 0 8px;color:var(--ink)}
-.ks-snapshot svg {width:100%;height:auto;color:var(--accent)}
+.ks-snapshot>svg {width:100%;height:auto;color:var(--accent)}
 .ks-snapshot small {display:block;margin-top:4px;font-size:var(--t-caption)}
 .ks-stage .ks-ticket:hover,.ks-stage .ks-snapshot:hover {translate:0 -4px}
 /* Controls */
