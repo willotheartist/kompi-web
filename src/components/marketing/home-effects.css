@@ -1,41 +1,27 @@
-/* Artwork is vector-based. Only transforms animate on the ambient light layers. */
-.kh-light {position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 48% 105%,#74101b,transparent 57%),#3b070b}
-.kh-light>div {position:absolute;inset:0;will-change:transform}
-.kh-light svg {width:100%;height:100%;overflow:visible;opacity:.84}
-.kh-light::after,.kh-end::before {content:"";position:absolute;inset:0;pointer-events:none;opacity:.068;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.73' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E")}
-.kh-light::before {content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#34050b55,transparent 46%)}
-.kh .kh-motion {display:grid;place-items:center;position:fixed;bottom:18px;right:18px;z-index:12;background:#40060ce0;border-radius:50%;width:40px;height:40px;border:1px solid var(--rule);color:var(--gold)}
-.kh .kh-motion:hover {background:var(--gold);color:var(--wine)}
-@keyframes kh-light-sweep {
-  0% {transform:translate3d(-6%,6%,0)}
-  44% {transform:translate3d(2%,-3%,0)}
-  100% {transform:translate3d(10%,9%,0)}
+@keyframes kh-arrive {
+  from {opacity:0;translate:0 25px}
+  to {opacity:1;translate:0 0}
 }
-@keyframes kh-word {from{opacity:0;transform:translateY(.28em) rotate(5deg)}to{opacity:1;transform:none}}
-@keyframes kh-fan-out {from{opacity:0;transform:translate(-50%,20%) scale(.78)}}
-@keyframes kh-rise {from {opacity:0;translate:0 18px}}
-@keyframes kh-slide {to{transform:translateX(-50%)}}
-@keyframes kh-drop {from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-@media(prefers-reduced-motion:no-preference) {
-  .kh-glow {animation:kh-light-sweep 12s -4s ease-in-out infinite alternate}
-  .kh-hero h1 span span {animation:kh-word .82s cubic-bezier(.2,.85,.2,1) backwards}
-  .kh .kh-portrait {animation:kh-fan-out .94s .28s cubic-bezier(.17,.75,.18,1) backwards}
-  .kh .kh-tag,.kh-intro,.kh-start {animation:kh-rise .7s .45s ease-out backwards}
-  .kh-tape>div {animation:kh-slide 36s linear infinite}
-  .kh-menu[open] {animation:kh-drop .44s cubic-bezier(.25,.85,.25,1)}
-  .kh-preview,.kh details[open] p {animation:kh-rise .3s ease-out}
-  .kh-about h2 span {transition:opacity .38s}
-  .kh-moving .kh-about h2 span:not(.kh-read) {opacity:.39}
-  .kh-moving :is(.kh-row,.kh-numbers,.kh-stories,.kh-end h2) {transition:opacity .6s,translate .85s cubic-bezier(.2,.75,.2,1)}
-  .kh-moving :is(.kh-row,.kh-numbers,.kh-stories,.kh-end h2):not(.kh-visible) {opacity:0;translate:0 36px}
-  .kh:has(.kh-motion[aria-pressed="true"]) :is(.kh-tape>div,.kh-glow) {animation-play-state:paused}
+@keyframes kh-card-in {
+  from {opacity:0;translate:0 65px;rotate:4deg}
+  to {opacity:1;translate:0 0;rotate:0deg}
 }
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion:no-preference) {
+  .kh-intro h1, .kh-intro p, .kh-intro .kh-form {animation:kh-arrive .7s cubic-bezier(.16,.8,.22,1) backwards}
+  .kh-intro p {animation-delay:.08s}
+  .kh-intro .kh-form {animation-delay:.16s}
+  .kh-reel .kh-creator {animation:kh-card-in .82s cubic-bezier(.19,.8,.24,1) backwards}
+  .kh-gallery .kh-creator:nth-child(2) {animation-delay:.08s}
+  .kh-gallery .kh-creator:nth-child(3) {animation-delay:.16s}
+  .kh-gallery .kh-creator:nth-child(4) {animation-delay:.24s}
+  .kh-moving .kh-examples.kh-visible .kh-creator {animation-name:kh-card-in;animation-duration:.72s;animation-timing-function:cubic-bezier(.15,.8,.23,1);animation-fill-mode:backwards}
+  .kh-moving :is(.kh-art,.kh-copy,.kh-row,.kh-stories,.kh-end h2) {transition:translate .8s cubic-bezier(.2,.75,.2,1),opacity .56s}
+  .kh-moving :is(.kh-art,.kh-copy,.kh-row,.kh-stories,.kh-end h2,.kh-examples):not(.kh-visible):not(:focus-within) {opacity:0;translate:0 35px}
+  .kh-preview,.kh-menu[open],.kh-quick details[open]>div,.kh-faq details[open] p {animation:kh-arrive .25s ease-out}
+  .kh-art>img {transition:scale .75s cubic-bezier(.25,.72,.2,1)}
+  .kh-art:hover>img {scale:1.025}
+}
+@media (prefers-reduced-motion:reduce) {
   html:has(.kh),html:has(.kh) body {scroll-behavior:auto}
   .kh *,.kh *::before,.kh *::after {transition:none!important;animation:none!important}
-}
-@media(max-width:760px) {
-  .kh-light {mask-image:linear-gradient(#000 78%,transparent)}
-  .kh-light>div {width:148%;left:-18%;height:85%}
-  .kh .kh-motion {width:36px;height:36px;right:10px;bottom:10px}
 }
