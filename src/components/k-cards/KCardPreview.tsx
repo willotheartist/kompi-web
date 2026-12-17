@@ -142,6 +142,8 @@ type KCardPreviewProps = {
   products?: CardProduct[];
   /** Path prefix for product pages, e.g. "/william/p/". */
   productHrefBase?: string;
+  /** Let a preview show a product without opening checkout or logging a store visit. */
+  onProductPreview?: (product: CardProduct) => void;
   /** Editor only: makes stickers draggable, resizable and rotatable. */
   onStickersChange?: (next: KCardSticker[]) => void;
   /** Editor only: makes parts of the Card clickable to jump to their settings. */
@@ -189,6 +191,7 @@ export function KCardPreview({
   onStickersChange,
   products,
   productHrefBase,
+  onProductPreview,
   onEdit,
   overlayTarget,
   showKompiBadge,
@@ -488,7 +491,7 @@ export function KCardPreview({
                         {inner}
                       </a>
                     ) : (
-                      <button key={p.id} type="button" className={cls} style={style} onClick={onEdit ? () => onEdit({ type: "products" }) : undefined}>
+                      <button key={p.id} type="button" className={cls} style={style} onClick={onEdit ? () => onEdit({ type: "products" }) : onProductPreview ? () => onProductPreview(p) : undefined}>
                         {inner}
                       </button>
                     );

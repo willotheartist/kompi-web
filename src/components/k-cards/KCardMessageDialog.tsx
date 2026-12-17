@@ -178,7 +178,7 @@ export function KCardMessageDialog({ open, onClose, ownerName, avatar, intents, 
                       <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: 0.15, ease: EASE }} />
                     </svg>
                   </motion.span>
-                  <h2 className="mt-5 text-[22px] font-medium tracking-[-0.03em]">{emailOnly ? "You’re on the list" : "Message sent"}</h2>
+                  <h2 className="mt-5 text-[22px] font-medium tracking-[-0.03em]">{preview ? "Preview complete" : emailOnly ? "You’re on the list" : "Message sent"}</h2>
                   <p className="mt-2 max-w-[30ch] text-[15px] leading-relaxed text-[#696C72]">
                     {preview
                       ? "This is a preview — nothing was sent. On your live Card, messages go to your inbox."
@@ -210,7 +210,7 @@ export function KCardMessageDialog({ open, onClose, ownerName, avatar, intents, 
                           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#357452] opacity-50 [animation-duration:2.4s]" />
                           <span className="relative inline-flex size-1.5 rounded-full bg-[#357452]" />
                         </span>
-                        Goes straight to {who}’s inbox
+                        {preview ? "Demo only. Nothing will be sent." : `Goes straight to ${who}’s inbox`}
                       </p>
                     </div>
                   </div>
@@ -326,7 +326,7 @@ export function KCardMessageDialog({ open, onClose, ownerName, avatar, intents, 
                       </>
                     ) : (
                       <>
-                        {emailOnly ? "Send my email" : "Send message"}
+                        {preview ? "Preview sending" : emailOnly ? "Send my email" : "Send message"}
                         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-enabled:group-hover:translate-x-0.5" />
                       </>
                     )}

@@ -10,16 +10,16 @@
   .kh-intro h1, .kh-intro p, .kh-intro .kh-form {animation:kh-arrive .7s cubic-bezier(.16,.8,.22,1) backwards}
   .kh-intro p {animation-delay:.08s}
   .kh-intro .kh-form {animation-delay:.16s}
-  .kh-reel .kh-creator {animation:kh-card-in .82s cubic-bezier(.19,.8,.24,1) backwards}
-  .kh-gallery .kh-creator:nth-child(2) {animation-delay:.08s}
-  .kh-gallery .kh-creator:nth-child(3) {animation-delay:.16s}
-  .kh-gallery .kh-creator:nth-child(4) {animation-delay:.24s}
-  .kh-moving .kh-examples.kh-visible .kh-creator {animation-name:kh-card-in;animation-duration:.72s;animation-timing-function:cubic-bezier(.15,.8,.23,1);animation-fill-mode:backwards}
+  .ks-stage .ks-screen, .ks-offer {animation:kh-card-in .82s cubic-bezier(.19,.8,.24,1) backwards}
+  .kh-gallery .ks-example:nth-child(2) {animation-delay:.08s}
+  .kh-gallery .ks-example:nth-child(3) {animation-delay:.16s}
+  .kh-gallery .ks-example:nth-child(4) {animation-delay:.24s}
+  .kh-moving .kh-examples.kh-visible .ks-example {animation-name:kh-card-in;animation-duration:.72s;animation-timing-function:cubic-bezier(.15,.8,.23,1);animation-fill-mode:backwards}
   .kh-moving :is(.kh-art,.kh-copy,.kh-row,.kh-stories,.kh-end h2) {transition:translate .8s cubic-bezier(.2,.75,.2,1),opacity .56s}
   .kh-moving :is(.kh-art,.kh-copy,.kh-row,.kh-stories,.kh-end h2,.kh-examples):not(.kh-visible):not(:focus-within) {opacity:0;translate:0 35px}
-  .kh-preview,.kh-menu[open],.kh-quick details[open]>div,.kh-faq details[open] p {animation:kh-arrive .25s ease-out}
-  .kh-art>img {transition:scale .75s cubic-bezier(.25,.72,.2,1)}
-  .kh-art:hover>img {scale:1.025}
+  .ks-product-dialog[open],.kh-menu[open],.kh-quick details[open]>div,.kh-faq details[open] p {animation:kh-arrive .25s ease-out}
+  .ks-cover img {transition:scale .75s cubic-bezier(.25,.72,.2,1)}
+  .ks-offer:hover img {scale:1.025}
 }
 @media (prefers-reduced-motion:reduce) {
   html:has(.kh),html:has(.kh) body {scroll-behavior:auto}

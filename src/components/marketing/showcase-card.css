@@ -1,0 +1,159 @@
+/* The same renderer used on public Cards, with an outer frame for the homepage. */
+.ks-render {position:relative;width:100%;font:400 16px/1.5 var(--font-primary),Arial,sans-serif;letter-spacing:normal;color:#171717;text-align:left;overflow-wrap:anywhere}
+.ks-render button,.ks-render a {cursor:pointer}
+.ks-render>.relative>.isolate>div.relative.flex.w-full {padding:17px 20px 21px}
+.ks-render .mt-auto.flex.pb-4.pt-12 {padding:0}
+.ks-render .mb-6.flex.h-11 {margin-bottom:-14px}
+.ks-render .mb-8 {margin-bottom:20px}
+.ks-render .mt-2.flex.flex-col {gap:10px}
+.ks-render[data-theme-preview=win95]>.relative>.isolate>div.relative.flex.w-full {padding-bottom:56px}
+.ks-render:is([data-theme-preview=win95],[data-theme-preview=terminal]) .mb-6.flex.h-11 {margin-bottom:14px}
+body:has(.ks-render) [data-kcard-contact-modal] form>p:last-child {color:#555;font-size:14px}
+.ks-render button:hover,.ks-render a:hover {filter:brightness(.95)}
+.ks-device {width:min(100%,394px);position:relative;isolation:isolate;padding:7px;background:#282828;border-radius:45px;box-shadow:0 0 0 2px #666,0 0 0 4px #101010,0 25px 58px #0004;margin:auto;min-width:0}
+.ks-screen {position:relative;overflow:hidden;border-radius:38px}
+.ks-hero-card {width:min(100%,394px);margin:auto}
+.ks-hero-card .ks-render>div:first-child {min-height:617px}
+.ks-render .mb-6.flex.flex-wrap:empty {margin-bottom:8px}
+.ks-switch {display:flex;align-items:center;justify-content:center;gap:22px;margin-top:26px;font-size:16px}
+.ks-switch a,.ks-switch button,.ks-product-bar button {display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ks-switch button,.ks-product-bar button {border:1px solid #ffffff50;border-radius:50%;width:44px;height:44px;transition:background .2s,color .2s}
+.ks-switch button:hover {background:white;color:#171717}
+.ks-switch a:hover {text-decoration:underline;text-underline-offset:5px}
+.ks-stage {position:relative;isolation:isolate}
+.kh .ks-ticket,.kh .ks-snapshot {display:block;position:absolute;color:#171717;z-index:2;box-shadow:0 13px 36px #0003;transition:rotate .32s,translate .32s;letter-spacing:-.02em}
+.kh .ks-ticket {background:var(--yellow);padding:18px;border-radius:15px;rotate:10deg;right:-3%;top:11%;font-size:14px;font-weight:650}
+.ks-ticket svg:first-child {margin:auto}
+.ks-ticket span,.ks-snapshot span {display:flex;align-items:center;justify-content:space-between;gap:4px}
+.ks-ticket span {margin-top:14px}
+.kh .ks-snapshot {background:var(--green);rotate:-7deg;left:-10%;bottom:24%;border-radius:20px;padding:15px 18px;width:169px;font-size:16px;font-weight:600}
+.ks-snapshot b {display:block;font-size:36px;line-height:1;letter-spacing:-.05em;margin:4px 0 7px}
+.ks-snapshot small {display:block;margin-top:5px;font-size:14px;font-weight:500}
+.ks-stage .ks-ticket:hover,.ks-stage .ks-snapshot:hover {rotate:0deg;translate:0 -4px}
+.ks-shortcuts {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:29px 0 33px;border-top:1px solid #fff4}
+.ks-shortcuts a {display:inline-flex;align-items:center;gap:12px;font-size:clamp(17px,1.52vw,24px);font-weight:600;letter-spacing:-.025em}
+.ks-shortcuts svg {width:28px;height:28px;color:var(--pink);transition:rotate .3s}
+.ks-shortcuts a:nth-child(2) svg {color:var(--yellow)}
+.ks-shortcuts a:nth-child(3) svg {color:var(--blue)}
+.ks-shortcuts a:nth-child(4) svg {color:var(--green)}
+.ks-shortcuts a:nth-child(5) svg {color:var(--yellow)}
+.ks-shortcuts a:hover svg {rotate:-15deg}
+.ks-shortcuts a:hover {color:var(--yellow)}
+/* Controls */
+.ks-controls,.ks-panel,.ks-stats {background:white;border-radius:26px;padding:clamp(20px,2.25vw,32px);color:#171717;text-align:left}
+.ks-controls {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;max-width:540px}
+.ks-controls label,.ks-panel label {display:block;font-weight:600;font-size:16px}
+.kh :is(.ks-controls,.ks-panel) input:not([type=checkbox]) {display:block;background:#f3f3f2;padding:12px 14px;border-radius:10px;border:1px solid #0001;width:100%;font-size:16px;font-weight:500;margin-top:7px;text-overflow:ellipsis}
+.kh :is(.ks-controls,.ks-panel) input:focus-visible {outline:2px solid #3859ce;outline-offset:1px}
+.ks-colours,.ks-presets,.ks-options,.ks-options label,.ks-choices {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ks-controls .ks-colours {min-height:48px}
+.ks-colours button {border-radius:50%;width:36px;height:36px;display:grid;place-items:center;transition:scale .2s}
+.ks-colours button:hover {scale:1.1}
+.ks-colours button[aria-pressed=true] {outline:2px solid #171717;outline-offset:2px}
+.ks-presets,.ks-options {grid-column:1/-1}
+.kh .ks-presets button,.ks-choices button {border-radius:40px;padding:10px 15px;font-size:15px;font-weight:550;background:#f0f0ef}
+.kh .ks-presets button[aria-pressed=true],.ks-choices button[aria-pressed=true] {background:#171717;color:white}
+.ks-options {gap:24px}
+.ks-options label {cursor:pointer}
+.ks-options input {accent-color:#171717;width:20px;height:20px}
+.ks-editor small {display:block;font-size:15px;margin:13px 0 25px}
+.ks-editor .ks-device {background:#1c1c1c;box-shadow:0 0 0 2px #666,0 0 0 4px #101010,0 25px 58px #4b1b3229}
+.ks-editor .ks-render>div:first-child {min-height:555px}
+/* Example products */
+.ks-product-dialog {margin:auto;border:none;padding:0;background:white;color:#171717;width:min(92vw,425px);max-height:90dvh;border-radius:26px;text-align:left;overscroll-behavior:contain;font-family:var(--font-primary),Arial,sans-serif}
+.ks-product-dialog::backdrop {background:#111b;backdrop-filter:blur(6px)}
+.ks-product-dialog>div {padding:24px}
+.ks-product-bar {display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.ks-product-bar button {background:#eee}
+.ks-product-dialog h3 {font-size:32px;letter-spacing:-.04em;line-height:1;font-weight:700;margin:19px 0 8px}
+.ks-product-dialog p {font-size:17px;margin:16px 0;line-height:1.45}
+.ks-product-dialog .ks-notice {font-size:15px;color:#595959}
+.ks-start {display:flex;gap:10px;align-items:center;justify-content:center;background:#171717;color:white;border-radius:42px;padding:16px;font-weight:600}
+/* Card gallery */
+.ks-example {position:relative;scroll-snap-align:start;min-width:0;container-type:inline-size;transition:translate .3s}
+.ks-example:hover {translate:0 -7px}
+.ks-example {display:flex;flex-direction:column}
+.ks-thumb {flex:1;display:flex;overflow:hidden;pointer-events:none;position:relative;border-radius:22px}
+.ks-thumb .ks-render {display:flex;flex-direction:column;zoom:.8}
+.ks-thumb .ks-render>.relative {flex:1}
+.ks-thumb .ks-render>div:first-child {min-height:550px}
+.ks-example>a {display:flex;align-items:center;justify-content:space-between;padding:15px 2px;font-size:17px;gap:5px}
+.ks-example>a::after {content:"";position:absolute;inset:0}
+/* Example Card routes */
+.ks-standalone {min-height:100svh;background:#171717;padding:24px 14px 42px;font-family:var(--font-primary),Arial,sans-serif;color:white}
+.ks-standalone nav,.ks-layout,.ks-standalone>p {width:min(100%,472px);margin:auto}
+.ks-standalone nav,.ks-standalone nav a {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ks-standalone nav {padding:6px 2px 24px;font-weight:550;font-size:16px}
+.ks-standalone nav a:hover {text-decoration:underline}
+.ks-layout {border-radius:36px;color:#171717;overflow:hidden}
+.ks-standalone>p {font-size:15px;color:#bbb;text-align:center;padding:20px 26px}
+.ks-layout section {padding:25px 20px;font-size:16px;border-top:1px solid #0002}
+.ks-layout h1 {font-size:43px;letter-spacing:-.04em;font-weight:750;line-height:1;margin:9px 0}
+.ks-work {display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:20px 0}
+.ks-work img {width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.ks-work img:first-child {grid-column:1/-1;aspect-ratio:1.2}
+.ks-layout section a {display:block;text-align:center;padding:14px;border-radius:50px;background:#fff;font-weight:550}
+@media (max-width:1340px) {
+  .kh .ks-ticket {right:-7%;scale:.76;top:16%;transform-origin:right top}
+  .kh .ks-snapshot {left:-12%;scale:.75;transform-origin:left bottom}
+  .ks-thumb .ks-render {zoom:.7}
+}
+@media (max-width:1199px) {
+  .kh .ks-ticket,.kh .ks-snapshot {display:none}
+  .kh .kh-gallery {grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin:auto}
+  .ks-thumb .ks-render {zoom:1}
+  .ks-controls {display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+  .ks-controls label:first-child:not(.ks-options label) {width:100%}
+}
+@media (max-width:900px) {
+  .ks-shortcuts {gap:10px}
+  .ks-shortcuts a {gap:6px;font-size:16px}
+  .ks-shortcuts svg {width:23px}
+  .ks-thumb .ks-render {zoom:.9}
+}
+@media (max-width:760px) {
+  .ks-stage {width:100%;max-width:394px;margin:auto}
+  .ks-shortcuts {padding:28px 0;justify-content:center;gap:16px 21px;flex-wrap:wrap}
+  .ks-shortcuts a {font-size:16px}
+  .ks-device {padding:5px;border-radius:36px}
+  .ks-screen {border-radius:31px}
+  .ks-switch {gap:15px;margin-top:21px}
+  .ks-controls {max-width:410px;margin:auto}
+  .kh .kh-gallery {grid-template-columns:none;margin-inline:calc(-1 * var(--gut));max-width:none}
+  .ks-thumb .ks-render {zoom:.8}
+  .ks-example>a {font-size:16px}
+  .ks-editor .ks-device {max-width:390px}
+}
+@media (max-width:390px) {
+  .ks-render>.relative>.isolate>div.relative.flex.w-full {padding-inline:12px}
+  .ks-switch {gap:10px;font-size:15px}
+  .ks-thumb .ks-render {zoom:.72}
+  .ks-standalone nav {font-size:14px}
+}
+
+.kh .ks-options button,.ks-sample-file {display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:600}
+.kh .ks-options button {margin-left:auto;font-size:15px}
+.ks-options button:hover,.ks-sample-file:hover {text-decoration:underline}
+.ks-sample-file {border-radius:9px;padding:13px 18px;background:#ffe16a;color:#171717}
+.ks-access summary {font-weight:600;cursor:pointer}
+.ks-edit-device .ks-render span {overflow-wrap:anywhere}
+@media (min-width:1341px) and (max-width:1410px) {
+  .kh .ks-snapshot {left:-12%;scale:.93}
+  .kh .ks-ticket {right:-5%;top:13%;scale:.92}
+}
+@media (min-width:1200px) and (max-width:1240px) {
+  .kh .ks-ticket {right:-9%;scale:.7}
+  .kh .ks-snapshot {left:-12.5%;scale:.69}
+}
+@media (max-width:760px) {
+  .ks-editor .kh-copy {display:contents}
+  .kh-section .ks-editor.kh-wrap {gap:0;text-align:center;align-items:center}
+  .ks-editor .ks-edit-device {margin:28px auto 11px}
+  .ks-editor small,.ks-editor .kh-cta {order:1}
+  .ks-editor .ks-controls {width:100%;gap:12px;padding:17px}
+  .ks-editor .ks-options {gap:14px;flex-wrap:wrap}
+  .ks-editor .ks-presets {gap:6px}
+  .kh .ks-editor .ks-presets button {font-size:14px;padding:10px 9px}
+  .ks-editor .ks-options label {font-size:15px;gap:6px}
+  .ks-editor small {max-width:300px}
+}

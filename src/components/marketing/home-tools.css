@@ -1,0 +1,97 @@
+/* Store */
+.ks-store {background:#fffdf6}
+.ks-analytics {background:var(--blue)}
+.ks-catalogue {border-bottom:1px solid #1717174a}
+.kh .ks-catalogue button {display:flex;width:100%;gap:17px;align-items:center;text-align:left;font-size:clamp(21px,1.75vw,26px);line-height:1.15;font-weight:600;border-top:1px solid #1717174a;letter-spacing:-.026em;padding:20px 0;transition:padding .24s,background .24s}
+.ks-catalogue button svg:last-child {margin-left:auto}
+.kh .ks-catalogue button:hover,.kh .ks-catalogue button[aria-pressed=true] {background:var(--yellow);padding-inline:17px}
+.ks-offer {background:white;box-shadow:0 12px 54px #31252315,0 0 0 1px #17171712;border-radius:31px;overflow:hidden;width:min(100%,488px)}
+.ks-cover {aspect-ratio:1.25;position:relative;isolation:isolate;overflow:hidden}
+.ks-cover img {z-index:-1;object-position:center 30%}
+.ks-cover span {display:inline-block;border-radius:40px;background:white;color:#171717;padding:8px 16px;font-size:15px;font-weight:600;margin:18px}
+.ks-offer-body {padding:clamp(21px,2.25vw,32px)}
+.ks-offer-body>div {display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.kh .ks-offer h3,.ks-offer strong {font-size:clamp(26px,2.27vw,34px);letter-spacing:-.035em;line-height:1.05;font-weight:700}
+.ks-offer strong {white-space:nowrap}
+.kh .ks-offer p {font-size:18px;margin:15px 0 24px;min-height:4.26em;color:#484848}
+.ks-offer .kh-cta {width:100%}
+.kh .ks-fees {font-size:15px;margin-top:22px;text-align:center}
+/* Activity */
+.ks-stats,.ks-panel {width:min(100%,582px);min-width:0;box-shadow:0 22px 48px #17171716}
+.ks-stat-top,.ks-stat-top>div,.ks-measure,.ks-axis,.ks-bars>div {display:flex;align-items:center;justify-content:space-between}
+.ks-stat-top {gap:12px;flex-wrap:wrap}
+.ks-stat-top strong {font-size:21px;line-height:1.1;letter-spacing:-.03em}
+.ks-stat-top>div,.ks-measure {border-radius:12px;background:#f1f1ef;padding:4px}
+.kh :is(.ks-stat-top,.ks-measure) button {font-size:15px;padding:7px 13px;border-radius:9px;font-weight:600;flex:1;transition:color .2s,background .2s}
+.kh :is(.ks-stat-top,.ks-measure) button[aria-pressed=true] {background:#171717;color:white}
+.ks-totals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:26px 0 19px}
+.kh .ks-totals button {display:flex;flex-direction:column;gap:8px;justify-content:space-between;text-align:left;padding:15px 12px;border-radius:15px;font-size:15px;line-height:1.14;font-weight:550;background:#f5f6f7}
+.kh .ks-totals button[aria-pressed=true] {background:#ffe16a}
+.ks-totals b {font-weight:700;font-size:clamp(27px,2.75vw,40px);letter-spacing:-.04em}
+.ks-chart {height:150px;width:100%;position:relative}
+.ks-chart svg {width:100%;height:100%;overflow:visible}
+.ks-chart input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:crosshair}
+.ks-chart:focus-within {outline:2px solid #3859ce;outline-offset:3px}
+.ks-axis {font-size:14px;margin:11px 0 25px;color:#535355}
+.ks-axis b {font-weight:600;color:#171717}
+.ks-bars {display:grid;gap:7px;margin-top:16px;font-size:16px;line-height:1.2;letter-spacing:-.015em}
+.ks-bars>div {position:relative;isolation:isolate;padding:12px;overflow:hidden;border-radius:9px}
+.ks-bars i {position:absolute;left:0;top:0;bottom:0;z-index:-1;background:#dfe6ff;border-radius:9px;transition:width .45s}
+.ks-bars>div:nth-child(2) i {background:#f6d2eb}
+.ks-bars>div:nth-child(3) i {background:#cde6c7}
+.ks-bars b {font-weight:600}
+/* QR and URL builders */
+.ks-panel {max-width:496px}
+.kh .ks-panel small {display:block;text-align:center;margin-top:15px;font-size:15px;color:#575757}
+.kh .ks-panel button:disabled {cursor:default;opacity:.55;transform:none}
+.kh .ks-panel input[aria-invalid=true] {border-color:#b63836}
+.kh .ks-qr .kh-cta {width:100%}
+.ks-qr .ks-colours {justify-content:center;gap:16px;margin:6px 0 29px}
+.ks-scan {width:min(100%,302px);aspect-ratio:1;margin:auto;display:grid;place-items:center;background:white;text-align:center}
+.ks-scan svg {width:72%;height:auto}
+.ks-link .ks-presets {margin:19px 0;gap:7px}
+.kh .ks-link .ks-presets button {text-transform:capitalize}
+.ks-tagged {color:#505050;font-size:16px;overflow-wrap:anywhere;max-height:111px;overflow:auto}
+.kh .ks-copy-link {display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:#2747ad;margin:5px 0;padding:6px 0}
+.ks-copy-link:hover {text-decoration:underline}
+.ks-down {display:block;width:40px;height:40px;margin:8px auto;padding:8px;border-radius:50%;background:var(--yellow)}
+.ks-short {background:var(--pink);display:flex;justify-content:center;align-items:center;gap:13px;border-radius:18px;font-weight:650;padding:24px 14px;letter-spacing:-.033em;margin-top:21px;font-size:clamp(23px,2vw,32px);line-height:1.1;overflow-wrap:anywhere}
+.ks-short svg {width:1.2em;height:1.2em}
+@media(max-width:1100px) {
+  .ks-stats,.ks-panel {padding:21px}
+  .ks-stat-top strong {font-size:18px}
+  .ks-totals {gap:5px}
+  .kh .ks-totals button {padding:12px 8px;font-size:14px}
+  .kh :is(.ks-stat-top,.ks-measure) button {font-size:14px;padding:8px}
+  .kh .ks-presets button {padding:10px 13px}
+}
+@media(max-width:860px) {
+  .ks-chart {height:126px}
+  .ks-totals b {font-size:25px}
+  .ks-stats {padding:16px}
+  .kh .ks-measure button {padding:8px 4px}
+  .kh .ks-offer p {min-height:0;font-size:17px}
+  .ks-bars {font-size:15px}
+}
+@media(max-width:760px) {
+  .ks-catalogue {max-width:470px;margin:auto}
+  .kh .ks-catalogue button {padding:15px 0;font-size:20px}
+  .ks-cover {aspect-ratio:1.36}
+  .ks-stat-top strong {max-width:106px}
+  .kh .ks-link .ks-presets button {font-size:14px;padding:9px 12px}
+  .ks-axis,.kh .ks-panel small {font-size:14px}
+  .ks-panel {padding:19px}
+  .ks-offer-body {padding:20px}
+  .ks-short {font-size:22px}
+}
+@media(max-width:365px) {
+  .ks-stats {padding:13px}
+  .ks-stat-top strong {font-size:16px}
+  .ks-totals b {font-size:23px}
+  .kh .ks-totals button {padding:10px 4px}
+  .ks-measure {flex-wrap:wrap}
+  .kh .ks-measure button {min-width:40%}
+  .ks-short {font-size:19px}
+  .ks-bars>div {padding-inline:7px}
+  .ks-axis {flex-direction:column;gap:3px}
+}

@@ -1,29 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Instrument_Serif } from "next/font/google";
+import { storeFeePercent } from "@/lib/store";
 import QRCode from "react-qr-code";
-import { ArrowRight, ArrowUpRight, Plus, Link2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus, Link2, ContactRound, ShoppingBag, ChartNoAxesColumn, QrCode } from "lucide-react";
 import { FooterCTA } from "@/components/footer-cta";
 import { HomeMotion } from "@/components/marketing/home-motion";
-import { CreatorGallery, HandleForm, StudioHeader, StyleDemo } from "@/components/marketing/home-studio";
+import { HomeAnchor, HandleForm, StudioHeader } from "@/components/marketing/home-studio";
 import { appUrl } from "@/lib/urls";
 import { PLANS, PLAN_LIMITS } from "@/lib/plan-limits";
 import "@/components/marketing/home.css";
 import "@/components/marketing/home-effects.css";
 
-const display = Instrument_Serif({ weight: "400", subsets: ["latin"], variable: "--kh-display", display: "swap" });
+import { HeroCard, CardEditor, CardGallery } from "@/components/marketing/showcase-card";
+import { ShopDemo, AnalyticsDemo, QRDemo, LinkDemo } from "@/components/marketing/home-tools";
 export const metadata: Metadata = {
-  title: { absolute: "Kompi — Cards, QR Codes & Short Links" },
-  description: "Build a link in bio with Kompi Cards, design QR codes for print and track short links. Start free with one Card, five saved codes and twenty links.",
+  title: { absolute: "Kompi — Link in Bio, Digital Store, QR Codes & Short Links" },
+  description: "Build a link in bio, sell downloads and take bookings with a Kompi Card. Create QR codes and short links, then track clicks, traffic sources and signups.",
   alternates: { canonical: "https://kompi.app" },
 };
 const faqs = [
   ["What can I make with Kompi?", "Create a Kompi Card for your links and contact details, design and save QR codes, and turn long URLs into short links. Manage everything from your dashboard."],
+  ["What can I sell on my Card?", "Sell downloads, book paid sessions, put a private link behind a one-time payment or accept tips. You can also offer a free download in exchange for an email address."],
+  ["How do payments work?", `Connect Stripe to accept payments. Kompi charges a ${storeFeePercent("FREE")}% platform fee on the Free plan and ${storeFeePercent("STARTER")}% on paid plans. Stripe’s payment processing fees apply separately.`],
   ["Can I start for free?", "Yes. Free includes one Kompi Card, five saved QR codes and twenty short links. You can also generate a direct QR code without an account. No card details needed."],
   ["Can I change a QR destination after printing?", "Yes, if you create a saved dynamic QR code. Update its destination in your dashboard and keep using the same printed code. A direct QR code stores its content in the image, so changing that content requires a new code."],
-  ["What can I see in my analytics?", "See visits through your short links and dynamic QR destinations, plus views of your public Kompi Cards. A visit can come from a scan or a shared link. Repeat visits count too."],
-  ["Where can I find more Kompi tools?", "Choose Free tools in the menu for the full collection. The journal has guides to choosing and using them."],
+  ["What can I see in my analytics?", "Compare Card views, short link clicks, subscribers and messages over time. Break traffic down by campaign, country, device or referrer. A visit to a dynamic QR destination can come from a scan or a shared link, and repeat visits count."],
+  ["How do I shorten a link?", "Paste a destination into the short link builder and choose an available code. You can give each channel a different short link to compare clicks, even if all of them lead to the same page."],
   ["Can I cancel my subscription?", "You can manage or cancel your subscription through the billing portal in Settings. Your current paid plan remains available until the end of its billing period."],
 ];
 
@@ -38,41 +41,32 @@ function Hero() {
   return <section className="kh-hero" aria-labelledby="kh-title">
     <div className="kh-wrap kh-split">
       <div className="kh-intro">
-        <h1 id="kh-title">Your world,<br/><span>in one link.</span></h1>
-        <p>Build a link in bio for your work, your socials and your shop. Share your Kompi Card anywhere and see what people click.</p>
+        <h1 id="kh-title">Your links.<br/>Your shop.<br/><span>One Card.</span></h1>
+        <p>Build a Kompi Card for your link in bio. Sell digital products, take bookings and collect emails. Share QR codes and short links, then track clicks in one dashboard.</p>
         <HandleForm id="kh-hero-message"/>
       </div>
-      <CreatorGallery hero/>
-    </div>
-  </section>;
-}
-
-const products = [
-  {id:"cards", title:<>Make your bio<br/>feel like you.</>, text:"Pick a colour, add a photo and put your most important links up front. Try the colours on Nico’s Card to see how it works.", url:"/features/kompi-cards", action:"Explore Kompi Cards"},
-  {id:"codes", title:<>Take it off<br/>the screen.</>, text:"Print a QR code on a poster, menu or product label. When plans change, update the destination of a dynamic code without printing it again.", url:"/qr-code-generator",action:"Create a QR code"},
-  {id:"links", title:<>Short link.<br/>Big match.</>, text:"Turn a long booking URL into a link that fits on a flyer. Point it to the next event and track how many visits it brings in.", url:"/features/url-shortener",action:"Explore short links"},
-];
-
-function Products() {
-  return <div id="products">{products.map(({id,title,text,url,action},i) =>
-    <section key={id} id={id} className={"kh-section kh-" + id}>
-      <div className="kh-wrap kh-split">
-        <div className="kh-copy">
-          <h2>{title}</h2><p>{text}</p>
-          <Link className="kh-cta" href={url}>{action}<ArrowUpRight size={21}/></Link>
-        </div>
-        <div className="kh-art">
-          {i === 0 ? <StyleDemo/> : <>
-            <Image alt="" fill sizes="(max-width: 900px) 95vw, 640px" src={i === 1 ? "/solutions/solutions25.png" : "/kompifour.png"}/>
-            {i === 1 ? <div className="kh-sticker">
-              <QRCode value="https://kompi.app/qr-code-generator" size={180} aria-label="Scan to open Kompi’s QR generator" bgColor="#ffe16a" fgColor="#171717"/>
-              <span>Try Kompi</span>
-            </div> : <div className="kh-url" aria-label="Sample link"><Link2/>kompi.app/r/tennis<ArrowUpRight/></div>}
-          </>}
-        </div>
+      <div className="ks-stage">
+        <HeroCard/>
+        <HomeAnchor className="ks-ticket" href="#codes" aria-label="Try the QR code generator">
+          <QRCode value="https://kompi.app/qr-code-generator" level="M" size={116} fgColor="#171717" bgColor="#ffe16a"/>
+          <span>Make a QR code <ArrowUpRight size={16}/></span>
+        </HomeAnchor>
+        <HomeAnchor className="ks-snapshot" href="#analytics">
+          <span>Link clicks <ArrowUpRight size={20}/></span>
+          <b>2,481</b>
+          <svg viewBox="0 0 167 43" fill="none" aria-hidden="true"><path d="M2 37 18 33 27 24 39 34 49 30 62 32 80 15 91 24 103 16 113 13 123 19 135 7 150 13 164 3" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>
+          <small>Sample analytics</small>
+        </HomeAnchor>
       </div>
-    </section>
-  )}</div>;
+    </div>
+    <nav className="kh-wrap ks-shortcuts" aria-label="Explore Kompi">
+      <HomeAnchor href="#cards"><ContactRound/>Kompi Cards</HomeAnchor>
+      <HomeAnchor href="#store"><ShoppingBag/>Sell products</HomeAnchor>
+      <HomeAnchor href="#analytics"><ChartNoAxesColumn/>Analytics</HomeAnchor>
+      <HomeAnchor href="#codes"><QrCode/>QR codes</HomeAnchor>
+      <HomeAnchor href="#links"><Link2/>Short links</HomeAnchor>
+    </nav>
+  </section>;
 }
 
 function Pricing() {
@@ -95,17 +89,21 @@ function Pricing() {
 
 
 export default function HomePage() {
-  return <div className={`kh ${display.variable}`} id="hero">
+  return <div className="kh" id="hero">
     <StudioHeader/>
     <main>
       <Hero/>
-      <Products/>
+      <section className="kh-section kh-cards" id="cards"><CardEditor/></section>
+      <ShopDemo/>
+      <AnalyticsDemo/>
+      <QRDemo/>
+      <LinkDemo/>
       <section className="kh-wrap kh-block" id="examples">
         <div className="kh-row">
-          <h2>Find your style.</h2>
+          <h2>Explore example Cards.</h2>
           <Link href="/customers" className="kh-cta"><ArrowRight/><span>Explore use cases</span></Link>
         </div>
-        <CreatorGallery/>
+        <CardGallery/>
       </section>
       <Pricing/>
       <section id="faq" className="kh-wrap kh-block">
@@ -123,7 +121,7 @@ export default function HomePage() {
         </Link>)}</div>
       </section>
       <section className="kh-end">
-        <h2>Make it yours.</h2>
+        <h2>Get your Card.</h2>
         <HandleForm id="kh-bottom-message"/>
       </section>
     </main>

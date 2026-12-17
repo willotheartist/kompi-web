@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef, useState, type ComponentProps, type FormEvent } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, ChevronDown, Check, X } from "lucide-react";
+import { ArrowUpRight, Menu, ChevronDown, X } from "lucide-react";
 import { appUrl } from "@/lib/urls";
 
 // Keep fragment visits in Next's navigation history, including a second
@@ -26,9 +25,11 @@ function Mark() {
 }
 
 const products = [
-  ["Kompi Cards", "/features/kompi-cards"],
-  ["QR codes", "/qr-code-generator"],
-  ["Short links", "/features/url-shortener"],
+  ["Kompi Cards", "#cards"],
+  ["Sell products", "#store"],
+  ["Analytics", "#analytics"],
+  ["QR codes", "#codes"],
+  ["Short links", "#links"],
 ];
 
 export function StudioHeader() {
@@ -44,7 +45,7 @@ export function StudioHeader() {
     <HomeAnchor href="#pricing" onClick={close}>Pricing</HomeAnchor>
     <Link href="/blog" onClick={close}>Learn</Link>
   </>;
-  const productList = products.map(([label,url]) => <Link href={url} onClick={close} key={url}>{label}<ArrowUpRight size={18}/></Link>);
+  const productList = products.map(([label,url]) => <HomeAnchor href={url} onClick={close} key={url}>{label}<ArrowUpRight size={18}/></HomeAnchor>);
   return <header className="kh-header">
     <div className="kh-nav">
       <HomeAnchor href="#hero" className="kh-brand" aria-label="Kompi home" onClick={close}><Mark/>Kompi</HomeAnchor>
@@ -116,83 +117,4 @@ export function HandleForm({ id }: { id: string }) {
     </div>
     <small id={id} role="status">{error || "Free to start. No credit card needed."}</small>
   </form>;
-}
-
-const people = [
-  { name: "Theo Bennett", city: "Brooklyn", role: "Photographer", photo: "/solutions/solutions23.png",
-    bio: "Portraits, studio sessions and the occasional roll of 35mm film.", links: ["Portrait series", "Shop prints", "Book a shoot"] },
-  { name: "Nico Cruz", city: "London", role: "Stylist / Creative Director", photo: "/kompiimage18.png",
-    bio: "Vintage finds and new looks from my studio in Hackney.", links: ["The summer edit", "Shop my looks", "Book a fitting"] },
-  { name: "Maya Reed", city: "Los Angeles", role: "Producer / DJ", photo: "/kompiimage7.png",
-    bio: "New tracks, late-night sets and all my upcoming shows.", links: ["Listen to the EP", "Tour dates", "Bookings"] },
-  { name: "Jules Carter", city: "Melbourne", role: "Tennis Coach", photo: "/kompifour.png",
-    bio: "Group lessons, one-to-one coaching and weekend club sessions.", links: ["Book a lesson", "Club calendar", "Find the courts"] },
-  { name: "Olivia Park", city: "Seoul", role: "Art Director", photo: "/kompiimage8.png",
-    bio: "Art direction for independent labels and new voices in fashion.", links: ["Campaigns", "Studio notes", "Work with me"] },
-  { name: "Alex Rivera", city: "Austin", role: "Chef / Food Writer", photo: "/tips/one.png",
-    bio: "A weekly recipe, supper club dates and news from my kitchen.", links: ["Friday recipes", "Supper club", "My cookbook"] },
-  { name: "Isa Silva", city: "Lisbon", role: "Designer / Illustrator", photo: "/kompisix.png",
-    bio: "Illustrated identities, objects and a growing collection of prints.", links: ["Selected work", "Print shop", "Commissions"] },
-  { name: "Finn Hayes", city: "Berlin", role: "Artist / Musician", photo: "/kompiimage19.png",
-    bio: "Field recordings, new releases and tickets for my next show.", links: ["Live sessions", "Tickets", "Merch"] },
-];
-const tones = ["Yellow", "Pink", "Blue", "Green"];
-
-function Bio({ index, tone }: { index: number; tone: number }) {
-  const person = people[index];
-  return <div className={"kh-bio kh-tone-" + tone} aria-live="polite">
-    <Image src={person.photo} alt="" width={112} height={112}/>
-    <h3>{person.name}</h3>
-    <p>{person.role} · {person.city}</p>
-    <ul>{person.links.map(link => <li key={link}>{link}<ArrowUpRight size={18}/></li>)}</ul>
-  </div>;
-}
-
-export function StyleDemo() {
-  const [tone, setTone] = useState(0);
-  return <div className="kh-demo">
-    <Bio index={1} tone={tone}/>
-    <div className="kh-palette" role="group" aria-label="Preview a card colour">
-      {tones.map((label,i) => <button key={label} className={"kh-tone-" + i} type="button"
-        aria-pressed={i === tone} aria-label={label} onClick={() => setTone(i)}>{tone === i && <Check size={20}/>}</button>)}
-    </div>
-  </div>;
-}
-
-export function CreatorGallery({ hero = false }: { hero?: boolean }) {
-  const modal = useRef<HTMLDialogElement>(null);
-  const [index, setIndex] = useState(0);
-  const start = hero ? 0 : 4;
-  const show = (i: number) => { setIndex(i); modal.current?.showModal(); };
-  const cycle = (step: number) => setIndex(i => (i + step + people.length) % people.length);
-  return <>
-    <div className={hero ? "kh-gallery kh-reel" : "kh-gallery kh-examples"} aria-label="Sample Kompi Cards">
-      {people.slice(start, start + 4).map((p, i) =>
-        <button type="button" className={"kh-creator kh-tone-" + i} key={p.name} onClick={() => show(i + start)}
-          aria-label={`View ${p.name}’s example profile`} aria-haspopup="dialog">
-          <span className="kh-city">{p.city}</span>
-          <span className="kh-name">{p.name}</span>
-          <span className="kh-role">{p.role}</span>
-          <span className="kh-photo"><Image src={p.photo} alt="" fill priority={hero && i < 2} loading={hero && i < 2 ? undefined : hero ? "eager" : "lazy"}
-              sizes="(max-width: 760px) 270px, (max-width: 1200px) 24vw, 340px"/></span>
-          <span className="kh-caption">{p.bio}</span>
-          <span className="kh-view">View profile</span>
-        </button>)}
-    </div>
-    <dialog ref={modal} className="kh-lightbox" aria-label="Sample Kompi Card"
-      onClick={e => { if (e.target === e.currentTarget) modal.current?.close(); }}
-      onKeyDown={e => { if (e.key === "ArrowLeft") cycle(-1); if (e.key === "ArrowRight") cycle(1); }}>
-      <div className="kh-preview">
-        <div className="kh-preview-head"><span>Example {index+1} of {people.length}</span>
-          <button onClick={() => modal.current?.close()} aria-label="Close preview"><X/></button>
-        </div>
-        <Bio index={index} tone={index%4}/>
-        <div className="kh-preview-bar">
-          <button aria-label="Previous example" onClick={() => cycle(-1)}><ArrowLeft/></button>
-          <a href={appUrl("/signup")}>Create your card <ArrowUpRight size={18}/></a>
-          <button aria-label="Next example" onClick={() => cycle(1)}><ArrowRight/></button>
-        </div>
-      </div>
-    </dialog>
-  </>;
 }
