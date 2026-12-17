@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type ComponentProps, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Menu, ChevronDown, X } from "lucide-react";
 import { appUrl } from "@/lib/urls";
@@ -19,9 +20,8 @@ export function HomeAnchor({ href, onClick, ...props }: ComponentProps<"a"> & { 
 }
 
 function Mark() {
-  return <svg width="34" height="32" viewBox="0 0 34 32" fill="none" aria-hidden="true">
-    <path d="M4 4v24M26 4 14 16l12 12M16 4l-6 6m0 12 6 6" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>;
+  return <Image className="kh-mark" src="/brand/kompi-cloud-k.webp" alt=""
+    width={161} height={192} loading="eager" unoptimized/>;
 }
 
 const products = [
