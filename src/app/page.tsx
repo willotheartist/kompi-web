@@ -5,6 +5,7 @@ import { storeFeePercent } from "@/lib/store";
 import QRCode from "react-qr-code";
 import { ArrowRight, ArrowUpRight, Plus, Link2, ContactRound, ShoppingBag, ChartNoAxesColumn, QrCode } from "lucide-react";
 import { FooterCTA } from "@/components/footer-cta";
+import { CloudLine } from "@/components/marketing/cloud-line";
 import { HomeMotion } from "@/components/marketing/home-motion";
 import { HomeAnchor, HandleForm, StudioHeader } from "@/components/marketing/home-studio";
 import { appUrl } from "@/lib/urls";
@@ -41,7 +42,7 @@ function Hero() {
   return <section className="kh-hero" aria-labelledby="kh-title">
     <div className="kh-wrap kh-split">
       <div className="kh-intro">
-        <h1 id="kh-title">Your links.<br/>Your shop.<br/><span>One Card.</span></h1>
+        <h1 id="kh-title">Your links.<br/>Your shop.<br/><CloudLine before="One" word="Card."/></h1>
         <p>Build a Kompi Card for your link in bio. Sell digital products, take bookings and collect emails. Share QR codes and short links, then track clicks in one dashboard.</p>
         <HandleForm id="kh-hero-message"/>
       </div>
@@ -121,7 +122,7 @@ export default function HomePage() {
         </Link>)}</div>
       </section>
       <section className="kh-end">
-        <h2>Get your Card.</h2>
+        <h2><CloudLine before="Get your" word="Card."/></h2>
         <HandleForm id="kh-bottom-message"/>
       </section>
     </main>

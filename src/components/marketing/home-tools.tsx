@@ -10,6 +10,7 @@ import { appUrl } from "@/lib/urls";
 import { storeFeePercent } from "@/lib/store";
 import { offers, offerNames } from "./showcase-data";
 import { ProductDetails } from "./showcase-card";
+import { CloudLine } from "./cloud-line";
 import "./home-tools.css";
 
 const shopIcons = [FileDown, CalendarDays, Gift, Lock, Heart];
@@ -22,7 +23,7 @@ export function ShopDemo() {
     <div className="kh-wrap kh-split">
       <div className="kh-copy">
         <span className="ks-kicker">Products & payments</span>
-        <h2>Sell straight<br/>from your bio.</h2>
+        <h2><CloudLine word="Sell" after="straight"/><br/><span>from your bio.</span></h2>
         <p>Turn a follower into a customer without sending them to another shop. Add a product to your Card and connect Stripe to get paid.</p>
         <div className="ks-catalogue" role="group" aria-label="Explore product types">
           {offerNames.map((name,i)=>{
@@ -83,7 +84,7 @@ export function AnalyticsDemo() {
     <div className="kh-wrap kh-split">
       <div className="kh-copy">
         <span className="ks-kicker">Analytics</span>
-        <h2>What made<br/>them click?</h2>
+        <h2><span>What made</span><br/><CloudLine before="them" word="click?"/></h2>
         <p>Compare the link in your Instagram bio with the QR code on a flyer. Track clicks, Card views, new subscribers and messages over 7, 30 or 90 days.</p>
         <p>Find your best traffic sources, see which devices people use and compare campaigns before you run the next one.</p>
         <a className="kh-cta" href={appUrl("/signup?callbackUrl=%2Fanalytics")}>Start tracking <ArrowUpRight size={19}/></a>
@@ -162,7 +163,7 @@ export function QRDemo(){
     <div className="kh-wrap kh-split">
       <div className="kh-copy">
         <span className="ks-kicker">QR code generator</span>
-        <h2>From print<br/>to your page.</h2>
+        <h2><span>From print</span><br/><CloudLine before="to your" word="page."/></h2>
         <p>Put a menu, a booking page or your Kompi Card on a poster. Paste a URL and download a print-ready SVG for free.</p>
         <p>Need to change the destination later? Create a dynamic code in Kompi to edit the link and measure visits after printing.</p>
         <Link className="kh-cta" href="/qr-code-generator">Open the full generator <ArrowUpRight size={19}/></Link>
@@ -199,7 +200,7 @@ export function LinkDemo(){
     <div className="kh-wrap kh-split">
       <div className="kh-copy">
         <span className="ks-kicker">Link shortener</span>
-        <h2>Shorten links.<br/>Track clicks.</h2>
+        <h2><CloudLine before="Shorten" word="links."/><br/><span>Track clicks.</span></h2>
         <p>Give a long address a name people can remember. Use a different campaign link for each channel to see where clicks come from.</p>
         <p>Try a custom code and copy the tagged destination here. Sign up to check availability and publish a short link.</p>
         <a className="kh-cta" href={appUrl("/signup?callbackUrl=%2Flinks%2Fnew")}>Create a short link <ArrowUpRight size={19}/></a>
