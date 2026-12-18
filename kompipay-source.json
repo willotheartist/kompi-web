@@ -1,0 +1,10 @@
+{
+  "repository": "willotheartist/kompipay",
+  "commit": "209893cb58a8fcd3eae3f559c2142e53a59e4d27",
+  "files": {
+    "src/lib/kompipay/core.ts": "cf57535f207a30e9cf5e903c12e5a13427a6b54592c00eaac179033987745cc5",
+    "src/lib/kompipay/MoneyDesk.tsx": "53b9d306f4087b8c5611706ed2b4eb86673db2facc05abc1c44a81a47e12ffb4",
+    "src/lib/kompipay/desk.module.css": "8dd47ea70c3099481438deb3389d14f36a3dfe1de233067c5d4c15c749df403e",
+    "tests/kompipay-core.test.mjs": "06d41229352c5e5f16f6f04faac465910ec5a515b3df58aea878d3058b273531"
+  }
+}

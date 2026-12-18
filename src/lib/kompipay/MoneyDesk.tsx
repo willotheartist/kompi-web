@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { ArrowDownToLine, ArrowUpRight, Check, ChevronDown, Copy, Search, Wallet } from "lucide-react"
-import { activity, cash, ledgerCsv, statement, type MoneyRow } from "./core"
+import { activity, cash, reviewLink, ledgerCsv, statement, type MoneyRow } from "./core"
 import s from "./desk.module.css"
 
 const dateLabel = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" })
@@ -19,7 +19,7 @@ function download(rows: MoneyRow[], currency: string) {
 function nextStep(row: MoneyRow) {
   if (row.needsReview) return "Payment received. Check the member’s account before recording this sale again."
   if (row.bankPending) return "Checkout started. Verify the payment status before requesting payment again."
-  if (row.status === "REQUIRES_PAYMENT") return "Confirm that payment is still outstanding before following up."
+  if (row.status === "REQUIRES_PAYMENT") return "Confirm the link was sent and is still unpaid before following up. A draft becomes available after 48 hours without a checkout."
   if (row.status === "PENDING") return "Checkout is open or awaiting confirmation. Check the payment status before contacting the buyer."
   if (row.status === "REFUNDED") return "Full refund recorded. Check Stripe for any fees retained."
   if (row.status === "FAILED") return "Check the reason for failure before retrying."
@@ -39,9 +39,11 @@ export function MoneyDesk({rows,store,asOf,limited}: {rows: MoneyRow[]; store: b
   const reset=()=>{setFilter("All");setSearch("");setLimit(25);expand("");setCopy("")}
   const eligible=rows.filter(r=>r.currency.toUpperCase()===currency && (days==="all" || Date.parse(r.created)>=asOf-Number(days)*86400000))
   const totals=statement(eligible,currency)
+  const toReview=store?[]:eligible.filter(r=>reviewLink(r,asOf))
+  const reviewTotal=toReview.reduce((sum,r)=>sum+r.amount,0)
   const money=(v:number)=>cash(v,currency)
   const query=search.trim().toLowerCase()
-  const visible=eligible.filter(r=>(filter==="All"||filter===activity(r)) && (!query || [r.id,r.party,r.title,r.source].some(v=>v.toLowerCase().includes(query))))
+  const visible=eligible.filter(r=>(filter==="All"||(filter==="Review links"?reviewLink(r,asOf):filter===activity(r))) && (!query || [r.id,r.party,r.title,r.source].some(v=>v.toLowerCase().includes(query))))
   const sources=new Map<string,number>()
   for(const r of eligible) if(r.status==="PAID") sources.set(r.source,(sources.get(r.source)||0)+r.amount)
   const ranked=Array.from(sources).sort((a,b)=>b[1]-a[1])
@@ -84,15 +86,16 @@ export function MoneyDesk({rows,store,asOf,limited}: {rows: MoneyRow[]; store: b
         <Link href={store?"/dashboard/earn/payouts":"/dashboard/payments"}>{store?"View payouts":"View payments"} <ArrowUpRight size={16}/></Link>
       </section>
     </div>
-    <p className={s.hint}>Based on order creation date, in UTC. Full refunds are excluded from sales. Check Stripe for partial refunds, disputes and exact settlements.</p>
+    <p className={s.hint}>Based on order creation date, in UTC. {store?"Full refunds are excluded from sales. Check Stripe for partial refunds, disputes and exact settlements.":"Checkout started includes sessions still open or awaiting confirmation. Check Stripe for refunds, disputes and exact settlements."}</p>
     {totals.review>0 && <button className={s.review} onClick={()=>{reset();setFilter("Check delivery")}}>Check delivery of {totals.review} paid {totals.review===1?"order":"orders"} <ArrowUpRight size={18}/></button>}
+    {toReview.length>0 && <button className={s.review} onClick={()=>{reset();setFilter("Review links")}}>Review {toReview.length} {toReview.length===1?"link":"links"} with no checkout after 48h · {money(reviewTotal)} <ArrowUpRight size={18}/></button>}
     <section className={s.list}>
       <div className={s.head}>
         <h2>Activity <span>{visible.length}</span></h2>
         <div className={s.actions}>
           <label className={s.find}><Search size={17}/><input aria-label="Find an order" placeholder="Search orders" value={search} onChange={e=>{setSearch(e.target.value);setLimit(25)}}/></label>
           <select aria-label="Filter status" value={filter} onChange={e=>{setFilter(e.target.value);setLimit(25)}}>
-            <option value="All">All statuses</option>{statuses.map(st=><option key={st}>{st}</option>)}
+            <option value="All">All statuses</option>{toReview.length>0&&<option>Review links</option>}{statuses.map(st=><option key={st}>{st}</option>)}
           </select>
         </div>
       </div>
@@ -117,7 +120,7 @@ export function MoneyDesk({rows,store,asOf,limited}: {rows: MoneyRow[]; store: b
             </dl>
             <div className={s.actions}>
               {r.href&&<Link href={r.href}>View order <ArrowUpRight size={16}/></Link>}
-              {!store && r.status==="REQUIRES_PAYMENT" && !r.bankPending && <button type="button" onClick={async()=>{
+              {!store && reviewLink(r,asOf) && <button type="button" onClick={async()=>{
                 try {await navigator.clipboard.writeText("Hi, just checking whether you still need the payment link for "+r.title+" ("+money(r.amount)+"). If you’ve already paid, please let us know so we can check it.");setCopy("ok")} catch {setCopy("error")}
               }}>{copy==="ok"?<Check size={16}/>:<Copy size={16}/>}{copy==="ok"?"Draft copied":copy==="error"?"Copy unavailable":"Copy follow-up draft"}</button>}
             </div>

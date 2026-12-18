@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import {quoteStore,quoteLink,decideStore,storeCharge,statement,ledgerCsv,activity,cash} from "../src/lib/kompipay/core.ts"
+import {quoteStore,quoteLink,decideStore,storeCharge,statement,ledgerCsv,activity,cash,reviewLink} from "../src/lib/kompipay/core.ts"
 const o={id:"order",stripeAccountId:"acct_seller",stripeCheckoutSessionId:"cs_order",amountCents:45000,currency:"gbp",feeCents:2250,status:"PENDING"}
 const s={id:"cs_order",metadata:{kompi:"store",orderId:"order"},status:"complete",payment_status:"paid",amount_total:45000,currency:"gbp"}
 const item={id:"a",status:"PAID",title:"Guide",source:"Digital",party:"Guest",currency:"GBP",amount:45000,fee:2250,created:"2026-01-01",paid:"2026-01-02"}
@@ -44,4 +44,13 @@ test("gross revenue excludes free, refunded, pending and foreign orders",()=>{
 test("CSV neutralises formula cells, escapes quotes and uses major units",()=>{
  const csv=ledgerCsv([{...item,party:' =cmd',title:'A "B"'},{...item,currency:"JPY"}])
  assert.ok(csv.includes("' =cmd"));assert.ok(csv.includes('A ""B""'));assert.ok(csv.includes("427.50"));assert.ok(csv.includes('"42750"'))
+})
+
+test("review unstarted requests only after 48 hours, never while a payment may be processing",()=>{
+ const link={...item,status:"REQUIRES_PAYMENT",paid:null}
+ const at=Date.parse(link.created)+48*3600_000
+ assert.equal(reviewLink(link,at-1),false)
+ assert.equal(reviewLink(link,at),true)
+ assert.equal(reviewLink({...link,bankPending:true},at),false)
+ for(const status of ["PAID","CANCELLED","PENDING","FAILED","REFUNDED","DRAFT"])assert.equal(reviewLink({...link,status},at),false)
 })

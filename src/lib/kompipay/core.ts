@@ -80,6 +80,12 @@ export function activity(r: MoneyRow) {
   if (r.status === "PENDING" || r.status === "REQUIRES_PAYMENT") return "Open"
   return "Draft"
 }
+/** Review only. An unstarted link might never have been sent. Never send a reminder automatically. */
+export function reviewLink(r: MoneyRow, asOf: number) {
+  return r.status === "REQUIRES_PAYMENT" && !r.bankPending && !r.needsReview &&
+    Date.parse(r.created) <= asOf - 48 * 3600_000
+}
+
 export function statement(rows: MoneyRow[], currency: string) {
   let gross = 0, fees = 0, paid = 0, open = 0, processing = 0, refunded = 0, review = 0
   for (const r of rows) {
