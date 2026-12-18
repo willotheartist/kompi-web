@@ -321,7 +321,7 @@ export function ProductView({ product: p, look, seller, preview, previewSlots, c
             </p>
           )}
           <p className="mt-3 flex items-center justify-center gap-1.5 text-[12.5px] text-[#A3A7AD]">
-            {freeNow ? "Delivered to your inbox instantly" : <><LockKeyhole size={12} /> Secure checkout with Stripe</>}
+            {freeNow ? "Delivered to your inbox instantly" : <><LockKeyhole size={12} /> KompiPay · Secure checkout with Stripe</>}
           </p>
         </div>
 

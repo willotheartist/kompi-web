@@ -4,6 +4,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { apiError, ApiError } from "@/lib/api-errors";
 import { rateLimit, requestIp } from "@/lib/rate-limit";
+import { storeCharge } from "@/lib/kompipay/core";
 import { getStripe } from "@/lib/stripe";
 import { PUBLIC_PROFILE_URL } from "@/lib/urls";
 import { MIN_CHARGE_CENTS, bookingSlots, discountAmount, readBookingRules, storeFeeCents } from "@/lib/store";
@@ -100,24 +101,27 @@ export async function POST(req: NextRequest) {
     const back = body.handle ? `${PUBLIC_PROFILE_URL}/${encodeURIComponent(body.handle)}/p/${encodeURIComponent(product.slug)}` : PUBLIC_PROFILE_URL;
     const image = product.coverImage?.startsWith("https://") ? [product.coverImage] : undefined;
     try {
+      const charge = storeCharge(order);
       const session = await getStripe().checkout.sessions.create(
         {
           mode: "payment",
           line_items: [{ quantity: 1, price_data: { currency: product.currency, unit_amount: amount, product_data: { name: product.title.slice(0, 120), ...(product.subtitle ? { description: product.subtitle.slice(0, 300) } : {}), ...(image ? { images: image } : {}) } } }],
           ...(body.email ? { customer_email: body.email } : {}),
-          ...(fee > 0 ? { payment_intent_data: { application_fee_amount: fee, metadata: { orderId: order.id } } } : { payment_intent_data: { metadata: { orderId: order.id } } }),
+          payment_intent_data: charge.payment_intent_data,
+          ...(product.type === "BOOKING" ? { payment_method_types: ["card" as const] } : {}),
           success_url: `${orderUrl(order.accessToken)}?session_id={CHECKOUT_SESSION_ID}`,
           cancel_url: back,
           expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
-          metadata: { orderId: order.id, kompi: "store" },
+          metadata: charge.metadata,
         },
-        { stripeAccount: workspace.stripeConnectAccountId },
+        charge.options,
       );
+      if (!session.url) throw new ApiError("Checkout unavailable.", 502);
       await prisma.order.update({ where: { id: order.id }, data: { stripeCheckoutSessionId: session.id } });
-      await prisma.product.update({ where: { id: product.id }, data: { clicks: { increment: 1 } } });
+      await prisma.product.update({ where: { id: product.id }, data: { clicks: { increment: 1 } } }).catch(() => {});
       return NextResponse.json({ url: session.url });
     } catch (e) {
-      await prisma.order.update({ where: { id: order.id }, data: { status: "CANCELLED" } });
+      await prisma.order.updateMany({ where: { id: order.id, status: "PENDING", stripeCheckoutSessionId: null }, data: { status: "CANCELLED" } });
       throw e instanceof ApiError ? e : new ApiError("Checkout couldn't start. Please try again.", 502);
     }
   } catch (e) {

@@ -25,9 +25,9 @@ export async function POST(req: NextRequest) {
     const account = event.account;
     if (event.type === "account.updated") {
       await syncConnectAccount(event.data.object as Stripe.Account);
-    } else if (account && ["checkout.session.completed", "checkout.session.async_payment_succeeded", "checkout.session.expired"].includes(event.type)) {
+    } else if (account && ["checkout.session.completed", "checkout.session.async_payment_succeeded", "checkout.session.async_payment_failed", "checkout.session.expired"].includes(event.type)) {
       const session = event.data.object as Stripe.Checkout.Session;
-      if (session.metadata?.kompi === "store") await applyCheckoutSession(session, account);
+      if (session.metadata?.kompi === "store") await applyCheckoutSession(session, account, event.type === "checkout.session.async_payment_failed");
     } else if (account && event.type === "charge.refunded") {
       const charge = event.data.object as Stripe.Charge;
       const pi = typeof charge.payment_intent === "string" ? charge.payment_intent : charge.payment_intent?.id;

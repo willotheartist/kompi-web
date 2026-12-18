@@ -9,7 +9,9 @@ export const metadata = { title: "Orders" };
 
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000);
 
-export default async function OrdersPage() {
+export default async function OrdersPage({ searchParams }: { searchParams: Promise<{order?:string}> }) {
+  const { order } = await searchParams;
+  const requested = typeof order === "string" && order.length <= 64 ? order : undefined;
   const user = await requireUser();
   const workspace = await getActiveWorkspace(user.id);
   if (!workspace) return null;
@@ -22,8 +24,17 @@ export default async function OrdersPage() {
     take: 500,
     include: { product: { select: { id: true, title: true, type: true, coverImage: true, booking: true, durationMin: true } } },
   }), storeHandle(workspace.id)]);
+  if (requested && !orders.some(o => o.id === requested)) {
+    const extra = await prisma.order.findFirst({
+      where: { id: requested, workspaceId: workspace.id },
+      include: { product: { select: { id: true, title: true, type: true, coverImage: true, booking: true, durationMin: true } } },
+    });
+    if (extra) orders.push(extra);
+  }
   return (
     <OrdersClient
+      key={requested || "list"}
+      requested={requested}
       handle={handle}
       orders={orders.map((o) => ({
         id: o.id,

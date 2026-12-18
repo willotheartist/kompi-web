@@ -1,3 +1,4 @@
+import { decideStore } from "./kompipay/core";
 import { randomBytes } from "node:crypto";
 import type Stripe from "stripe";
 import type { Order, Product, Workspace } from "@prisma/client";
@@ -56,14 +57,15 @@ export async function reconcileOrder(order: OrderWithProduct): Promise<OrderWith
   return applyCheckoutSession(session, order.stripeAccountId);
 }
 
-export async function applyCheckoutSession(session: Stripe.Checkout.Session, accountId: string): Promise<OrderWithProduct> {
+export async function applyCheckoutSession(session: Stripe.Checkout.Session, accountId: string, failed = false): Promise<OrderWithProduct> {
   const order = await prisma.order.findFirst({ where: { stripeCheckoutSessionId: session.id, stripeAccountId: accountId }, include: { product: true, workspace: true } });
   if (!order) throw new Error("Order not found for checkout session");
-  if (order.status !== "PENDING") return order;
-  if (session.status === "expired") {
-    return prisma.order.update({ where: { id: order.id }, data: { status: "CANCELLED" }, include: { product: true, workspace: true } });
+  const decision = decideStore(order, session, accountId, failed);
+  if (decision === "cancel") {
+    await prisma.order.updateMany({ where: { id: order.id, status: "PENDING" }, data: { status: "CANCELLED" } });
+    return prisma.order.findUniqueOrThrow({ where: { id: order.id }, include: { product: true, workspace: true } });
   }
-  if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") return order;
+  if (decision !== "paid") return order;
   const paymentIntent = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id;
   const updated = await prisma.order.updateMany({
     where: { id: order.id, status: "PENDING" },
@@ -116,7 +118,14 @@ export async function deliverOrder(order: OrderWithProduct) {
 
 /** Frees booking slots held by checkouts that were abandoned. */
 export async function releaseStaleHolds(productId: string) {
-  await prisma.order.updateMany({ where: { productId, status: "PENDING", createdAt: { lt: new Date(Date.now() - 35 * 60_000) } }, data: { status: "CANCELLED" } });
+  const stale = { productId, status: "PENDING" as const, createdAt: { lt: new Date(Date.now() - 35 * 60_000) } };
+  await prisma.order.updateMany({ where: { ...stale, stripeCheckoutSessionId: null }, data: { status: "CANCELLED" } });
+  // A timeout alone is insufficient. A buyer may have paid just before expiry.
+  const holds = await prisma.order.findMany({
+    where: { ...stale, stripeCheckoutSessionId: { not: null }, bookingStart: { gte: new Date() } },
+    include: { product: true, workspace: true }, orderBy: { bookingStart: "asc" }, take: 8,
+  });
+  await Promise.all(holds.map(o => reconcileOrder(o).catch(() => o)));
 }
 
 // ---------------- Calendar ----------------

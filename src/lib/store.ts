@@ -1,3 +1,5 @@
+import { STORE_FREE_PERCENT, kompiPercent, quoteStore } from "./kompipay/core";
+
 // Kompi store: shared rules for products, prices, fees and booking slots.
 // Safe to import from client components (no server-only imports here).
 
@@ -15,12 +17,12 @@ export const CURRENCIES = ["gbp", "usd", "eur", "cad", "aud"] as const;
 export type CurrencyId = (typeof CURRENCIES)[number];
 
 /** Kompi's cut of each sale: 5% on Free, nothing on paid plans. */
-export const STORE_FEE_PERCENT_FREE = 5;
+export const STORE_FEE_PERCENT_FREE = STORE_FREE_PERCENT;
 export function storeFeePercent(plan?: string | null) {
-  return !plan || plan === "FREE" ? STORE_FEE_PERCENT_FREE : 0;
+  return kompiPercent(plan);
 }
 export function storeFeeCents(amountCents: number, plan?: string | null) {
-  return Math.round((amountCents * storeFeePercent(plan)) / 100);
+  return quoteStore(amountCents, plan).fee;
 }
 
 /** Stripe's minimum charge is roughly 30p / 50¢. */

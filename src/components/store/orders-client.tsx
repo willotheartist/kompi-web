@@ -470,10 +470,10 @@ function OrderPanel({ order, onClose }: { order: OrderRow; onClose: () => void }
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
-export function OrdersClient({ orders, handle }: { orders: OrderRow[]; handle: string | null }) {
+export function OrdersClient({ orders, handle, requested }: { requested?: string; orders: OrderRow[]; handle: string | null }) {
   const [filter, setFilter] = useState<FilterId>("all");
   const [query, setQuery] = useState("");
-  const [open, setOpen] = useState<OrderRow | null>(null);
+  const [open, setOpen] = useState<OrderRow | null>(() => orders.find(o => o.id === requested) ?? null);
   const [now] = useState(() => Date.now());
 
   const upcoming = useMemo(
@@ -510,7 +510,9 @@ export function OrdersClient({ orders, handle }: { orders: OrderRow[]; handle: s
         <OrdersEmpty handle={handle} />
       ) : (
         <>
-          <Stats orders={orders} currency={currency} upcoming={upcoming.length} />
+          {orders.every(o => o.currency === currency) ?
+            <Stats orders={orders} currency={currency} upcoming={upcoming.length} /> :
+            <Link href="/dashboard/earn/kompipay" className="mb-4 inline-flex items-center gap-2 text-sm">View sales and fees by currency in KompiPay <ArrowRight size={15} /></Link>}
           {upcoming.length > 0 && <ComingUp orders={upcoming.slice(0, 8)} onOpen={setOpen} />}
 
           <div className="mb-3 flex flex-wrap items-center gap-2">
