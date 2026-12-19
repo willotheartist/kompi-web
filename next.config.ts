@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
       "./node_modules/.prisma/client/*.wasm",
     ],
   },
+  // The homepage is the static Cinematic 3D site in public/cinematic.
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/cinematic/index.html" }], afterFiles: [], fallback: [] };
+  },
+  async headers() {
+    return ["assets", "motion", "film"].map((dir) => ({
+      source: `/cinematic/${dir}/:path*`,
+      headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+    }));
+  },
   experimental: {
     // Keep recently visited / hover-prefetched dashboard pages in the client cache
     // briefly, so going back and forth between pages is instant.

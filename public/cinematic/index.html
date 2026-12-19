@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Kompi · Link in bio, digital products, QR codes and short links</title>
+    <meta
+      name="description"
+      content="Create your link in bio with Kompi. Sell digital products, take bookings, collect emails and track visits from QR codes and short links in one dashboard."
+    />
+    <meta name="theme-color" content="#111311" />
+    <link rel="canonical" href="https://kompi.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kompi" />
+    <meta property="og:url" content="https://kompi.app/" />
+    <meta property="og:title" content="Kompi · Link in bio, digital products, QR codes and short links" />
+    <meta property="og:description" content="Create your link in bio with Kompi. Sell digital products, take bookings, collect emails and track visits from QR codes and short links in one dashboard." />
+    <meta property="og:image" content="https://kompi.app/kompicollage.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/cinematic/assets/mark.svg" />
+    <link
+      rel="preload"
+      href="/cinematic/assets/inter.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/cinematic/motion/card-small.webp" as="image" media="(max-width:760px) and (prefers-reduced-motion:no-preference)" />
+    <link rel="preload" href="/cinematic/motion/card.webp" as="image" media="(min-width:761px) and (prefers-reduced-motion:no-preference)" />
+    <link rel="preload" href="/cinematic/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/cinematic/assets/nothingyoucoulddo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/cinematic/film/tall.webp" as="image" media="(max-aspect-ratio: 4/5)">
+    <link rel="preload" href="/cinematic/film/wide.webp" as="image" media="(aspect-ratio > 4/5)">
+    <link rel="stylesheet" href="/cinematic/styles.css" />
+    <link rel="stylesheet" href="/cinematic/homepage.css" />
+    <script src="/cinematic/assets/lenis.min.js" defer></script>
+    <script src="/cinematic/assets/qr.js" defer></script>
+    <script src="/cinematic/app.js" defer></script>
+    <script src="/cinematic/lettering.js" defer></script>
+    <link rel="stylesheet" href="/cinematic/film.css">
+    <script src="/cinematic/film.js" defer></script>
+  </head>
+  <body class="cinema dimensional">
+    <a class="skip" href="#overview">Skip to the tools</a>
+    <header class="header">
+      <nav aria-label="Main">
+        <a class="brand" href="#top" aria-label="Kompi home"
+          ><img src="/cinematic/assets/mark.svg" width="42" height="46" alt="" />Kompi</a
+        >
+        <button
+          class="mobile-trigger pair"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          <span>Menu</span><i data-i="menu"></i>
+        </button>
+        <div id="mobile-nav" class="mobile-nav" data-lenis-prevent hidden></div>
+        <div class="nav-options">
+          <button
+            data-menu="products"
+            aria-controls="products-menu"
+            aria-expanded="false"
+          >
+            Products <i data-i="down"></i>
+          </button>
+          <button
+            data-menu="explore"
+            aria-controls="explore-menu"
+            aria-expanded="false"
+          >
+            Solutions <i data-i="down"></i>
+          </button>
+          <a href="#pricing">Pricing</a>
+          <button
+            data-menu="help"
+            aria-controls="help-menu"
+            aria-expanded="false"
+          >
+            Help <i data-i="down"></i>
+          </button>
+          <div id="panels"></div>
+        </div>
+        <div class="join">
+          <a
+            href="https://app.kompi.app/signin"
+            class="login"
+            aria-label="Log in"
+            title="Log in"
+            ><i data-i="user"></i></a
+          ><a href="https://app.kompi.app/signup" class="pair"
+            ><span>Join us</span><i data-i="right"></i
+          ></a>
+        </div>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="opening" aria-label="Kompi for creators">
+        <div class="pinned">
+          <div class="mosaic" aria-hidden="true">
+            <div class="strip left"><div></div></div>
+            <div class="brand-cell"><div class="brand"><img src="/cinematic/assets/mark.svg" alt="">Kompi</div></div>
+            <div class="hint-cell"><span>Explore the tools <i data-i="down"></i></span></div>
+            <div class="strip right"><div></div></div>
+          </div>
+          <div class="film-frame">
+            <div class="screen" aria-hidden="true">
+              <picture><source media="(max-aspect-ratio:4/5)" srcset="/cinematic/film/tall.webp">
+              <img src="/cinematic/film/wide.webp" alt="" fetchpriority="high"></picture>
+              <video class="movie" id="reel" playsinline muted loop disablepictureinpicture preload="none"></video>
+            </div>
+            <div class="veil"></div>
+            <h1 class="title"><span>Your links.</span><br><span class="cloud-line">One <span class="cloud-word" data-word="Card.">Card.<canvas aria-hidden="true"></canvas></span></span></h1>
+            <div class="hero-base">
+              <div>
+                <p>Sell downloads, take bookings and collect emails.<br> All from one link in your bio.</p>
+                <a class="start" href="https://app.kompi.app/signup">Get started now</a>
+              </div>
+            </div>
+            <button type="button" class="pause" aria-label="Pause motion" title="Pause motion"><i data-i="pause"></i></button>
+            <h2 class="intertitle">Meet your<br><span class="cloud-line">Kompi <span class="cloud-word" data-word="Card.">Card.<canvas aria-hidden="true"></canvas></span></span></h2>
+          </div>
+        </div>
+      </section>
+      <div class="wash"><section id="overview" class="overview shell">
+        <div class="section-intro">
+          <h2>Five tools. One dashboard.</h2>
+          <p>Build your Card, share it online or in print, and see which links bring people back.</p>
+        </div>
+        <div class="files">
+          <a class="folder" href="#cards" style="--paper:#b6dbff;--edge:#87b9fe;--letter:#10101b;--rotate:-12deg">
+            <div class="folio" aria-hidden="true"><img loading="lazy" width="240" height="240" src="/cinematic/assets/pass.webp" alt=""><div class="pocket"></div></div>
+            <div class="folder-title">Kompi Cards<i data-i="right"></i></div>
+            <p>Style your link in bio with themes and stickers.</p>
+          </a>
+          <a class="folder" href="#shop" style="--paper:#ff513c;--edge:#e33822;--letter:#10101b;--rotate:9deg">
+            <div class="folio" aria-hidden="true"><img loading="lazy" width="240" height="240" src="/cinematic/assets/shop.webp" alt=""><div class="pocket"></div></div>
+            <div class="folder-title">Sell products<i data-i="right"></i></div>
+            <p>Offer downloads, bookings, paid links and tips.</p>
+          </a>
+          <a class="folder" href="#analytics" style="--paper:#1363d4;--edge:#0a45a8;--letter:white;--rotate:-5deg">
+            <div class="folio" aria-hidden="true"><img loading="lazy" width="240" height="240" src="/cinematic/assets/stats.webp" alt=""><div class="pocket"></div></div>
+            <div class="folder-title">Analytics<i data-i="right"></i></div>
+            <p>See which posts, codes and links drive visits.</p>
+          </a>
+          <a class="folder" href="#qr" style="--paper:#c4cbff;--edge:#989fea;--letter:#10101b;--rotate:9deg">
+            <div class="folio" aria-hidden="true"><img loading="lazy" width="240" height="240" src="/cinematic/assets/qr.webp" alt=""><div class="pocket"></div></div>
+            <div class="folder-title">QR codes<i data-i="right"></i></div>
+            <p>Change a destination after printing.</p>
+          </a>
+          <a class="folder" href="#links" style="--paper:#251d54;--edge:#130e37;--letter:white;--rotate:-9deg">
+            <div class="folio" aria-hidden="true"><img loading="lazy" width="240" height="240" src="/cinematic/assets/chain.webp" alt=""><div class="pocket"></div></div>
+            <div class="folder-title">Short links<i data-i="right"></i></div>
+            <p>Track each campaign with a custom link.</p>
+          </a>
+        </div>
+      </section>
+      </div>
+      <section class="builder shell" id="cards">
+        <div class="section-intro">
+          <div class="kicker">Kompi Cards</div>
+          <h2><span class="cloud-line"><span class="cloud-lead">Style your</span> link in <span class="cloud-word" data-word="bio.">bio.<canvas aria-hidden="true"></canvas></span></span></h2>
+          <p>
+            Try your name on a Kompi Card. Pick a theme, drag and resize the stickers, then add a product to your links.
+          </p>
+        </div>
+        <div class="edit-grid">
+          <div class="controls">
+            <div class="group">
+              <span>Choose a creator</span>
+              <div id="faces"></div>
+            </div>
+            <label for="name">Display name</label
+            ><input
+              type="text"
+              id="name"
+              maxlength="32"
+              autocomplete="off"
+              value="Nico Cruz"
+            />
+            <div class="group">
+              <span>Choose a colour</span>
+              <div id="colours"></div>
+            </div>
+            <label for="theme-choice">Card theme</label>
+            <select id="theme-choice">
+              <option value="classic">Classic</option><option value="ivory">Ivory</option>
+              <option value="windows">Windows 95 · Paid</option><option value="terminal">Terminal · Paid</option>
+            </select>
+            <button type="button" class="toggle" aria-pressed="true" id="stickers">Show stickers<span></span></button>
+            <button
+              type="button"
+              class="toggle"
+              aria-pressed="true"
+              id="product"
+            >
+              Show a product <span></span>
+            </button>
+            <div class="actions">
+              <a
+                class="btn primary"
+                id="make"
+                href="https://app.kompi.app/signup"
+                >Create your Card <i data-i="right"></i></a
+              ><button class="minor" id="reset">Reset</button>
+            </div>
+            <small id="notice" aria-live="polite"
+              >Preview only. <a href="https://kompi.app/features/kompi-cards">Explore Kompi Cards</a></small
+            >
+          </div>
+          <div class="stage">
+            <div data-model="pass" class="prop pass"></div>
+            <div data-model="key" class="prop key"></div>
+            <div class="sticker-frame">
+              <div id="example"></div>
+              <div id="stick-set" aria-label="Card stickers">
+                <button type="button" class="sticker" data-item="0" aria-label="Camera sticker. Move with the arrow keys. Press plus or minus to resize." aria-pressed="true"><img src="/cinematic/assets/camera.webp" alt="" draggable="false"></button>
+                <button type="button" class="sticker" data-item="1" aria-label="Record sticker. Move with the arrow keys. Press plus or minus to resize." aria-pressed="false"><img src="/cinematic/assets/vinyl.webp" alt="" draggable="false"></button>
+              </div>
+            </div>
+            <label id="size-bar">Sticker size<input id="resize-sticker" type="range" min="14" max="42" step="1" value="26" aria-label="Selected sticker size"></label>
+          </div>
+        </div>
+      </section>
+      <section class="products shell" id="products">
+        <div class="section-intro">
+          <h2><span class="cloud-line"><span class="cloud-lead">What happens</span> after the <span class="cloud-word" data-word="click?">click?<canvas aria-hidden="true"></canvas></span></span></h2>
+        </div>
+        <div class="grid">
+          <article class="shop tile" id="shop">
+            <div class="tile-copy">
+              <div class="kicker">Sell on Kompi</div>
+              <h3><span class="cloud-line"><span class="cloud-word" data-word="Sell">Sell<canvas aria-hidden="true"></canvas></span><span class="cloud-after"> from</span></span><br />your bio.</h3>
+              <p>
+                Connect Stripe to take payments on your Kompi Card. Pick an offer to see how it works.
+              </p>
+              <div class="choices" id="offers" aria-label="Product type"></div>
+              <p id="offer-detail" aria-live="polite"></p>
+              <a class="btn" href="https://app.kompi.app/signup"
+                >Start selling <i data-i="right"></i
+              ></a>
+            </div>
+            <div class="goods">
+              <div data-model="shop" class="big-shop"></div>
+              <div class="order" id="offer"></div>
+            </div>
+            <div class="fee-line"><span><strong>5%</strong> Kompi fee on Free</span><span><strong>0%</strong> on paid plans</span><span>Stripe processing fees apply separately.</span></div>
+          </article>
+          <article class="tile qrtile" id="qr">
+            <div class="kicker">QR codes</div>
+            <h3>From print<br /><span class="cloud-line">to your <span class="cloud-word" data-word="page.">page.<canvas aria-hidden="true"></canvas></span></span></h3>
+            <p>Turn a menu, booking page or Card into a print-ready SVG. Save a dynamic QR code in Kompi to change the destination and track visits after printing.</p>
+            <div class="model" data-model="qr"></div>
+            <div class="launch"><label for="qr-url">Destination URL</label>
+              <input type="url" autocomplete="off" spellcheck="false" id="qr-url" placeholder="https://yourwebsite.com" maxlength="900">
+              <div class="actions"><button class="btn" data-open="qr">Make a QR code <i data-i="expand"></i></button><a class="minor" href="https://kompi.app/qr-code-generator">Full generator</a></div>
+              <small>Free SVG · Fixed destination · No tracking</small></div>
+          </article>
+          <article class="tile short" id="links">
+            <div class="kicker">Short links</div>
+            <h3><span class="cloud-line">Shorten <span class="cloud-word" data-word="links.">links.<canvas aria-hidden="true"></canvas></span></span><br />Track clicks.</h3>
+            <p>
+              Send people to the same page with different links for Instagram, a newsletter or a flyer. Choose a short code and copy a tagged URL to compare channels.
+            </p>
+            <div class="model" data-model="chain"></div>
+            <div class="launch"><label for="links-url">Destination URL</label>
+              <input type="url" autocomplete="off" spellcheck="false" id="links-url" placeholder="https://yourwebsite.com" maxlength="900">
+              <div class="actions"><button class="btn" data-open="links">Try a short link <i data-i="expand"></i></button><a class="minor" href="https://app.kompi.app/signup?callbackUrl=%2Flinks%2Fnew">Create short link</a></div>
+              <small>Sign up to check availability and publish.</small></div>
+          </article>
+          <article class="tile stats" id="analytics">
+            <div class="tile-copy">
+              <div class="kicker">Analytics</div>
+              <h3>See what clicks.</h3>
+              <p>
+                Compare Card views, clicks, subscribers and messages over 7, 30 or 90 days. See how a flyer performs against an Instagram post, then check where your audience is and which devices they use.
+              </p>
+              <a class="btn white" href="https://app.kompi.app/signup?callbackUrl=%2Fanalytics">Start tracking <i data-i="right"></i></a>
+              <div class="counter" data-model="stats"></div>
+            </div>
+            <div class="chart-panel">
+              <div class="between">
+                <span>Sample analytics</span>
+                <div class="choices" id="times">
+                  <button data-time="7">7d</button
+                  ><button data-time="30" aria-pressed="true">30d</button
+                  ><button data-time="90">90d</button>
+                </div>
+              </div>
+              <div class="totals">
+                <button data-metric="0" aria-pressed="true">
+                  Link clicks<b></b></button
+                ><button data-metric="1">Subscribers<b></b></button
+                ><button data-metric="2">Messages<b></b></button>
+              </div>
+              <div id="graph"></div>
+              <div class="between" id="dates"></div>
+              <div id="slices" role="group" aria-label="Traffic breakdown">
+                <button aria-pressed="true">Source</button><button>Device</button><button>Campaign</button><button>Country</button>
+              </div>
+              <div id="sources" aria-live="polite"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="creators" id="examples">
+        <div class="shell">
+          <div class="between">
+            <h2>Explore example Cards.</h2>
+            <a class="text-link" href="https://kompi.app/customers"
+              >All use cases <i data-i="right"></i
+            ></a>
+          </div>
+          <div id="deck"></div>
+        </div>
+      </section>
+      <section class="shell pricing" id="pricing">
+        <div class="section-intro">
+          <h2>Start free.</h2>
+          <p>Paid plans include Card views, link visits and editable destinations. <a href="https://kompi.app/qr-code/dynamic">How dynamic QR codes work</a></p>
+        </div>
+        <div class="plans"></div>
+        <p class="sub">
+          Monthly prices in GBP. Stripe processing fees apply separately.
+          <a href="https://kompi.app/pricing">Compare plans</a>
+        </p>
+      </section>
+      <section id="journal" class="journal shell">
+        <div class="between"><h2>The Kompi journal.</h2><a class="text-link" href="https://kompi.app/blog">All articles <i data-i="right"></i></a></div>
+        <div class="stories">
+          <a href="https://kompi.app/blog/link-in-bio-best-practices"><div class="art"><img loading="lazy" src="/cinematic/assets/friends.webp" alt=""><img class="charm" loading="lazy" src="/cinematic/assets/camera.webp" alt=""></div>
+            <div class="section-tag">Kompi Cards</div><div class="between"><h3>What belongs in your bio?</h3><i data-i="external"></i></div></a>
+          <a href="https://kompi.app/blog/qr-code-generator-that-people-actually-scan"><div class="art"><img loading="lazy" src="/cinematic/assets/serve.webp" alt=""><img class="charm" loading="lazy" src="/cinematic/assets/qr.webp" alt=""></div>
+            <div class="section-tag">QR codes</div><div class="between"><h3>Design a code people can scan</h3><i data-i="external"></i></div></a>
+          <a href="https://kompi.app/blog/url-link-shortener-tool"><div class="art"><img loading="lazy" src="/cinematic/assets/lights.webp" alt=""><img class="charm" loading="lazy" src="/cinematic/assets/chain.webp" alt=""></div>
+            <div class="section-tag">Short links</div><div class="between"><h3>Make long links easier to share</h3><i data-i="external"></i></div></a>
+        </div>
+      </section>
+      <section class="outro">
+        <div class="waves" aria-hidden="true">
+          <video class="movie" id="coast" poster="/cinematic/film/coast.webp" playsinline loop muted disablepictureinpicture preload="none"></video>
+        </div>
+        <div>
+          <h2><span class="cloud-line">Get your <span class="cloud-word" data-word="Card.">Card.<canvas aria-hidden="true"></canvas></span></span></h2>
+          <form class="claim" action="https://app.kompi.app/signup">
+                  <label
+                    ><span>kompi.app/</span
+                    ><input
+                      name="handle"
+                      maxlength="30"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      placeholder="yourname"
+                      aria-label="Your username to get started"
+                      autocomplete="off"
+                  /></label>
+                  <button type="submit">
+                    Get started free <i data-i="right"></i>
+                  </button>
+                </form>
+                <small>Free to start. No credit card needed.</small>
+          <button class="text-link" id="showroom" data-open="studio">
+            Play with the 3D collection <i data-i="expand"></i>
+          </button>
+        </div>
+      </section>
+      <section class="faq dark" id="faq">
+        <div class="shell">
+          <div>
+            <h2>Questions you<br />might have.</h2>
+            <a class="btn white" href="https://kompi.app/support"
+              >Get support <i data-i="right"></i
+            ></a>
+          </div>
+          <div id="answers"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="dark">
+      <div class="shell">
+        <div class="foot-grid">
+          <div>
+            <a class="brand" href="#top"
+              ><img src="/cinematic/assets/mark.svg" alt="" />Kompi</a
+            >
+            <p>Your links. Your shop.<br>One Card.</p>
+          </div>
+          <div>
+            <h3>Products</h3>
+            <a href="#cards">Kompi Cards</a><a href="#shop">Sell products</a
+            ><a href="#analytics">Analytics</a><a href="#qr">QR codes</a
+            ><a href="#links">Short links</a>
+            <a href="https://kompi.app/features/kompi-cards">Card features</a>
+            <a href="https://kompi.app/features/url-shortener">URL shortener</a>
+            <a href="https://kompi.app/qr-menus">QR menus</a>
+            <a href="https://kompi.app/chat">Kompi Chat</a>
+            <a href="https://kompi.app/kompi-suite">Kompi Suite</a>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <a href="#examples">Examples</a
+            ><a href="https://kompi.app/customers/creators">Creators</a
+            ><a href="https://kompi.app/customers/small-business"
+              >Small businesses</a
+            ><a href="https://kompi.app/creator-studio">Creator Studio</a
+            ><a href="https://kompi.app/customers/brands">Brands</a>
+            <a href="https://kompi.app/customers/agencies">Agencies</a>
+            <a href="https://kompi.app/customers/communities">Communities</a>
+            <a href="https://kompi.app/customers/events">Events</a>
+            <a href="https://kompi.app/customers">All use cases</a>
+            <a href="#journal">Journal</a>
+          </div>
+          <div>
+            <h3>Free tools</h3>
+            <a href="https://kompi.app/tools">All tools</a
+            ><a href="https://kompi.app/qr-code-generator">QR generator</a
+            ><a href="https://kompi.app/tools/utm-builder">UTM builder</a
+            ><a href="https://kompi.app/free-qr-code-generator">Free QR generator</a>
+            <a href="https://kompi.app/tools/password-generator">Password generator</a>
+            <a href="https://kompi.app/tools/image-to-pdf">Image to PDF</a>
+            <a href="https://kompi.app/tools/pdf-converter">PDF converter</a>
+          </div>
+          <div>
+            <h3>Kompi</h3>
+            <a href="#pricing">Pricing</a
+            ><a href="https://kompi.app/support">Support</a
+            ><a href="https://app.kompi.app/signin">Log in</a
+            ><a href="https://app.kompi.app/signup">Sign up</a
+            ><a href="https://app.kompi.app/dashboard">Dashboard</a>
+            <a href="https://app.kompi.app/forgot-password">Reset password</a>
+            <a href="#faq">FAQs</a><button class="minor" data-open="studio">3D collection</button>
+          </div>
+        </div>
+        <div class="registered">Company no. 16573579 · 20 Wenlock Road, London, England, N1 7GU</div>
+        <div class="end">
+          <span>© 2026 Kompi · WALL AND 5TH LTD</span
+          ><a href="https://kompi.app/legal/privacy">Privacy</a
+          ><a href="https://kompi.app/legal/terms">Terms</a
+          ><a href="https://kompi.app/legal/acceptable-use">Acceptable use</a
+          ><button class="minor" id="motion">Pause motion</button>
+        </div>
+      </div>
+    </footer>
+    <button class="support" aria-controls="support-panel" aria-expanded="false" aria-label="Open help"><i data-i="chat"></i></button>
+    <aside id="support-panel" data-lenis-prevent hidden aria-label="Kompi help">
+      <img src="/cinematic/assets/mark.svg" width="42" height="42" alt="">
+      <h2>How can we help?</h2>
+      <a href="#faq">Common questions <i data-i="down"></i></a>
+      <a href="https://app.kompi.app/signin">Log in to Kompi <i data-i="external"></i></a>
+      <a href="https://kompi.app/support" class="btn">Get support <i data-i="right"></i></a>
+    </aside>
+    <dialog id="detail" data-lenis-prevent aria-labelledby="modal-title">
+      <button class="dismiss" aria-label="Close"><i data-i="x"></i></button>
+      <div id="modal-inner"></div>
+    </dialog>
+  </body>
+</html>
