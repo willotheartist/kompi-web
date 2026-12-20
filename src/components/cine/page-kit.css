@@ -171,3 +171,16 @@ body:has(.cx-hero.film) .cx-header.paper:not(.past):not(.open) .cx-login { backg
 @media (prefers-reduced-motion: reduce) {
   .cx-hero-art, .cx-split-art img.object { animation: none; }
 }
+
+/* Tool stage */
+.cx-tool-stage { background: var(--cx-fog); padding: clamp(28px, 4vw, 56px) 0 clamp(56px, 7vw, 96px); }
+.cx-tool-card { background: #fff; border-radius: 30px; padding: clamp(10px, 1.6vw, 22px); box-shadow: 0 0 0 1px #1516100d, 0 40px 80px -60px #15161040; font-family: var(--cx-body); }
+.cx-tool-card :where(h1, h2, h3) { letter-spacing: -0.02em; }
+
+/* Tools directory */
+.cx-directory { background: var(--cx-fog); }
+.cx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+.cx-chips a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; font: 560 15px/1 var(--cx-body); text-decoration: none !important; box-shadow: inset 0 0 0 1px #15161014; transition: background 0.2s; }
+.cx-chips a:hover { background: var(--cx-lime); }
+.cx-dir-group { scroll-margin-top: 110px; padding: 22px 0; }
+.cx-dir-group h2 { font-size: clamp(30px, 3vw, 44px) !important; margin-bottom: 22px; }
