@@ -12,6 +12,11 @@ const nextConfig: NextConfig = {
       "./node_modules/.prisma/client/*.wasm",
     ],
   },
+  // QR routes read logos from public/, so tracing pulls in the whole folder.
+  // The static marketing sites' films and images are never read by server code.
+  outputFileTracingExcludes: {
+    "/**": ["./public/cinematic/**", "./public/customers-site/**"],
+  },
   // The homepage is the static Cinematic 3D site in public/cinematic.
   async rewrites() {
     return { beforeFiles: [
