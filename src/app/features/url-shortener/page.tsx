@@ -1,5 +1,8 @@
-import type { Metadata } from "next";
-import { ProductPage } from "@/components/marketing/product-page";
-import { appUrl } from "@/lib/urls";
-export const metadata: Metadata = { title:"URL Shortener", description:"Give a long URL a clean address. Share it wherever your audience is, keep its destination current and see the visits it brings.", alternates:{canonical:"https://kompi.app/features/url-shortener"} };
-export default function Page(){return <ProductPage label={"SHORT LINKS"} title={"Long story."} accent={"Short link."} description={"Give a long URL a clean address. Share it wherever your audience is, keep its destination current and see the visits it brings."} cta={"Shorten a link"} image={"/kr-dashboard-card.png"} steps={[["Add a destination", "Paste a public website address and give the link a helpful title. Add campaign parameters when you need them."], ["Choose your address", "Use a generated code or an available custom code. Copy your Kompi link into a message, social post or campaign."], ["Keep it useful", "Edit the destination or pause a link. View visits, referral sources and broad device information from your workspace."]]} questions={[["Can I change the destination?", "Yes. Editing the destination keeps your short address intact. Avoid renaming a short code after sharing it, as the old address will no longer resolve."], ["Can I use my own domain?", "The launch plans use kompi.app/r/ addresses. Custom domains are not included."], ["Are visits unique people?", "No. Visit totals count recorded requests and may include repeated visits. They should not be treated as unique customer counts."], ["Are there limits for new accounts?", "New accounts can create up to five destination links per day during their first week. This includes links behind dynamic QR codes and helps prevent abuse. Your saved-item allowance still depends on your plan."]]} href={appUrl("/signup?callbackUrl=%2Flinks")}/>;}
+import { MarketingPage, marketingMetadata } from "@/components/cine/page-kit";
+import { urlShortener } from "@/content/marketing/url-shortener";
+
+export const metadata = marketingMetadata(urlShortener);
+
+export default function Page() {
+  return <MarketingPage page={urlShortener} />;
+}

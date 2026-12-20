@@ -63,7 +63,7 @@ export function SiteHeader({ dark = false }: { dark?: boolean }) {
     <>
       <header
         ref={head}
-        className={`cx-header${paper ? " paper" : ""}${past ? " past" : ""}${away && !menu && !mobile ? " away" : ""}`}
+        className={`cx-header${paper ? " paper" : ""}${menu || mobile ? " open" : ""}${past ? " past" : ""}${away && !menu && !mobile ? " away" : ""}`}
         onClick={e => { if ((e.target as HTMLElement).closest("a")) { setMenu(null); setMobile(false); } }}
       >
         <nav aria-label="Main">

@@ -36,7 +36,7 @@ export const MENUS: Record<"products" | "solutions" | "help", MenuGroup[]> = {
       title: "Explore",
       links: [
         { title: "All use cases", note: "Brands, agencies, communities", href: "/customers", pic: "nico" },
-        { title: "Creator Studio", note: "Tools for your next post", href: "/creator-studio", pic: "scene" },
+        { title: "Creator Studio", note: "A playbook for your workflow", href: "/creator-studio", pic: "scene" },
         { title: "Industries", note: "Restaurants, salons, gyms and more", href: "/solutions/industry/hospitality", pic: "camera" },
       ],
     },
