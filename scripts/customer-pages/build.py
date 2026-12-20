@@ -12,6 +12,8 @@ from html import escape
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from pages import PAGES  # noqa: E402
+from guides import GUIDES  # noqa: E402
+import re  # noqa: E402
 
 OUT = HERE.parent.parent / "public" / "customers-site"
 HEADER = (HERE / "_header.html").read_text()
@@ -47,8 +49,26 @@ def card(c, chosen=False):
           </article>'''
 
 
+def plain(text):
+    return re.sub(r"<[^>]+>", "", text)
+
+
+def guide_html(g):
+    body = "".join(f"<p>{x}</p>" for x in g["body"])
+    ticks = "".join(f'<li><i data-i="check"></i><span>{b}</span></li>' for b in g["bullets"])
+    aside = "".join(f"<li>{b}</li>" for b in g["aside"])
+    return f'''  <section id="guide" class="guide" aria-labelledby="guide-title">
+    <div class="questions shell">
+      <div><p class="kicker">{g["kicker"]}</p><h2 id="guide-title">{g["heading"]}</h2></div>
+      <div class="guide-copy">{body}<ul class="ticks">{ticks}</ul><aside class="tips"><h3>Quick checklist</h3><ul>{aside}</ul></aside></div>
+    </div>
+  </section>'''
+
+
 def page(p):
     slug = p["slug"]
+    g = GUIDES[slug]
+    p = {**p, "report": g["report"], "faq": list(p["faq"])[:-1] + list(g["faq"]) + [p["faq"][-1]]}
     url = "https://kompi.app/customers" + ("" if slug == "customers" else "/" + slug)
     film = p.get("film", f"{BASE}/film/{slug}")
     cards = p["cards"]
@@ -75,6 +95,12 @@ def page(p):
         "clicks": p["clicks"],
         "qr": url,
     }
+    crumbs = [("Kompi", "https://kompi.app/"), ("Use cases", "https://kompi.app/customers")] + ([] if slug == "customers" else [(p["byline"].replace("Kompi for ", "").capitalize(), url)])
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url, "url": url, "name": p["page_title"], "description": p["description"], "dateModified": "2026-12-20"},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in p["faq"]]},
+    ]}
     t1, t2, word = p["title"]
     f1, f2, fword = p["finale"]
     avatars = "".join(f'<img src="{src(a)}" alt="">' for a in p["avatars"])
@@ -103,6 +129,7 @@ def page(p):
   <link rel="stylesheet" href="{BASE}/kompi.css">
   <link rel="stylesheet" href="{BASE}/customers.css">
   <script>window.PAGE={json.dumps(data, ensure_ascii=False)};</script>
+  <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
   <script src="{BASE}/assets/lenis.min.js" defer></script>
   <script src="{BASE}/assets/qr.js" defer></script>
   <script src="{BASE}/navigation.js" defer></script>
@@ -191,10 +218,11 @@ def page(p):
         <div class="charthead"><strong>{p["chart"]}</strong><span>Example data</span></div>
         <div class="switches" role="group" aria-label="Choose a reporting period"><button data-period="week" aria-pressed="true">7 days</button><button data-period="month" aria-pressed="false">30 days</button></div>
         <div id="numbers" aria-live="polite"></div>
-        <div class="chartnote">Card visits and {p["clicks"].lower()}</div>
+        <div class="chartnote">Visits through each channel’s link</div>
       </div>
     </div>
   </section>
+{guide_html(g["guide"])}
   <section id="faq" aria-labelledby="faq-title">
     <div class="questions shell">
       <div><h2 id="faq-title">{p["faq_title"]}</h2><a href="https://kompi.app/support">Get support</a></div>

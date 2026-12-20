@@ -335,3 +335,17 @@ footer{background:var(--black);color:white}
 .cases.six .profile:nth-child(3n){transform:rotate(3deg)}
 @media(max-width:819px){.cases.six .profile{transform:none}}
 @media(max-width:819px){.deck:has(.six) .choose{flex-wrap:wrap;max-width:360px;margin-inline:auto}}
+
+/* Long-form guide */
+.guide{background:#fff}
+.guide .kicker{font:600 13px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px;opacity:.7}
+.guide h2{font:500 clamp(42px,4.6vw,76px)/1 var(--type);letter-spacing:-.055em}
+.guide-copy{display:flex;flex-direction:column;gap:20px}
+.guide-copy p{font-size:clamp(17px,1.25vw,20px);line-height:1.55;color:#2d2e28}
+.guide-copy a{text-decoration:underline;text-underline-offset:3px}
+.guide .ticks{list-style:none;padding:0;display:grid;gap:12px}
+.guide .ticks li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45}
+.guide .ticks i{width:24px;height:24px;border-radius:50%;background:var(--lime);font-size:13px;margin-top:1px}
+.guide .tips{background:var(--fog);border-radius:22px;padding:24px 28px}
+.guide .tips h3{font:500 24px/1 var(--type);letter-spacing:-.04em;margin-bottom:12px}
+.guide .tips ul{padding-left:1.1em;display:grid;gap:7px;font-size:16px;line-height:1.5}

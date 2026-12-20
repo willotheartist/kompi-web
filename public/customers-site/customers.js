@@ -149,14 +149,14 @@ $$(".choices [data-channel]").forEach(btn=>btn.onclick=()=>{
 function showReport(period){
  const item=PAGE.report[period], data=item.rows;
  const top=Math.max(...data.map(r=>r[1]));
- $("#numbers").innerHTML=data.map(([label,views,clicks])=>{
-  return '<div class="stat-label">'+label+'<span>'+views.toLocaleString("en-GB")+' visits · '+clicks.toLocaleString("en-GB")+' clicks</span></div><div class="bar" aria-hidden="true"><b style="width:'+100*views/top+'%"><i style="width:'+100*clicks/views+'%"></i></b></div>';
+ $("#numbers").innerHTML=data.map(([label,visits])=>{
+  return '<div class="stat-label">'+label+'<span>'+visits.toLocaleString("en-GB")+' visits</span></div><div class="bar" aria-hidden="true"><b style="width:'+100*visits/top+'%"></b></div>';
  }).join('');
  $("#insight").textContent=item.insight;
 }
 $$("[data-period]").forEach(btn=>btn.onclick=()=>{mark(btn.parentNode,btn);showReport(btn.dataset.period)});
 showReport("week");
-$(".chartnote").innerHTML="<span>Card visits</span><span>"+PAGE.clicks+"</span>";
+$(".chartnote").innerHTML="<span>Visits through each channel’s link</span>";
 const matrix=QRCode.create(PAGE.qr,{errorCorrectionLevel:"M"}).modules;
 let marks="";
 for(let i=0;i<matrix.data.length;i++)if(matrix.data[i])marks+="M"+(i%matrix.size)+" "+Math.floor(i/matrix.size)+"h1v1h-1z";
