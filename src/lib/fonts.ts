@@ -1,6 +1,10 @@
 import { Inter_Tight, Instrument_Serif, Onest, Barlow_Semi_Condensed, Baloo_2, Space_Grotesk } from "next/font/google";
 
 import localFont from "next/font/local";
+
+// Cinematic marketing type, self-hosted (src/fonts/cine).
+export const cineType = localFont({ src: "../fonts/cine/inter-tight.woff2", weight: "100 900", variable: "--cine-type", display: "swap" });
+export const cineBody = localFont({ src: "../fonts/cine/figtree.woff2", weight: "300 900", variable: "--cine-body", display: "swap" });
 import type { KCardFontToken } from "@/components/k-cards/kcard-theme-presets";
 
 export const interTight = Inter_Tight({

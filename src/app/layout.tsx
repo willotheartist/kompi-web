@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { NavbarGate } from "@/components/navbar-gate";
-import { interTight, instrumentSerif } from "@/lib/fonts";
+import { interTight, instrumentSerif, cineType, cineBody } from "@/lib/fonts";
 
 export const metadata: Metadata = {
  title: { default: "Kompi — Cards, QR Codes & Short Links", template: "%s | Kompi" },
@@ -21,7 +21,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${instrumentSerif.variable}`}
+      className={`${interTight.variable} ${instrumentSerif.variable} ${cineType.variable} ${cineBody.variable}`}
     >
       <body className="wf-root antialiased">
         <Providers>

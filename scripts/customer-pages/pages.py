@@ -227,7 +227,7 @@ SMALL_BUSINESS = {
         ("Do I need a website?", "No. Your Card can be your main page, with your hours, address, booking links and social profiles. If you already have a website, link to it from your Card."),
         ("Can I take bookings and payments?", f"Yes. Connect Stripe to take paid bookings, sell downloads or accept tips. {FEES}"),
         ("Can I change a QR code after printing?", DYNAMIC),
-        ("Can I make a QR menu?", 'Yes. Build a menu with <a href="https://kompi.app/qr-menus">Kompi QR menus</a>, then connect it to a code for your tables.'),
+        ("Can I make a QR menu?", 'Yes. Build a menu with <a href="https://kompi.app/qr-code/for-restaurant">Kompi QR menus</a>, then connect it to a code for your tables.'),
         FREE_Q,
         ("What can I see in my analytics?", "Compare Card visits, link clicks and QR scans over time. Break traffic down by source, country, device or campaign tag."),
     ],
