@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { TOOL_DEFINITIONS } from "@/lib/tools-config";
 
 import { getAllPSEOPages } from "@/lib/pseo/dataset";
+import { industrySlugs } from "@/content/marketing/industries";
 
 export const dynamic = "force-dynamic";
 
@@ -29,15 +30,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Core static marketing + product routes
   entries.push(
     { url: `${baseUrl}/`, lastModified, changeFrequency: "weekly", priority: 1.0 },
-    { url: `${baseUrl}/pricing`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/pricing`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/customers`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    ...["creators", "small-business", "brands", "agencies", "communities", "events"].map(slug => ({ url: `${baseUrl}/customers/${slug}`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly" as const, priority: 0.8 })),
+    ...industrySlugs.map(slug => ({ url: `${baseUrl}/solutions/industry/${slug}`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly" as const, priority: 0.7 })),
+    { url: `${baseUrl}/chat`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly", priority: 0.6 },
 
-    { url: `${baseUrl}/features/kompi-cards`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${baseUrl}/features/kompi-cards`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly", priority: 0.9 },
     // Product pages
-    { url: `${baseUrl}/kompi-suite`, lastModified, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/kompi-suite`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly", priority: 0.7 },
 
     // Growth / analytics
-    { url: `${baseUrl}/features/url-shortener`, lastModified, changeFrequency: "weekly", priority: 0.75 },
+    { url: `${baseUrl}/features/url-shortener`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.75 },
 
     // QR landers
     { url: `${baseUrl}/qr-code-generator`, lastModified, changeFrequency: "weekly", priority: 0.85 },

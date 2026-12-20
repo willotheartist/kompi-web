@@ -18,6 +18,12 @@ const nextConfig: NextConfig = {
     "/**": ["./public/cinematic/**", "./public/customers-site/**"],
   },
   // The homepage is the static Cinematic 3D site in public/cinematic.
+  async redirects() {
+    return [
+      { source: "/solutions/industry/creators", destination: "/customers/creators", permanent: true },
+      { source: "/solutions/industry/agencies", destination: "/customers/agencies", permanent: true },
+    ];
+  },
   async rewrites() {
     return { beforeFiles: [
         { source: "/", destination: "/cinematic/index.html" },
