@@ -39,7 +39,7 @@ const FAQS = [
   },
   {
     q: "Is Kompi just a URL shortener?",
-    a: "No. Short links are one part of the product. The codebase also supports QR and KR codes, K-Cards, workspaces, analytics, bio-style pages, QR menus, contact and subscriber tools, and other connected growth features.",
+    a: "No. Short links are one part of the product. The codebase also supports QR and QR codes, Kompi Cards, workspaces, analytics, bio-style pages, QR menus, contact and subscriber tools, and other connected growth features.",
   },
   {
     q: "How does Kompi track link performance?",
@@ -147,7 +147,7 @@ export default function Page() {
 
               <div className="lg:pb-2">
                 <p className="max-w-xl text-lg font-normal leading-[1.65] text-[#595959] md:text-xl">
-                  Smart links, QR experiences, K-Cards and analytics — designed as one calm,
+                  Smart links, QR experiences, Kompi Cards and analytics — designed as one calm,
                   connected product by{" "}
                   <a
                     href={WALL_AND_FIFTH_URL}
@@ -193,8 +193,8 @@ export default function Page() {
             </p>
             <p>
               Kompi was built around that broader product problem. Links are one layer; the application also connects{" "}
-              <Link href="/kr-codes" className="article-link">KR Codes</Link>,{" "}
-              <Link href="/k-cards" className="article-link">K-Cards</Link>,{" "}
+              <Link href="/qr-code-generator" className="article-link">QR codes</Link>,{" "}
+              <Link href="/features/kompi-cards" className="article-link">Kompi Cards</Link>,{" "}
               <Link href="/analytics" className="article-link">analytics</Link>, QR experiences and workspace-level tools.
             </p>
           </ArticleSection>
@@ -224,12 +224,12 @@ export default function Page() {
 
           <ArticleSection label="03 / DATA MODEL" title="Everything starts with a workspace">
             <p>
-              Kompi’s main product objects share a workspace model. A workspace can own links, bio pages, KR codes, forms,
+              Kompi’s main product objects share a workspace model. A workspace can own links, bio pages, QR codes, forms,
               subscriber lists, engagement events and additional tools. The account is the centre of the product instead of each
               feature living in its own silo.
             </p>
             <p>
-              The schema also models K-Cards, QR menus, contact submissions, courses, loyalty activity, builder sites and Kompi Chat.
+              The schema also models Kompi Cards, QR menus, contact submissions, courses, loyalty activity, builder sites and Kompi Chat.
               Features can expand without having to reinvent authentication, ownership or account structure every time.
             </p>
           </ArticleSection>
@@ -257,10 +257,10 @@ export default function Page() {
             </div>
           </ArticleSection>
 
-          <ArticleSection label="05 / PHYSICAL + DIGITAL" title="QR, KR Codes and K-Cards share the same foundation">
+          <ArticleSection label="05 / PHYSICAL + DIGITAL" title="QR, QR codes and Kompi Cards share the same foundation">
             <p>
-              Kompi’s QR functionality is not a separate image generator bolted onto a website. KR Code records can hold a destination,
-              style information and workspace ownership. K-Cards have public slugs and structured data, while click and message events
+              Kompi’s QR functionality is not a separate image generator bolted onto a website. QR code records can hold a destination,
+              style information and workspace ownership. Kompi Cards have public slugs and structured data, while click and message events
               can be associated back to the relevant card or workspace.
             </p>
             <p>
@@ -314,7 +314,7 @@ export default function Page() {
                 ["Billing", "Stripe"],
                 ["Product analytics", "PostHog + first-party event models"],
                 ["Charts", "Recharts"],
-                ["QR", "QR generation and styling libraries + Kompi KR Code models"],
+                ["QR", "QR generation and styling libraries + Kompi QR code models"],
                 ["Deployment", "Vercel-compatible Next.js architecture"],
               ].map(([layer, implementation]) => (
                 <div
@@ -354,8 +354,8 @@ export default function Page() {
                 <h2 className="text-3xl font-normal tracking-[-0.035em] md:text-4xl">See the product in action.</h2>
                 <div className="mt-8 flex flex-wrap gap-2.5">
                   <PillLink href="/features/url-shortener">Smart links</PillLink>
-                  <PillLink href="/kr-codes">KR Codes</PillLink>
-                  <PillLink href="/k-cards">K-Cards</PillLink>
+                  <PillLink href="/qr-code-generator">QR codes</PillLink>
+                  <PillLink href="/features/kompi-cards">Kompi Cards</PillLink>
                   <PillLink href="/analytics">Analytics</PillLink>
                   <a href={WALL_AND_FIFTH_URL} className="rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white">
                     Wall & Fifth

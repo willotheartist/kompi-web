@@ -356,7 +356,7 @@ export default function Page() {
                   managed link can change where it sends people.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
-                  <Link href="/kr-codes" className="rounded-full border border-[#D8D8D1] bg-white px-4 py-2 text-sm font-medium">KR Codes</Link>
+                  <Link href="/qr-code-generator" className="rounded-full border border-[#D8D8D1] bg-white px-4 py-2 text-sm font-medium">QR codes</Link>
                   <Link href="/qr-code-generator" className="rounded-full border border-[#D8D8D1] bg-white px-4 py-2 text-sm font-medium">QR generator</Link>
                   <Link href="/analytics" className="rounded-full border border-[#D8D8D1] bg-white px-4 py-2 text-sm font-medium">Analytics</Link>
                 </div>
@@ -365,7 +365,7 @@ export default function Page() {
               <Section id="workspaces" eyebrow="07 / SaaS" title="Ownership becomes important as soon as the product has users">
                 <p>
                   A production link platform needs an ownership model. In Kompi, links belong to workspaces rather than
-                  floating around as isolated records. The same workspace can also own bio pages, KR Codes, contact forms,
+                  floating around as isolated records. The same workspace can also own bio pages, QR codes, contact forms,
                   subscriber lists, engagement events and other product tools.
                 </p>
                 <p>

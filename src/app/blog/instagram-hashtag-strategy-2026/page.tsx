@@ -158,7 +158,7 @@ export default function Page() {
                 UTMs
               </Link>{" "}
               and{" "}
-              <Link href="/links" className="underline underline-offset-4">
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
                 trackable links
               </Link>
               .
@@ -194,7 +194,7 @@ export default function Page() {
                 </p>
                 <div className="flex flex-wrap gap-2 pt-2">
                   <PillLink href="/hashtag-generator" label="Hashtag Generator" />
-                  <PillLink href="/links" label="Kompi Links" />
+                  <PillLink href="/features/url-shortener" label="Kompi short links" />
                   <PillLink href="/tools/utm-builder" label="UTM Builder" />
                   <PillLink href="/qr-code-generator" label="QR Code Generator" />
                 </div>
@@ -371,7 +371,7 @@ function ArticleBody() {
               Generate hashtags from a topic
             </Link>
             <Link
-              href="/links"
+              href="/features/url-shortener"
               className="inline-flex items-center justify-center rounded-2xl bg-white border border-neutral-200 px-5 py-3 font-medium hover:bg-neutral-100 transition"
             >
               Set up a tracked link hub
@@ -497,8 +497,8 @@ function ArticleBody() {
               <Dot />
               <span>
                 Link clicks (business metric) — track with{" "}
-                <Link href="/links" className="underline underline-offset-4">
-                  Kompi Links
+                <Link href="/features/url-shortener" className="underline underline-offset-4">
+                  Kompi short links
                 </Link>{" "}
                 and{" "}
                 <Link
@@ -567,8 +567,8 @@ function ArticleBody() {
             <StepNumber n={5} />
             <div>
               Track clicks using{" "}
-              <Link href="/links" className="underline underline-offset-4">
-                Kompi Links
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
+                Kompi short links
               </Link>{" "}
               +{" "}
               <Link href="/tools/utm-builder" className="underline underline-offset-4">
@@ -595,7 +595,7 @@ function ArticleBody() {
             Open Hashtag Generator
           </Link>
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-white border border-neutral-200 px-5 py-3 font-medium hover:bg-neutral-100 transition"
           >
             Create a trackable link hub
@@ -631,13 +631,13 @@ function CalloutTrackSection() {
           description={
             <>
               Create a clean link hub or short link using{" "}
-              <Link href="/links" className="underline underline-offset-4">
-                Kompi Links
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
+                Kompi short links
               </Link>
               .
             </>
           }
-          href="/links"
+          href="/features/url-shortener"
           cta="Open Links"
         />
         <ActionCard
@@ -678,10 +678,10 @@ function CalloutTrackSection() {
 
       <div className="flex flex-wrap gap-3">
         <Link
-          href="/kr-codes"
+          href="/qr-code-generator"
           className="rounded-2xl bg-neutral-50 border border-neutral-200 px-4 py-2 font-medium hover:bg-neutral-100 transition"
         >
-          Explore KR Codes
+          Explore QR codes
         </Link>
         <Link
           href="/qr-menus"
@@ -690,10 +690,10 @@ function CalloutTrackSection() {
           Build QR Menus
         </Link>
         <Link
-          href="/k-cards"
+          href="/features/kompi-cards"
           className="rounded-2xl bg-neutral-50 border border-neutral-200 px-4 py-2 font-medium hover:bg-neutral-100 transition"
         >
-          Create K-Cards
+          Create Kompi Cards
         </Link>
       </div>
     </section>
@@ -752,7 +752,7 @@ function RelatedPostsSection() {
           </Link>{" "}
           to get ideas, then curate with the Broad + Niche + Intent + Branded
           structure. When you’re ready to measure outcomes, start with{" "}
-          <Link href="/links" className="underline underline-offset-4">
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
             Links
           </Link>{" "}
           and{" "}
@@ -770,7 +770,7 @@ function RelatedPostsSection() {
             Open Hashtag Generator
           </Link>
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-white border border-neutral-200 px-5 py-3 font-medium hover:bg-neutral-100 transition"
           >
             Create tracked links

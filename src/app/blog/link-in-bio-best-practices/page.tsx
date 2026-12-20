@@ -85,7 +85,7 @@ const FAQS: FAQItem[] = [
   },
   {
     q: "How do I track link in bio clicks with UTMs?",
-    a: "Create a campaign URL with UTM parameters (source, medium, campaign), then use that tracked URL as your bio destination. Kompi’s UTM Builder helps you generate clean parameters and Kompi Links gives you trackable destinations.",
+    a: "Create a campaign URL with UTM parameters (source, medium, campaign), then use that tracked URL as your bio destination. Kompi’s UTM Builder helps you generate clean parameters and Kompi short links gives you trackable destinations.",
   },
   {
     q: "Why do people bounce from my link in bio page?",
@@ -285,10 +285,10 @@ function HeroSection(props: { published: string }) {
 
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-black text-white px-5 py-3 font-medium hover:opacity-90 transition"
           >
-            Build your link in bio (Kompi Links)
+            Build your link in bio (Kompi Cards)
           </Link>
           <Link
             href="/tools/utm-builder"
@@ -297,10 +297,10 @@ function HeroSection(props: { published: string }) {
             Track clicks with UTMs
           </Link>
           <Link
-            href="/k-cards"
+            href="/features/kompi-cards"
             className="inline-flex items-center justify-center rounded-2xl bg-white border border-neutral-200 px-5 py-3 font-medium hover:bg-neutral-100 transition"
           >
-            Create a mini landing page (K-Card)
+            Create a mini landing page (Kompi Card)
           </Link>
         </div>
 
@@ -310,7 +310,7 @@ function HeroSection(props: { published: string }) {
             description={
               <>
                 Primary CTA first + 3–7 supporting links on{" "}
-                <Link href="/links" className="underline underline-offset-4">
+                <Link href="/features/url-shortener" className="underline underline-offset-4">
                   Links
                 </Link>
                 .
@@ -414,7 +414,7 @@ function QuickAnswerSection() {
           <li>6) Mobile speed: no heavy pages, no slow destinations.</li>
           <li>
             7) Tracking and iteration with{" "}
-            <Link href="/links" className="underline underline-offset-4">
+            <Link href="/features/url-shortener" className="underline underline-offset-4">
               Links
             </Link>{" "}
             +{" "}
@@ -427,7 +427,7 @@ function QuickAnswerSection() {
 
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-black text-white px-5 py-3 font-medium hover:opacity-90 transition"
           >
             Create your link in bio
@@ -491,23 +491,23 @@ function WhatActuallyMovesClicksSection() {
         <p className="text-neutral-700 leading-relaxed">
           Your bio link is a routing layer. It helps different audiences choose the correct next step without forcing
           everyone into the same funnel. That’s why a clean, organized hub like{" "}
-          <Link href="/links" className="underline underline-offset-4">
-            Kompi Links
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
+            Kompi short links
           </Link>{" "}
           is often better than a single homepage link.
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-black text-white px-5 py-3 font-medium hover:opacity-90 transition"
           >
             Build a link hub
           </Link>
           <Link
-            href="/k-cards"
+            href="/features/kompi-cards"
             className="inline-flex items-center justify-center rounded-2xl bg-white border border-neutral-200 px-5 py-3 font-medium hover:bg-neutral-100 transition"
           >
-            Use a mini landing page (K-Card)
+            Use a mini landing page (Kompi Card)
           </Link>
         </div>
       </div>
@@ -550,7 +550,7 @@ function StructureSection() {
         <h3 className="text-2xl font-semibold">Best practice: one “always-on” hub</h3>
         <p className="text-neutral-700 leading-relaxed">
           Instead of swapping your bio link for every post, keep one stable hub on{" "}
-          <Link href="/links" className="underline underline-offset-4">
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
             /links
           </Link>{" "}
           and measure campaigns with{" "}
@@ -626,7 +626,7 @@ function CTASection() {
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-black text-white px-5 py-3 font-medium hover:opacity-90 transition"
           >
             Build your page
@@ -666,7 +666,7 @@ function DesignAndBrandingSection() {
           </p>
           <div className="pt-3 text-neutral-700">
             If you’re using QR on print or packaging, send scans to a fast hub via{" "}
-            <Link href="/links" className="underline underline-offset-4">
+            <Link href="/features/url-shortener" className="underline underline-offset-4">
               Links
             </Link>{" "}
             and create a branded QR via{" "}
@@ -731,8 +731,8 @@ function ContentAndOffersSection() {
           footer={
             <>
               Tip: Use a mini page like{" "}
-              <Link href="/k-cards" className="underline underline-offset-4">
-                K-Cards
+              <Link href="/features/kompi-cards" className="underline underline-offset-4">
+                Kompi Cards
               </Link>{" "}
               when you want a more focused landing experience.
             </>
@@ -748,7 +748,7 @@ function ContentAndOffersSection() {
           footer={
             <>
               Tip: Keep the hub stable on{" "}
-              <Link href="/links" className="underline underline-offset-4">
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
                 /links
               </Link>{" "}
               so you don’t break old promos.
@@ -791,7 +791,7 @@ function TrackingAndUTMsSection() {
           <ol className="space-y-2 text-neutral-700">
             <li>
               1) Build your hub on{" "}
-              <Link href="/links" className="underline underline-offset-4">
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
                 /links
               </Link>{" "}
               (stable destination).
@@ -890,7 +890,7 @@ function PlatformSpecificSection() {
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-black text-white px-5 py-3 font-medium hover:opacity-90 transition"
           >
             Build your hub
@@ -923,7 +923,7 @@ function ExamplesSection() {
       note: (
         <>
           Use a stable hub on{" "}
-          <Link href="/links" className="underline underline-offset-4">
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
             Links
           </Link>{" "}
           and track guide downloads with{" "}
@@ -961,8 +961,8 @@ function ExamplesSection() {
       note: (
         <>
           Use a mini landing experience via{" "}
-          <Link href="/k-cards" className="underline underline-offset-4">
-            K-Cards
+          <Link href="/features/kompi-cards" className="underline underline-offset-4">
+            Kompi Cards
           </Link>{" "}
           if you want a more focused page than a generic hub.
         </>
@@ -980,7 +980,7 @@ function ExamplesSection() {
             UTMs
           </Link>{" "}
           and route traffic through a clean hub on{" "}
-          <Link href="/links" className="underline underline-offset-4">
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
             Links
           </Link>
           .
@@ -1014,8 +1014,8 @@ function ExamplesSection() {
         <h3 className="text-2xl font-semibold">Want to build yours in minutes?</h3>
         <p className="text-neutral-700 leading-relaxed">
           Start with{" "}
-          <Link href="/links" className="underline underline-offset-4">
-            Kompi Links
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
+            Kompi short links
           </Link>{" "}
           for your hub, add attribution via{" "}
           <Link href="/tools/utm-builder" className="underline underline-offset-4">
@@ -1029,7 +1029,7 @@ function ExamplesSection() {
         </p>
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-black text-white px-5 py-3 font-medium hover:opacity-90 transition"
           >
             Create a link hub
@@ -1087,7 +1087,7 @@ function MistakesSection() {
               UTMs
             </Link>{" "}
             and a stable destination on{" "}
-            <Link href="/links" className="underline underline-offset-4">
+            <Link href="/features/url-shortener" className="underline underline-offset-4">
               Links
             </Link>
             .
@@ -1151,10 +1151,10 @@ function ChecklistSection() {
 
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-black text-white px-5 py-3 font-medium hover:opacity-90 transition"
           >
-            Build with Kompi Links
+            Build with Kompi Cards
           </Link>
           <Link
             href="/tools/utm-builder"
@@ -1183,7 +1183,7 @@ function FaqSection() {
         description={
           <>
             If you want a clean, trackable setup: build your hub on{" "}
-            <Link href="/links" className="underline underline-offset-4">
+            <Link href="/features/url-shortener" className="underline underline-offset-4">
               Links
             </Link>{" "}
             and generate attribution with{" "}
@@ -1207,8 +1207,8 @@ function FaqSection() {
 function RelatedLinksSection() {
   const cards = [
     {
-      href: "/links",
-      title: "Kompi Links",
+      href: "/features/url-shortener",
+      title: "Kompi short links",
       desc: "Build a clean link-in-bio hub with a clear hierarchy and fast mobile performance.",
     },
     {
@@ -1217,8 +1217,8 @@ function RelatedLinksSection() {
       desc: "Track clicks by campaign and keep analytics clean with a consistent naming system.",
     },
     {
-      href: "/k-cards",
-      title: "K-Cards",
+      href: "/features/kompi-cards",
+      title: "Kompi Cards",
       desc: "Create mini landing pages and digital cards for a focused conversion experience.",
     },
     {
@@ -1395,7 +1395,7 @@ function ExampleCard(props: {
 
       <div className="flex flex-wrap gap-3">
         <Link
-          href="/links"
+          href="/features/url-shortener"
           className="inline-flex items-center justify-center rounded-2xl bg-black text-white px-4 py-2.5 font-medium hover:opacity-90 transition"
         >
           Build this in Links

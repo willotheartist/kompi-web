@@ -74,7 +74,7 @@ export default function LinkInBioHubPage() {
               {/* Quick actions */}
               <div className="mt-2 flex flex-col sm:flex-row gap-3">
                 <Link
-                  href="/links"
+                  href="/features/url-shortener"
                   className="group inline-flex items-center justify-center gap-2 rounded-2xl border border-black/10 bg-white px-5 py-3 font-semibold shadow-sm hover:shadow-lg transition"
                 >
                   <LayoutGrid className="h-4 w-4 opacity-80 group-hover:opacity-100 transition" />

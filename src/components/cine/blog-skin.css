@@ -1,0 +1,21 @@
+/* Cinematic skin for Journal articles. Articles are hand-built with Tailwind;
+   these rules bring their type, colour and shapes in line with the kit. */
+.cx-blog-skin main:not(.cx-page), .cx-blog-skin > div > main:not(.cx-page), .cx-blog-skin article { font-family: var(--cx-body) !important; color: var(--cx-ink); }
+.cx-blog-skin main:not(.cx-page) :is(p, li, td, th, dd, dt, span, a, small, figcaption, summary) { font-family: var(--cx-body) !important; }
+.cx-blog-skin main:not(.cx-page) :is(h1, h2, h3, h4) { font-family: var(--cx-type) !important; font-weight: 500 !important; letter-spacing: -0.045em !important; color: var(--cx-ink); text-wrap: balance; }
+.cx-blog-skin main:not(.cx-page) h1 { font-size: clamp(42px, 5.6vw, 84px) !important; line-height: 0.98 !important; letter-spacing: -0.06em !important; }
+.cx-blog-skin main:not(.cx-page) h2 { font-size: clamp(30px, 3.2vw, 48px) !important; line-height: 1.04 !important; }
+.cx-blog-skin main:not(.cx-page) h3 { font-size: clamp(21px, 1.8vw, 27px) !important; line-height: 1.15 !important; letter-spacing: -0.03em !important; }
+.cx-blog-skin main:not(.cx-page) :is(p, li) { line-height: 1.65; }
+.cx-blog-skin main:not(.cx-page) a:not([class*="bg-"]) { text-decoration-color: #15161055; text-underline-offset: 3px; }
+.cx-blog-skin main:not(.cx-page) a:not([class*="bg-"]):hover { text-decoration-color: var(--cx-ink); background: linear-gradient(transparent 62%, #e0fa0099 62%); }
+.cx-blog-skin main:not(.cx-page) :is([class*="rounded-3xl"], [class*="rounded-2xl"]) { border-radius: 24px !important; }
+.cx-blog-skin main:not(.cx-page) :is([class*="border-neutral-2"], [class*="border-black/"], [class*="border-gray-2"]) { border-color: #1516101a !important; }
+.cx-blog-skin main:not(.cx-page) :is([class*="bg-black"], [class*="bg-neutral-9"], [class*="bg-[#0B0F1A]"], [class*="bg-zinc-9"]) { background-color: var(--cx-black) !important; }
+.cx-blog-skin main:not(.cx-page) :is(a, button):is([class*="bg-black"], [class*="bg-neutral-9"], [class*="bg-[#0B0F1A]"]) { border-radius: 12px !important; transition: transform 0.28s var(--cx-ease); }
+.cx-blog-skin main:not(.cx-page) :is(a, button):is([class*="bg-black"], [class*="bg-neutral-9"], [class*="bg-[#0B0F1A]"]):hover { transform: translateY(-2px); }
+.cx-blog-skin main:not(.cx-page) :is([class*="bg-neutral-50"], [class*="bg-[#f7f7f4]"], [class*="bg-gray-50"], [class*="bg-zinc-50"]) { background-color: var(--cx-fog) !important; }
+.cx-blog-skin main:not(.cx-page) blockquote { border-left: 4px solid var(--cx-lime) !important; padding-left: 18px; }
+.cx-blog-skin main:not(.cx-page) table { border-collapse: collapse; }
+.cx-blog-skin main:not(.cx-page) thead th { background: var(--cx-black); color: #fff; }
+.cx-blog-skin main:not(.cx-page) ::selection { background: var(--cx-lime); color: var(--cx-black); }

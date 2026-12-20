@@ -307,7 +307,7 @@ export default async function PSEOPage({ params }: { params: ParamsPromise }) {
               <div className="k-panel">
                 <h4>More tools</h4>
                 <div style={{ display: "grid", gap: 8, fontSize: 13 }}>
-                  <Link href="/links">Link in bio</Link>
+                  <Link href="/features/url-shortener">Link in bio</Link>
                   <Link href="/features/url-shortener">URL shortener</Link>
                   <Link href="/tools/utm-builder">UTM builder</Link>
                   <Link href="/qr-code/dynamic">Dynamic QR</Link>

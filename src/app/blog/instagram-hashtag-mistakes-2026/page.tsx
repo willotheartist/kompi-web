@@ -321,7 +321,7 @@ function HeroSection(props: { published: string }) {
                   description={
                     <>
                       Track outcomes with{" "}
-                      <Link href="/links" className="underline underline-offset-4 decoration-white/30 hover:decoration-white/70">
+                      <Link href="/features/url-shortener" className="underline underline-offset-4 decoration-white/30 hover:decoration-white/70">
                         Links
                       </Link>{" "}
                       +{" "}
@@ -566,8 +566,8 @@ function MistakesSection() {
       fix: (
         <>
           Pair every post with a measurable CTA. Use{" "}
-          <Link href="/links" className="underline underline-offset-4">
-            Kompi Links
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
+            Kompi short links
           </Link>{" "}
           for trackable destinations, then add attribution using{" "}
           <Link href="/tools/utm-builder" className="underline underline-offset-4">
@@ -679,7 +679,7 @@ function FixFrameworkSection() {
             </StepRow>
             <StepRow n={5} title="Rotate and measure">
               Rotate sets per content pillar and track outcomes using{" "}
-              <Link href="/links" className="underline underline-offset-4">
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
                 Links
               </Link>{" "}
               +{" "}
@@ -722,7 +722,7 @@ function FixFrameworkSection() {
             <p className="text-neutral-700">
               If you’re using hashtags for business outcomes (not just views), make sure your CTA is measurable. Build a
               trackable destination via{" "}
-              <Link href="/links" className="underline underline-offset-4">
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
                 Links
               </Link>{" "}
               and add attribution via{" "}
@@ -846,7 +846,7 @@ function ExamplesSection() {
         <p className="text-neutral-700">
           Discovery is only half the game. If you want to learn what actually works, pair posts with a trackable destination
           link and attribution. Start with{" "}
-          <Link href="/links" className="underline underline-offset-4">
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
             Links
           </Link>{" "}
           and{" "}
@@ -862,7 +862,7 @@ function ExamplesSection() {
 
         <div className="flex flex-col sm:flex-row gap-3">
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-neutral-950 text-white px-5 py-3 font-semibold hover:bg-black transition"
           >
             Create a trackable link
@@ -914,8 +914,8 @@ function TrackingSection() {
             <div className="text-sm font-semibold text-neutral-600">If clicks matter for your business</div>
             <p className="text-neutral-700 mt-2">
               Build your destination using{" "}
-              <Link href="/links" className="underline underline-offset-4">
-                Kompi Links
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
+                Kompi short links
               </Link>{" "}
               and add attribution with{" "}
               <Link href="/tools/utm-builder" className="underline underline-offset-4">
@@ -931,7 +931,7 @@ function TrackingSection() {
           <ol className="space-y-3 text-neutral-700">
             <StepRow n={1} title="Create a destination link">
               Use{" "}
-              <Link href="/links" className="underline underline-offset-4">
+              <Link href="/features/url-shortener" className="underline underline-offset-4">
                 /links
               </Link>{" "}
               to create a short link or a link hub.
@@ -961,7 +961,7 @@ function TrackingSection() {
 
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
-              href="/links"
+              href="/features/url-shortener"
               className="rounded-2xl bg-neutral-950 text-white px-4 py-2.5 font-semibold hover:bg-black transition"
             >
               Open Links
@@ -986,13 +986,13 @@ function TrackingSection() {
         <h3 className="text-2xl font-extrabold tracking-tight">If you’re building a full funnel</h3>
         <p className="text-neutral-700">Kompi isn’t just hashtags. Use the ecosystem to route and measure attention:</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <PillLink href="/links" label="Links" />
+          <PillLink href="/features/url-shortener" label="Links" />
           <PillLink href="/tools/utm-builder" label="UTM Builder" />
-          <PillLink href="/kr-codes" label="KR Codes" />
+          <PillLink href="/qr-code-generator" label="QR codes" />
           <PillLink href="/qr-menus" label="QR Menus" />
           <PillLink href="/qr-code/with-logo" label="QR with logo" />
           <PillLink href="/qr-code-generator" label="QR generator" />
-          <PillLink href="/k-cards" label="K-Cards" />
+          <PillLink href="/features/kompi-cards" label="Kompi Cards" />
           <PillLink href="/hashtag-generator" label="Hashtag generator" />
         </div>
       </div>
@@ -1032,7 +1032,7 @@ function FaqSection() {
           </Link>{" "}
           to generate ideas, then curate with the broad + niche + intent + branded structure. If clicks matter, track them
           with{" "}
-          <Link href="/links" className="underline underline-offset-4">
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
             Links
           </Link>{" "}
           and{" "}
@@ -1050,7 +1050,7 @@ function FaqSection() {
             Open Hashtag Generator
           </Link>
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-white border border-black/10 px-5 py-3 font-semibold hover:bg-neutral-50 transition"
           >
             Create tracked links
@@ -1077,8 +1077,8 @@ function RelatedLinksSection() {
           description="Generate hashtag ideas fast, then curate into structured sets."
         />
         <RelatedLinkCard
-          href="/links"
-          title="Kompi Links"
+          href="/features/url-shortener"
+          title="Kompi short links"
           description="Create short links and link hubs for your bio, offers, and campaigns."
         />
         <RelatedLinkCard
@@ -1141,7 +1141,7 @@ function RelatedPostsSection() {
         <h3 className="text-2xl font-extrabold tracking-tight">Next step</h3>
         <p className="text-neutral-700">
           Fix your sets, then make your Instagram traffic measurable. Start with{" "}
-          <Link href="/links" className="underline underline-offset-4">
+          <Link href="/features/url-shortener" className="underline underline-offset-4">
             Links
           </Link>{" "}
           and{" "}
@@ -1167,7 +1167,7 @@ function RelatedPostsSection() {
             Generate a set now
           </Link>
           <Link
-            href="/links"
+            href="/features/url-shortener"
             className="inline-flex items-center justify-center rounded-2xl bg-white border border-black/10 px-5 py-3 font-semibold hover:bg-neutral-50 transition"
           >
             Create tracked links
@@ -1301,7 +1301,7 @@ function ExampleCard(props: { title: string; tags: string[]; notes: string[] }) 
           Generate more ideas
         </Link>
         <Link
-          href="/links"
+          href="/features/url-shortener"
           className="rounded-2xl bg-white border border-black/10 px-4 py-2.5 font-semibold hover:bg-neutral-50 transition"
         >
           Add a trackable link

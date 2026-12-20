@@ -184,3 +184,28 @@ body:has(.cx-hero.film) .cx-header.paper:not(.past):not(.open) .cx-login { backg
 .cx-chips a:hover { background: var(--cx-lime); }
 .cx-dir-group { scroll-margin-top: 110px; padding: 22px 0; }
 .cx-dir-group h2 { font-size: clamp(30px, 3vw, 44px) !important; margin-bottom: 22px; }
+
+/* Journal */
+.cx-post { padding: 0 0 clamp(22px, 2.2vw, 30px); overflow: hidden; }
+.cx-post > :not(img) { padding-inline: clamp(22px, 2.2vw, 30px); }
+.cx-post-cover { width: 100%; aspect-ratio: 1.6; object-fit: cover; margin-bottom: 6px; }
+.cx-posts { background: var(--cx-fog); }
+.cx-lib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+.cx-lib-col h3 { font-size: 26px !important; letter-spacing: -0.04em !important; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--cx-ink); }
+.cx-lib-col ul { list-style: none; padding: 0; display: grid; gap: 2px; }
+.cx-lib-col a { display: block; padding: 8px 0; font-size: 16px; text-decoration: none !important; border-bottom: 1px solid var(--cx-line); transition: color 0.2s, padding 0.2s; }
+.cx-lib-col a:hover { padding-left: 6px; color: #000; background: linear-gradient(90deg, #e0fa0055, transparent); }
+
+/* Legal */
+.cx-legal-page .cx-hero h1 { font-size: clamp(48px, 7vw, 110px) !important; }
+.cx-legal-body { padding-top: clamp(24px, 3vw, 40px); }
+.cx-legal-grid { display: grid; grid-template-columns: 240px minmax(0, 760px); gap: clamp(32px, 6vw, 96px); }
+.cx-legal-nav { position: sticky; top: 110px; align-self: start; display: grid; gap: 4px; }
+.cx-legal-nav a { padding: 10px 14px; border-radius: 12px; font-weight: 560; text-decoration: none !important; }
+.cx-legal-nav a:hover { background: var(--cx-fog); }
+.cx-legal-copy h2 { font-size: clamp(28px, 2.6vw, 40px) !important; margin: 48px 0 16px; }
+.cx-legal-copy h2:first-child { margin-top: 0; }
+.cx-legal-copy h3 { font-size: 22px !important; margin: 28px 0 10px; letter-spacing: -0.03em !important; }
+.cx-legal-copy p, .cx-legal-copy li { font-size: 17px !important; line-height: 1.7; color: #2d2e28; margin-bottom: 14px; }
+.cx-legal-copy ul, .cx-legal-copy ol { padding-left: 1.2em; margin-bottom: 14px; }
+@media (max-width: 1023px) { .cx-legal-grid { grid-template-columns: 1fr; } .cx-legal-nav { position: static; display: flex; flex-wrap: wrap; } }
