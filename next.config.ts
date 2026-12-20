@@ -14,11 +14,16 @@ const nextConfig: NextConfig = {
   },
   // The homepage is the static Cinematic 3D site in public/cinematic.
   async rewrites() {
-    return { beforeFiles: [{ source: "/", destination: "/cinematic/index.html" }], afterFiles: [], fallback: [] };
+    return { beforeFiles: [
+        { source: "/", destination: "/cinematic/index.html" },
+        // Customer pages are static, built by scripts/customer-pages/build.py.
+        { source: "/customers", destination: "/customers-site/customers.html" },
+        { source: "/customers/:slug(creators|small-business|brands|agencies|communities|events)", destination: "/customers-site/:slug.html" },
+      ], afterFiles: [], fallback: [] };
   },
   async headers() {
-    return ["assets", "motion", "film"].map((dir) => ({
-      source: `/cinematic/${dir}/:path*`,
+    return ["cinematic/assets", "cinematic/motion", "cinematic/film", "customers-site/assets", "customers-site/motion", "customers-site/film"].map((dir) => ({
+      source: `/${dir}/:path*`,
       headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
     }));
   },
