@@ -5,8 +5,8 @@ import { Icon, type IconName } from "./icon";
 const ICONS: Record<string, IconName> = { Text: "text", Creator: "spark", Business: "calc", Images: "picture", PDF: "file", Marketing: "link", Developer: "screen", Security: "lock" };
 
 /** Every available Kompi tool, grouped by category, in cinematic tiles. */
-export function CineToolsDirectory() {
-  const tools = TOOL_DEFINITIONS.filter(t => t.status === "available" && t.publicPath);
+export function CineToolsDirectory({ only }: { only?: string[] } = {}) {
+  const tools = TOOL_DEFINITIONS.filter(t => t.status === "available" && t.publicPath && (!only || only.includes(t.category)));
   const categories = [...new Set(tools.map(t => t.category))];
   return (
     <section className="cx-section cx-directory" id="directory" aria-label="All free tools">

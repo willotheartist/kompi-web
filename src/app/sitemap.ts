@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["creators", "small-business", "brands", "agencies", "communities", "events"].map(slug => ({ url: `${baseUrl}/customers/${slug}`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...industrySlugs.map(slug => ({ url: `${baseUrl}/solutions/industry/${slug}`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${baseUrl}/chat`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly", priority: 0.6 },
+    ...["/creator-studio", "/creator-tools", "/landing-page-creator"].map(path => ({ url: `${baseUrl}${path}`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly" as const, priority: 0.7 })),
 
     { url: `${baseUrl}/features/kompi-cards`, lastModified: new Date("2026-12-20"), changeFrequency: "monthly", priority: 0.9 },
     // Product pages
@@ -44,16 +45,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/features/url-shortener`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.75 },
 
     // QR landers
-    { url: `${baseUrl}/qr-code-generator`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${baseUrl}/free-qr-code-generator`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${baseUrl}/qr-code/dynamic`, lastModified, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${baseUrl}/qr-code/static`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/qr-code/with-logo`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/qr-code/email`, lastModified, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${baseUrl}/qr-code/for-restaurant`, lastModified, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/qr-code-generator`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/free-qr-code-generator`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/qr-code/dynamic`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/qr-code/static`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/qr-code/with-logo`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${baseUrl}/qr-code/email`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.7 },
+    { url: `${baseUrl}/qr-code/for-restaurant`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.8 },
 
     // Tools hub
-    { url: `${baseUrl}/tools`, lastModified, changeFrequency: "weekly", priority: 0.75 },
+    { url: `${baseUrl}/tools`, lastModified: new Date("2026-12-20"), changeFrequency: "weekly", priority: 0.75 },
 
     // Blog hub + manually routed editorial articles
     { url: `${baseUrl}/blog`, lastModified, changeFrequency: "weekly", priority: 0.8 },

@@ -86,7 +86,8 @@ async function downloadDesign(value:string,design:KRStyle,format:"svg"|"png",nam
   const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`${name.replace(/[^a-z0-9_-]+/gi,"-").slice(0,80) || "kompi-code"}.${format}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-export default function QRStudio() {
+/** embedded: shown inside a marketing page, so the title is an h2 under the page h1. */
+export default function QRStudio({ embedded = false }: { embedded?: boolean } = {}) {
   const params=useSearchParams(); const codeId=params.get("krcodeId"); const router=useRouter();
   const [design,setDesign]=useState<KRStyle>(DEFAULT_KR_STYLE);
   const [content,setContent]=useState<KRContent>({destination:""});
@@ -247,7 +248,7 @@ export default function QRStudio() {
 
   return <div className={styles.studio}>
     <header className={styles.pageHeader}>
-      <div><h1>{saved ? "Fine-tune your code." : "A small code. A big impression."}</h1><p>Create something worth scanning. Make it unmistakably yours.</p></div>
+      <div>{(() => { const T = embedded ? "h2" : "h1"; return <T>{saved ? "Fine-tune your code." : "A small code. A big impression."}</T>; })()}<p>Create something worth scanning. Make it unmistakably yours.</p></div>
       <Link className={styles.secondaryButton} href="/kr-codes/your"><Grid2X2 size={17}/> Your codes</Link>
     </header>
     {loadingCode && <p className={styles.message} role="status"><Loader2 size={18} className={styles.spinner}/> Loading your code…</p>}
