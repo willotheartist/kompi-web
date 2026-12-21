@@ -37,7 +37,7 @@ export default function ForgotPasswordPage() {
       {error && <p role="alert" className="mb-5 p-4 text-sm text-red-800">{error}</p>}
       {sent ? (
         <div className="space-y-5">
-          <p className="text-base">If an account exists for <strong>{email}</strong>, you'll get an email with a reset link in a few minutes.</p>
+          <p className="text-base">If an account exists for <strong>{email}</strong>, you&apos;ll get an email with a reset link in a few minutes.</p>
           <Link className={authButton} href="/signin">Back to sign in</Link>
         </div>
       ) : (
