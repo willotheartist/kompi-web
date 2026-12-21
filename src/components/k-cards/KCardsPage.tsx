@@ -237,7 +237,7 @@ function EditorTabs({ apiRef, rootRef }: { apiRef: React.Ref<EditorTabsApi>; roo
   const ids = Object.keys(SECTION_LABELS) as DesignSection[];
   const [active, setActive] = useState<DesignSection>("header");
   const tabsRef = useRef<HTMLDivElement | null>(null);
-  const inkRef = useRef<HTMLSpanElement | null>(null);
+  const onRef = useRef<HTMLDivElement | null>(null);
   const [fade, setFade] = useState({ left: false, right: false });
 
   function select(id: DesignSection) {
@@ -258,14 +258,15 @@ function EditorTabs({ apiRef, rootRef }: { apiRef: React.Ref<EditorTabsApi>; roo
 
   // Slide the indicator (direct style writes, no React state) and keep the tab in view.
   useLayoutEffect(() => {
-    const nav = tabsRef.current, ink = inkRef.current;
-    if (!nav || !ink) return;
+    const nav = tabsRef.current, on = onRef.current;
+    if (!nav || !on) return;
     const measure = (scroll: boolean) => {
       const btn = nav.querySelector<HTMLElement>(`[data-tab="${active}"]`);
       if (!btn) return;
-      ink.style.transform = `translateX(${btn.offsetLeft}px)`;
-      ink.style.width = `${btn.offsetWidth}px`;
-      ink.style.opacity = "1";
+      // Reveal the inverted (black, white, lime) copy only where the active tab is.
+      const right = on.offsetWidth - (btn.offsetLeft + btn.offsetWidth);
+      on.style.clipPath = `inset(0px ${right}px 0px ${btn.offsetLeft}px round 10px)`;
+      on.style.opacity = "1";
       const pad = 32;
       if (scroll && (btn.offsetLeft < nav.scrollLeft + pad || btn.offsetLeft + btn.offsetWidth > nav.scrollLeft + nav.clientWidth - pad)) {
         nav.scrollTo({ left: Math.max(0, btn.offsetLeft - pad) });
@@ -308,7 +309,7 @@ function EditorTabs({ apiRef, rootRef }: { apiRef: React.Ref<EditorTabsApi>; roo
       ref={tabsRef}
       role="tablist"
       aria-label="Card sections"
-      className="kc-tabs relative flex gap-1 overflow-x-auto px-3 sm:px-7"
+      className="kc-tabs relative flex gap-1 overflow-x-auto px-3 pb-3 sm:px-7"
       data-fade-left={fade.left || undefined}
       data-fade-right={fade.right || undefined}
     >
@@ -328,14 +329,24 @@ function EditorTabs({ apiRef, rootRef }: { apiRef: React.Ref<EditorTabsApi>; roo
             onPointerDown={(e) => { if (e.button === 0 && !on) select(id); }}
             onClick={() => { if (!on) select(id); }}
             onKeyDown={onKey}
-            className={cn("kc-tab relative flex h-11 shrink-0 items-center gap-2 px-3 text-[14px]", on ? "text-[#151619]" : "text-[#80858C] hover:text-[#151619]")}
+            className={cn("kc-tab flex h-9 shrink-0 items-center gap-2 px-3.5 text-[14px] text-[#5A5E65]", on ? "is-on" : "hover:text-[#151619]")}
           >
             {Icon && <Icon className="h-4 w-4" />}
             <span>{SECTION_LABELS[id]}</span>
           </button>
         );
       })}
-      <span ref={inkRef} aria-hidden="true" className="kc-tab-ink" />
+      <div ref={onRef} aria-hidden="true" className="kc-tabs-on flex gap-1 px-3 sm:px-7">
+        {ids.map((id) => {
+          const Icon = SECTION_ICONS[id];
+          return (
+            <span key={id} className="flex h-9 shrink-0 items-center gap-2 px-3.5 text-[14px]">
+              {Icon && <Icon className="h-4 w-4" />}
+              <span>{SECTION_LABELS[id]}</span>
+            </span>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -959,7 +970,7 @@ const showVerified = isPro && theme.verified !== false;
       style={EDITOR_VARS}
     >
       {/* Publish bar + section tabs */}
-      <div className="sticky top-16 z-20 border-b border-[#E3E5E7] bg-white">
+      <div className="kc-bar sticky top-16 z-20">
         <section aria-label="Publish your Card" className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 pb-3 pt-4 sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full border border-[#E3E5E7] bg-[#FBE4FA] text-[15px] font-medium">
