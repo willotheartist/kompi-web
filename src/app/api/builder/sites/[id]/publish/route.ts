@@ -1,5 +1,6 @@
 // src/app/api/builder/sites/[id]/publish/route.ts
 import { prisma } from "@/lib/prisma";
+import { sharedWith } from "@/lib/auth";
 import { requireDbUser } from "@/lib/builder/authz";
 import { buildSiteSnapshot } from "@/lib/builder/buildSnapshot";
 import { validateSectionContent } from "@/lib/builder/validateSection";
@@ -148,7 +149,7 @@ export async function POST(
   if (!auth.ok) return new NextResponse("Unauthorized", { status: 401 });
 
   const site = await prisma.builderSite.findFirst({
-    where: { id, workspace: { ownerId: auth.user.id } },
+    where: { id, workspace: sharedWith(auth.user.id) },
     select: { id: true },
   });
 

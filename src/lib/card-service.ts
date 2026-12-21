@@ -1,12 +1,18 @@
 import type { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
 import { ApiError } from "./api-errors";
-import { getActiveWorkspace } from "./auth";
+import { getActiveWorkspace, sharedWith } from "./auth";
 import { getPlanLimits, limitMessage } from "./plan-limits";
+/** A Card this person made, or one in a workspace they share. With no ID, the active workspace's first Card. */
 export async function findOwnedCard(userId: string, cardId?: string | null) {
-  const card = await prisma.kCard.findFirst({ where: { userId, ...(cardId ? { id: cardId } : {}) }, orderBy: { createdAt: "asc" } });
-  if (cardId && !card) throw new ApiError("Card not found.", 404);
-  return card;
+  if (cardId) {
+    const card = await prisma.kCard.findFirst({ where: { id: cardId, OR: [{ userId }, { workspace: sharedWith(userId) }] } });
+    if (!card) throw new ApiError("Card not found.", 404);
+    return card;
+  }
+  const workspace = await getActiveWorkspace(userId);
+  const inWorkspace = workspace ? await prisma.kCard.findFirst({ where: { workspaceId: workspace.id }, orderBy: { createdAt: "asc" } }) : null;
+  return inWorkspace ?? (workspace?.ownerId === userId ? await prisma.kCard.findFirst({ where: { userId }, orderBy: { createdAt: "asc" } }) : null);
 }
 export async function createCard(userId: string, workspaceId?: string | null, data: Prisma.InputJsonObject = {}) {
   const workspace = await getActiveWorkspace(userId, workspaceId);

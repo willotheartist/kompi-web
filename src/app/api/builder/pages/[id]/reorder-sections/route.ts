@@ -1,5 +1,6 @@
 // src/app/api/builder/pages/[id]/reorder-sections/route.ts
 import { NextResponse } from "next/server";
+import { sharedWith } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { requireSessionUser } from "@/lib/builder/authz";
 
@@ -14,7 +15,7 @@ export async function POST(req: Request, ctx: RouteCtx) {
 
   // verify access
   const page = await prisma.builderPage.findFirst({
-    where: { id: pageId, site: { workspace: { ownerId: auth.userId } } },
+    where: { id: pageId, site: { workspace: sharedWith(auth.userId) } },
     select: { id: true },
   });
   if (!page)

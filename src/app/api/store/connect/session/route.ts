@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { requireUser, getActiveWorkspace } from "@/lib/auth";
+import { requireUser, getActiveWorkspace, requireOwner } from "@/lib/auth";
 import { apiError, ApiError } from "@/lib/api-errors";
 import { getStripe } from "@/lib/stripe";
 import { ensureConnectAccount } from "@/lib/store-server";
@@ -16,6 +16,7 @@ export async function POST(req: NextRequest) {
     const user = await requireUser();
     const workspace = await getActiveWorkspace(user.id);
     if (!workspace) throw new ApiError("Workspace not found", 404);
+    requireOwner(user.id, workspace);
     const { country } = z.object({ country: z.string().length(2).toUpperCase().optional() }).parse(await req.json().catch(() => ({})));
     let accountId: string;
     try {

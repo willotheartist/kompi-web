@@ -1,5 +1,6 @@
 // src/app/(dashboard)/preview/[siteId]/[pageKey]/page.tsx
 import { prisma } from "@/lib/prisma";
+import { sharedWith } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import { requireDbUser } from "@/lib/builder/authz";
 import { renderPageKeyFromSnapshot } from "@/app/s/_publicRenderer";
@@ -41,7 +42,7 @@ export default async function DraftPreviewPage({
   if (!auth.ok) notFound();
 
   const site = await prisma.builderSite.findFirst({
-    where: { id: siteId, workspace: { ownerId: auth.user.id } },
+    where: { id: siteId, workspace: sharedWith(auth.user.id) },
     include: {
       pages: {
         orderBy: { order: "asc" },

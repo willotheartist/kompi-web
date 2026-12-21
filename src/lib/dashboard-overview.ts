@@ -1,3 +1,4 @@
+import { workspaceMessages } from "@/lib/team-scope";
 import { prisma } from "@/lib/prisma";
 import { getPlanLimits, planName } from "@/lib/plan-limits";
 import { PUBLIC_PROFILE_URL, SHORT_LINK_BASE_URL } from "@/lib/urls";
@@ -12,7 +13,8 @@ function dayKey(d: Date) {
 }
 
 /** Everything the Overview needs, fetched in one parallel round trip. */
-export async function getDashboardOverview(userId: string, workspace: { id: string; plan?: string | null }) {
+export async function getDashboardOverview(userId: string, workspace: { id: string; ownerId: string; plan?: string | null }) {
+  const messageScope = await workspaceMessages(workspace, userId);
   const workspaceId = workspace.id;
   const today = new Date();
   today.setUTCHours(0, 0, 0, 0);
@@ -42,12 +44,12 @@ export async function getDashboardOverview(userId: string, workspace: { id: stri
     prisma.clickEvent.count({ where: { link: { workspaceId, qrCodes: { none: {} } } } }),
     prisma.clickEvent.count({ where: { link: { workspaceId, qrCodes: { some: {} } } } }),
     prisma.engagementEvent.count({ where: { workspaceId, type: "card_view" } }),
-    prisma.kCardMessage.count({ where: { ownerId: userId, isSpam: false, OR: [{ workspaceId }, { workspaceId: null }] } }),
+    prisma.kCardMessage.count({ where: { AND: [messageScope, { isSpam: false }] } }),
     prisma.kRCode.findMany({ where: { workspaceId, shortCodeId: { not: null } }, select: { shortCodeId: true } }),
     prisma.clickEvent.findMany({ where: { createdAt: { gte: since }, link: { workspaceId } }, select: { createdAt: true, linkId: true } }),
     prisma.engagementEvent.findMany({ where: { workspaceId, type: "card_view", createdAt: { gte: since } }, select: { createdAt: true } }),
     prisma.kCardMessage.findMany({
-      where: { ownerId: userId, isSpam: false, OR: [{ workspaceId }, { workspaceId: null }], createdAt: { gte: since } },
+      where: { AND: [messageScope, { isSpam: false, createdAt: { gte: since } }] },
       select: { createdAt: true },
     }),
     prisma.link.findMany({

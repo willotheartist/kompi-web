@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { requireUser, getActiveWorkspace } from "@/lib/auth";
+import { requireUser, getActiveWorkspace, getUserWorkspaces } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { planName, getPlanLimits } from "@/lib/plan-limits";
 import { apiError } from "@/lib/api-errors";
@@ -17,9 +17,14 @@ export async function GET() {
           prisma.link.count({ where: { workspaceId: workspace.id, qrCodes: { none: {} } } }),
         ])
       : [0, 0, 0];
+    // Only people on more than one workspace see the switcher.
+    const all = await getUserWorkspaces(user.id);
     return NextResponse.json(
       {
         workspaceId: workspace?.id,
+        workspaceName: workspace?.name,
+        role: workspace ? (workspace.ownerId === user.id ? "owner" : "member") : undefined,
+        workspaces: all.length > 1 ? all.map((w) => ({ id: w.id, name: w.name, own: w.ownerId === user.id })) : [],
         plan: workspace?.plan,
         planName: planName(workspace?.plan),
         limits: getPlanLimits(workspace?.plan),

@@ -1,6 +1,6 @@
 // src/lib/builder/authz.ts
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { authOptions, sharedWith } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 /**
@@ -72,7 +72,7 @@ export async function requireWorkspaceOwner(workspaceId: string) {
   if (!userRes.ok) return userRes;
 
   const ws = await prisma.workspace.findFirst({
-    where: { id: workspaceId, ownerId: userRes.user.id },
+    where: { AND: [{ id: workspaceId }, sharedWith(userRes.user.id)] },
     select: { id: true },
   });
 
@@ -88,7 +88,7 @@ export async function requireSiteAccess(siteId: string) {
   if (!userRes.ok) return userRes;
 
   const site = await prisma.builderSite.findFirst({
-    where: { id: siteId, workspace: { ownerId: userRes.user.id } },
+    where: { id: siteId, workspace: sharedWith(userRes.user.id) },
     select: { id: true, workspaceId: true },
   });
 

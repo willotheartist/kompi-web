@@ -3,6 +3,9 @@ import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { redirect } from "next/navigation";
 import { cache } from "react";
+import { cookies } from "next/headers";
+import type { Prisma } from "@prisma/client";
+import { ApiError } from "./api-errors";
 import bcrypt from "bcryptjs";
 import { prisma } from "./prisma";
 import { rateLimit } from "./rate-limit";
@@ -73,10 +76,41 @@ export const requireUser = cache(async function requireUser() {
   if (!user || user.bannedAt) redirect("/signin?error=AccessDenied");
   return user;
 });
-export function getUserWorkspaces(userId: string) { return prisma.workspace.findMany({ where: { ownerId: userId }, orderBy: { createdAt: "asc" } }); }
+/** Workspaces this person owns or is a team member of. */
+export function sharedWith(userId: string): Prisma.WorkspaceWhereInput {
+  return { OR: [{ ownerId: userId }, { members: { some: { userId } } }] };
+}
+export const WORKSPACE_COOKIE = "kompi_ws";
+async function chosenWorkspaceId() {
+  try {
+    return (await cookies()).get(WORKSPACE_COOKIE)?.value ?? null;
+  } catch {
+    return null;
+  }
+}
+export function getUserWorkspaces(userId: string) { return prisma.workspace.findMany({ where: sharedWith(userId), orderBy: { createdAt: "asc" } }); }
+/** The workspace the person is working in: one they named, the one they last switched to, their own, or a team they joined. */
 export const getActiveWorkspace = cache(async function getActiveWorkspace(userId: string, workspaceId?: string | null) {
-  if (workspaceId) return prisma.workspace.findFirst({ where: { ownerId: userId, OR: [{ id: workspaceId }, { slug: workspaceId }] } });
+  if (workspaceId) return prisma.workspace.findFirst({ where: { AND: [sharedWith(userId), { OR: [{ id: workspaceId }, { slug: workspaceId }] }] } });
+  const chosen = await chosenWorkspaceId();
+  if (chosen) {
+    const picked = await prisma.workspace.findFirst({ where: { AND: [sharedWith(userId), { id: chosen }] } });
+    if (picked) return picked;
+  }
   const existing = await prisma.workspace.findFirst({ where: { ownerId: userId }, orderBy: { createdAt: "asc" } });
   if (existing) return existing;
+  const joined = await prisma.workspace.findFirst({ where: { members: { some: { userId } } }, orderBy: { createdAt: "asc" } });
+  if (joined) return joined;
   return prisma.workspace.upsert({ where: { slug: `ws-${userId}` }, update: {}, create: { name: "My workspace", slug: `ws-${userId}`, ownerId: userId } });
 });
+export type WorkspaceRole = "owner" | "admin" | "editor";
+/** This person's role in a workspace, or null if they have none. */
+export async function workspaceRole(userId: string, workspace: { id: string; ownerId: string }): Promise<WorkspaceRole | null> {
+  if (workspace.ownerId === userId) return "owner";
+  const m = await prisma.workspaceMember.findUnique({ where: { workspaceId_userId: { workspaceId: workspace.id, userId } }, select: { role: true } });
+  return m ? (m.role === "admin" ? "admin" : "editor") : null;
+}
+/** Billing, payouts and deleting stay with the person who owns the workspace. */
+export function requireOwner(userId: string, workspace: { ownerId: string }) {
+  if (workspace.ownerId !== userId) throw new ApiError("Only the workspace owner can do this.", 403);
+}

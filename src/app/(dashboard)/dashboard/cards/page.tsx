@@ -1,5 +1,6 @@
 import { requireUser, getActiveWorkspace } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { workspaceMessages } from "@/lib/team-scope";
 import { getPlanLimits, planName } from "@/lib/plan-limits";
 import { PUBLIC_PROFILE_URL } from "@/lib/urls";
 import { CardsClient } from "@/components/dashboard/cards/cards-client";
@@ -13,12 +14,13 @@ export default async function CardsPage() {
   const user = await requireUser();
   const workspace = await getActiveWorkspace(user.id);
   const since = thirtyDaysAgo();
+  const scope = workspace ? await workspaceMessages(workspace, user.id) : { ownerId: user.id };
   const [cards, views, messages] = await Promise.all([
-    prisma.kCard.findMany({ where: { userId: user.id, workspaceId: workspace?.id }, orderBy: { updatedAt: "desc" } }),
+    prisma.kCard.findMany({ where: workspace ? { workspaceId: workspace.id } : { userId: user.id }, orderBy: { updatedAt: "desc" } }),
     workspace
       ? prisma.engagementEvent.groupBy({ by: ["value"], where: { workspaceId: workspace.id, type: "card_view", createdAt: { gte: since } }, _count: { _all: true } })
       : Promise.resolve([]),
-    prisma.kCardMessage.groupBy({ by: ["kcardId"], where: { ownerId: user.id, isSpam: false }, _count: { _all: true } }),
+    prisma.kCardMessage.groupBy({ by: ["kcardId"], where: { AND: [scope, { isSpam: false }] }, _count: { _all: true } }),
   ]);
   const viewMap = new Map(views.map((v) => [v.value, v._count._all]));
   const messageMap = new Map(messages.map((m) => [m.kcardId, m._count._all]));

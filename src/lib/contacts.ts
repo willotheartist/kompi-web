@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { workspaceMessages } from "@/lib/team-scope";
 
 export type ContactSource = "signup" | "message" | "form" | "list";
 
@@ -23,12 +24,14 @@ const SOURCE_LABEL: Record<ContactSource, string> = { signup: "Card sign-up", me
  * Everyone who has reached this workspace: list subscribers, Card messages and
  * contact form submissions, joined by email (or phone when there's no email).
  */
-export async function getContacts(workspaceId: string, ownerId: string): Promise<Contact[]> {
+export async function getContacts(workspace: { id: string; ownerId: string }, userId: string): Promise<Contact[]> {
+  const workspaceId = workspace.id;
+  const messageScope = await workspaceMessages(workspace, userId);
   const [subs, messages, submissions, cards] = await Promise.all([
     prisma.subscriber.findMany({ where: { list: { workspaceId } }, orderBy: { createdAt: "asc" }, take: 20000 }),
-    prisma.kCardMessage.findMany({ where: { ownerId, isSpam: false }, orderBy: { createdAt: "asc" }, take: 20000, select: { name: true, email: true, phone: true, createdAt: true, kcardId: true } }),
+    prisma.kCardMessage.findMany({ where: { AND: [messageScope, { isSpam: false }] }, orderBy: { createdAt: "asc" }, take: 20000, select: { name: true, email: true, phone: true, createdAt: true, kcardId: true } }),
     prisma.contactSubmission.findMany({ where: { form: { workspaceId }, isSpam: false }, orderBy: { createdAt: "asc" }, take: 20000, select: { name: true, email: true, phone: true, createdAt: true, form: { select: { title: true } } } }),
-    prisma.kCard.findMany({ where: { userId: ownerId }, select: { id: true, slug: true, data: true } }),
+    prisma.kCard.findMany({ where: { workspaceId }, select: { id: true, slug: true, data: true } }),
   ]);
   const cardName = new Map(cards.map((c) => [c.id, ((c.data ?? {}) as { title?: string }).title || c.slug || "your Card"]));
   const cardBySlug = new Map(cards.map((c) => [c.slug ?? "", ((c.data ?? {}) as { title?: string }).title || c.slug || "your Card"]));

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireUser } from "@/lib/auth";
+import { requireUser, getUserWorkspaces } from "@/lib/auth";
 
 function slugify(v: string) {
   return v
@@ -32,10 +32,7 @@ async function generateUniqueSlug(base: string) {
 export async function GET(_req: Request) {
   const user = await requireUser();
 
-  const workspaces = await prisma.workspace.findMany({
-    where: { ownerId: user.id },
-    orderBy: { createdAt: "asc" },
-  });
+  const workspaces = await getUserWorkspaces(user.id);
 
   return NextResponse.json({ workspaces });
 }

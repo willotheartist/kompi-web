@@ -149,7 +149,7 @@ export async function POST(req: Request) {
     const recordId = body.clientRequestId ? `kr_${body.clientRequestId.replace(/-/g, "")}` : undefined;
     const findRetry = async () => {
       if (!recordId) return null;
-      const previous = await prisma.kRCode.findFirst({ where: { id: recordId, userId: user.id, workspaceId: workspace.id } });
+      const previous = await prisma.kRCode.findFirst({ where: { id: recordId, workspaceId: workspace.id } });
       if (!previous) return null;
       const link = previous.shortCodeId ? await prisma.link.findUnique({ where: { id: previous.shortCodeId }, select: { targetUrl: true } }) : null;
       return { ...previous, targetUrl: link?.targetUrl ?? previous.destination };

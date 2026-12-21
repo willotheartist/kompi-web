@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireUser } from "@/lib/auth";
+import { requireUser, sharedWith } from "@/lib/auth";
 import { ApiError, apiError } from "@/lib/api-errors";
 import { normalizeLinkCode } from "@/lib/link-code";
 import { checkUrlSafety } from "@/lib/url-safety";
@@ -9,9 +9,7 @@ async function getUserLink(userId: string, id: string) {
   return prisma.link.findFirst({
     where: {
       id,
-      workspace: {
-        ownerId: userId,
-      },
+      workspace: sharedWith(userId),
     },
   });
 }

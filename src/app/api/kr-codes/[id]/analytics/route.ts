@@ -1,7 +1,7 @@
 // src/app/api/kr-codes/[id]/analytics/route.ts
 import { NextResponse } from "next/server";
 import { prisma, rawTable } from "@/lib/prisma";
-import { requireUser } from "@/lib/auth";
+import { requireUser, sharedWith } from "@/lib/auth";
 import { Prisma } from "@prisma/client";
 
 type RouteContext = {
@@ -20,7 +20,7 @@ export async function GET(_req: Request, ctx: RouteContext) {
     if (!id) return new NextResponse("Missing id", { status: 400 });
 
     const krc = await prisma.kRCode.findFirst({
-      where: { id, userId: user.id },
+      where: { id, workspace: sharedWith(user.id) },
       select: {
         id: true,
         title: true,

@@ -16,6 +16,8 @@ export async function POST(req: NextRequest) {
       onBeforeGenerateToken: async (pathname) => {
         const session = await getServerSession(authOptions);
         if (!session?.user?.email) throw new Error("Please sign in to continue.");
+        // Post planner images and short videos.
+        if (pathname.startsWith("posts/")) return { maximumSizeInBytes: 100 * 1024 * 1024, allowedContentTypes: ["image/*", "video/mp4", "video/quicktime"], addRandomSuffix: true, tokenPayload: session.user.email };
         if (!pathname.startsWith("store/")) throw new Error("Invalid upload path.");
         return { maximumSizeInBytes: 500 * 1024 * 1024, addRandomSuffix: true, tokenPayload: session.user.email };
       },

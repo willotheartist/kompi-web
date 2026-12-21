@@ -1,6 +1,6 @@
 // src/app/api/k-cards/clicks/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import { requireUser } from "@/lib/auth";
+import { requireUser, sharedWith } from "@/lib/auth";
 import { rateLimit, requestIp } from "@/lib/rate-limit";
 import { apiError } from "@/lib/api-errors";
 import { prisma } from "@/lib/prisma";
@@ -83,7 +83,7 @@ export async function GET(req: NextRequest) {
     }
 
     const kcard = await prisma.kCard.findFirst({
-      where: { slug, userId: user.id },
+      where: { slug, OR: [{ userId: user.id }, { workspace: sharedWith(user.id) }] },
       select: { id: true },
     });
 

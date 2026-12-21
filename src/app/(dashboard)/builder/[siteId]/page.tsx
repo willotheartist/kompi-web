@@ -1,5 +1,6 @@
 // src/app/(dashboard)/builder/[siteId]/page.tsx
 import Link from "next/link";
+import { sharedWith } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { requireDbUser } from "@/lib/builder/authz";
 
@@ -50,7 +51,7 @@ export default async function BuilderSitePage({ params }: { params: Promise<{ si
   }
 
   const site = await prisma.builderSite.findFirst({
-    where: { id: siteId, workspace: { ownerId: auth.user.id } },
+    where: { id: siteId, workspace: sharedWith(auth.user.id) },
     include: {
       pages: {
         orderBy: { order: "asc" },

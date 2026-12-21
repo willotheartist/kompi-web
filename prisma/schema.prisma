@@ -32,6 +32,7 @@ model User {
   menus           Menu[]
   sessions        Session[]
   workspaces      Workspace[]
+  memberships     WorkspaceMember[]
 
   @@index([email])
 }
@@ -120,6 +121,9 @@ model Workspace {
   subscriberLists      SubscriberList[]
   owner                User              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   tools                WorkspaceTool[]
+  members              WorkspaceMember[]
+  invites              WorkspaceInvite[]
+  scheduledPosts       ScheduledPost[]
 
   /// ---------------------------
   /// Kompi Builder (Sites)
@@ -835,4 +839,61 @@ model StoreDiscount {
   workspace      Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
 
   @@unique([workspaceId, code])
+}
+
+/// ---------------------------
+/// Team: people who share a workspace with its owner
+/// ---------------------------
+model WorkspaceMember {
+  id          String    @id @default(cuid())
+  workspaceId String
+  userId      String
+  /// "admin" manages the team; "editor" works on everything else. Billing stays with the owner.
+  role        String    @default("editor")
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+}
+
+model WorkspaceInvite {
+  id          String    @id @default(cuid())
+  workspaceId String
+  email       String
+  role        String    @default("editor")
+  /// SHA-256 of the token in the emailed link; the token itself is never stored.
+  tokenHash   String    @unique
+  invitedById String
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+}
+
+/// ---------------------------
+/// Post planner
+/// ---------------------------
+model ScheduledPost {
+  id          String    @id @default(cuid())
+  workspaceId String
+  platforms   String[]  @default([])
+  caption     String
+  mediaUrl    String?
+  link        String?
+  scheduledAt DateTime
+  /// planned | posted | failed
+  status      String    @default("planned")
+  remindedAt  DateTime?
+  /// Where an automatic post went (Bluesky post URL) or why it failed.
+  result      String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, scheduledAt])
+  @@index([status, scheduledAt])
 }

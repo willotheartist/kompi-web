@@ -1,7 +1,7 @@
 import { SHORT_LINK_BASE_URL } from "@/lib/urls";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { requireUser } from "@/lib/auth";
+import { requireUser, sharedWith } from "@/lib/auth";
 import { EditLinkForm } from "@/components/links/edit-link-form";
 
 type PageProps = {
@@ -19,9 +19,7 @@ export default async function Page({ params }: PageProps) {
   const link = await prisma.link.findFirst({
     where: {
       id,
-      workspace: {
-        ownerId: user.id,
-      },
+      workspace: sharedWith(user.id),
     },
   });
 

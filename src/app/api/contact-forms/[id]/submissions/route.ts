@@ -2,7 +2,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireUser } from "@/lib/auth";
+import { requireUser, sharedWith } from "@/lib/auth";
 import type { Prisma } from "@prisma/client";
 
 type RouteContext = {
@@ -31,9 +31,7 @@ export async function GET(_req: NextRequest, ctx: RouteContext) {
     const form = await prisma.contactForm.findFirst({
       where: {
         id: formId,
-        workspace: {
-          ownerId: user.id,
-        },
+        workspace: sharedWith(user.id),
       },
     });
 

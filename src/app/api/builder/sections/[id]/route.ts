@@ -1,5 +1,6 @@
 // src/app/api/builder/sections/[id]/route.ts
 import { prisma } from "@/lib/prisma";
+import { sharedWith } from "@/lib/auth";
 import { requireDbUser } from "@/lib/builder/authz";
 import { validateSectionContent } from "@/lib/builder/validateSection";
 import { NextResponse } from "next/server";
@@ -23,7 +24,7 @@ export async function PATCH(
   const body = await req.json().catch(() => ({} as any));
 
   const section = await prisma.builderSection.findFirst({
-    where: { id, page: { site: { workspace: { ownerId: auth.user.id } } } },
+    where: { id, page: { site: { workspace: sharedWith(auth.user.id) } } },
     select: {
       id: true,
       type: true,

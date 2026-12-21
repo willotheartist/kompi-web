@@ -17,6 +17,7 @@ import {
   Users,
   Megaphone,
   GraduationCap,
+  CalendarDays,
   type LucideIcon,
 } from "lucide-react";
 
@@ -42,6 +43,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/dashboard/cards", label: "Kompi Cards", short: "Cards", icon: IdCard, match: ["/k-cards", "/dashboard/k-cards"], keywords: "profile bio card" },
       { href: "/kr-codes/your", label: "QR Codes", short: "QR", icon: QrCode, match: ["/kr-codes"], keywords: "qr kr code scan" },
+      { href: "/dashboard/planner", label: "Planner", icon: CalendarDays, keywords: "schedule posts social calendar content instagram tiktok x threads bluesky linkedin" },
       { href: "/links", label: "Short Links", short: "Links", icon: Link2, match: ["/dashboard/links"], keywords: "url shorten redirect" },
     ],
   },
@@ -78,6 +80,7 @@ export const FOOTER_NAV: NavItem[] = [
 
 export const SETTINGS_NAV: NavItem[] = [
   { href: "/dashboard/settings/profile", label: "Your profile", icon: UserRound, keywords: "name photo avatar" },
+  { href: "/dashboard/settings/team", label: "Team", icon: Users, keywords: "members invite teammates admin editor collaborators" },
   { href: "/dashboard/settings/billing", label: "Plans & billing", icon: CreditCard, keywords: "upgrade subscription invoice pro" },
   { href: "/dashboard/settings/advanced", label: "Account & privacy", icon: ShieldCheck, keywords: "export delete sessions sign out" },
 ];

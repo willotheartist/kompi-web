@@ -1,7 +1,7 @@
 // src/app/api/kr-codes/[id]/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireUser } from "@/lib/auth";
+import { requireUser, sharedWith } from "@/lib/auth";
 import { checkUrlSafety } from "@/lib/url-safety";
 import { z } from "zod";
 import { KRStyleSchema } from "@/lib/kr-design";
@@ -43,7 +43,7 @@ export async function GET(_req: NextRequest, context: RouteContext) {
     const krcode = await prisma.kRCode.findFirst({
       where: {
         id,
-        userId: user.id,
+        workspace: sharedWith(user.id),
       },
     });
 
@@ -82,7 +82,7 @@ export async function DELETE(_req: NextRequest, context: RouteContext) {
     const existing = await prisma.kRCode.findFirst({
       where: {
         id,
-        userId: user.id,
+        workspace: sharedWith(user.id),
       },
     });
 
@@ -125,7 +125,7 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
     const existing = await prisma.kRCode.findFirst({
       where: {
         id,
-        userId: user.id,
+        workspace: sharedWith(user.id),
       },
       include: {
         workspace: true,

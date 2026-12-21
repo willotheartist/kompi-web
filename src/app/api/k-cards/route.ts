@@ -30,7 +30,7 @@ export async function DELETE(req: Request) {
     if (!card) throw new ApiError("Card not found.", 404);
     await prisma.$transaction(async tx => {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${card.workspaceId || user.id}))`;
-      const result = await tx.kCard.deleteMany({ where: { id: card.id, userId: user.id } });
+      const result = await tx.kCard.deleteMany({ where: { id: card.id } });
       if (!result.count) throw new ApiError("Card not found.", 404);
     });
     return NextResponse.json({ ok: true }, { headers });

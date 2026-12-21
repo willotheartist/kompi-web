@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { prisma, rawTable } from "@/lib/prisma";
-import { requireUser } from "@/lib/auth";
+import { requireUser, sharedWith } from "@/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Prisma } from "@prisma/client";
 
@@ -41,7 +41,7 @@ export default async function KrcodeAnalyticsPage(props: { params: Promise<{ id:
   if (!id) redirect("/kr-codes/your");
 
   const krcode = await prisma.kRCode.findFirst({
-    where: { id, userId: user.id },
+    where: { id, workspace: sharedWith(user.id) },
     select: {
       id: true,
       title: true,

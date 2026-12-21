@@ -9,6 +9,7 @@ import { ArrowUpRight, ChevronRight, Menu, PanelLeftClose, PanelLeftOpen, Plus, 
 import { AccountMenu } from "./account-menu";
 import { CommandPalette } from "./shell/command-palette";
 import { CreateMenu } from "./shell/create-menu";
+import { WorkspaceSwitcher } from "./shell/workspace-switcher";
 import { RouteProgress } from "./shell/route-progress";
 import { CREATE_OPTIONS, useCreate } from "./shell/create-actions";
 import { FOOTER_NAV, NAV_GROUPS, isActive, titleFor, type NavItem } from "./shell/nav";
@@ -217,6 +218,7 @@ function Sidebar({ path, collapsed, guest, onSearch, onToggle, onClose }: { path
       </div>
 
       <div className="mt-6 space-y-2">
+        {!guest && <WorkspaceSwitcher collapsed={collapsed} />}
         <CreateMenu collapsed={collapsed} />
         {collapsed && (
           <button onClick={onSearch} title="Search (⌘K)" aria-label="Search" className="grid h-10 w-full place-items-center rounded-[10px] text-[#696C72] hover:bg-[#F3F4F5]">

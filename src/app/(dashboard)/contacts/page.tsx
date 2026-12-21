@@ -10,6 +10,6 @@ export default async function ContactsPage() {
   const user = await requireUser();
   const workspace = await getActiveWorkspace(user.id);
   if (!workspace) return <CreateWorkspaceEmpty />;
-  const contacts = await getContacts(workspace.id, user.id);
+  const contacts = await getContacts(workspace, user.id);
   return <ContactsClient contacts={contacts} />;
 }

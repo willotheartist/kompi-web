@@ -1,7 +1,7 @@
 import { SHORT_LINK_BASE_URL } from "@/lib/urls";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { requireUser } from "@/lib/auth";
+import { requireUser, sharedWith } from "@/lib/auth";
 import {
   LinkAnalyticsClient,
   type LinkAnalyticsViewModel,
@@ -38,7 +38,7 @@ export default async function Page({ params }: PageProps) {
   // ✅ IMPORTANT: ensure the link belongs to the signed-in user
   const link = await prisma.link.findFirst({
     where: {
-      workspace: { ownerId: user.id },
+      workspace: sharedWith(user.id),
       OR: [{ id: identifier }, { code: identifier }],
     },
   });

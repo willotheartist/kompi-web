@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 
 export type WorkspaceSummary = {
   workspaceId?: string;
+  workspaceName?: string;
+  role?: "owner" | "member";
+  workspaces?: { id: string; name: string; own: boolean }[];
   plan?: string | null;
   planName: string;
   limits: { links: number; krCodes: number; kCards: number };

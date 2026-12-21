@@ -1,5 +1,6 @@
 import { requireUser, getActiveWorkspace } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { workspaceMessages } from "@/lib/team-scope";
 import { InboxClient } from "@/components/dashboard/messages/inbox-client";
 
 export const dynamic = "force-dynamic";
@@ -11,14 +12,15 @@ const weekAgo = () => Date.now() - 7 * 864e5;
 export default async function MessagesPage() {
   const user = await requireUser();
   const workspace = await getActiveWorkspace(user.id);
+  const scope = workspace ? await workspaceMessages(workspace, user.id) : { ownerId: user.id };
   const [items, cards] = await Promise.all([
     prisma.kCardMessage.findMany({
-      where: { ownerId: user.id, isSpam: false, ...(workspace ? { OR: [{ workspaceId: workspace.id }, { workspaceId: null }] } : {}) },
+      where: { AND: [scope, { isSpam: false }] },
       orderBy: { createdAt: "desc" },
       take: 200,
       select: { id: true, name: true, email: true, phone: true, message: true, intentLabel: true, createdAt: true, kcardId: true },
     }),
-    prisma.kCard.findMany({ where: { userId: user.id }, select: { id: true, data: true, slug: true } }),
+    prisma.kCard.findMany({ where: workspace ? { workspaceId: workspace.id } : { userId: user.id }, select: { id: true, data: true, slug: true } }),
   ]);
   const cardNames = Object.fromEntries(cards.map((c) => [c.id, ((c.data ?? {}) as { title?: string }).title || (c.slug ? `kompi.app/${c.slug}` : "Your Card")]));
   const since = weekAgo();

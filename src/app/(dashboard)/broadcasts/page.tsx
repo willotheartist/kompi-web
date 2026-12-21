@@ -15,7 +15,7 @@ export default async function BroadcastsPage() {
   const [subs, history, card] = await Promise.all([
     prisma.subscriber.findMany({ where: { list: { workspaceId: workspace.id }, email: { not: null }, NOT: { tags: { has: "unsubscribed" } } }, select: { email: true } }),
     prisma.engagementEvent.findMany({ where: { workspaceId: workspace.id, type: "broadcast" }, orderBy: { createdAt: "desc" }, take: 20, select: { id: true, value: true, context: true, createdAt: true } }),
-    prisma.kCard.findFirst({ where: { userId: user.id, workspaceId: workspace.id }, orderBy: { createdAt: "asc" }, select: { data: true } }),
+    prisma.kCard.findFirst({ where: { workspaceId: workspace.id }, orderBy: { createdAt: "asc" }, select: { data: true } }),
   ]);
   const audience = new Set(subs.map((s) => s.email!.toLowerCase())).size;
   const defaultFrom = ((card?.data ?? {}) as { title?: string }).title || user.name || workspace.name;

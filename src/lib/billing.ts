@@ -37,5 +37,7 @@ export async function billingWorkspace(userId: string, workspaceId?: string) {
   const { getActiveWorkspace } = await import("./auth");
   const workspace = await getActiveWorkspace(userId, workspaceId || null);
   if (!workspace) throw new ApiError("Workspace not found.", 404);
+  // Plans and payment details stay with the workspace owner, not teammates.
+  if (workspace.ownerId !== userId) throw new ApiError("Only the workspace owner can change billing.", 403);
   return workspace;
 }

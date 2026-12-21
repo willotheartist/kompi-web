@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { KRStyleSchema } from "@/lib/kr-design";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { authOptions, sharedWith } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 const StyleSchema = KRStyleSchema;
@@ -47,13 +47,10 @@ export async function PATCH(
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const code = await prisma.kRCode.findUnique({ where: { id } });
+  // Anyone on the code's workspace team may restyle it.
+  const code = await prisma.kRCode.findFirst({ where: { id, workspace: sharedWith(userId) } });
   if (!code) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
-  }
-
-  if (code.userId !== userId) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   const result = StyleSchema.safeParse(await req.json().catch(() => ({})));

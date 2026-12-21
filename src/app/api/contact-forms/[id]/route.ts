@@ -1,7 +1,7 @@
 // src/app/api/contact-forms/[id]/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { requireUser } from "@/lib/auth";
+import { requireUser, sharedWith } from "@/lib/auth";
 
 type RouteParams = {
   params: Promise<{ id: string }>;
@@ -40,9 +40,7 @@ export async function GET(_req: NextRequest, { params }: RouteParams) {
     const form = await prisma.contactForm.findFirst({
       where: {
         id: formId,
-        workspace: {
-          ownerId: user.id,
-        },
+        workspace: sharedWith(user.id),
       },
     });
 
@@ -113,9 +111,7 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
     const existing = await prisma.contactForm.findFirst({
       where: {
         id: formId,
-        workspace: {
-          ownerId: user.id,
-        },
+        workspace: sharedWith(user.id),
       },
     });
 
