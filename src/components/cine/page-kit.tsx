@@ -183,7 +183,9 @@ function SectionView({ s, i }: { s: Section; i: number }) {
       return (
         <section className="cx-section cx-plans" aria-labelledby={id}>
           <div className="cx-shell">
-            <Reveal><Heading heading={s.heading} intro={s.intro} id={id} /></Reveal>
+            {s.hideHeading
+              ? <h2 id={id} className="cx-sr">{s.heading}</h2>
+              : <Reveal><Heading heading={s.heading} intro={s.intro} id={id} /></Reveal>}
             <div className="cx-plan-grid">
               {PLANS.map((p, j) => {
                 const l = getPlanLimits(p.id);
@@ -202,13 +204,14 @@ function SectionView({ s, i }: { s: Section; i: number }) {
                       <h3>{p.name}</h3>
                       <div className="cx-price">{p.price ? `£${p.price}` : "£0"}<span> / month</span></div>
                       <p>{p.description}</p>
-                      <ul>{items.map(it => <li key={it}><Icon name="check" />{it}</li>)}</ul>
                       <a className={`cx-btn${p.id === "CREATOR" ? " lime" : ""}`} href={p.id === "FREE" ? `${APP}/signup` : `${APP}/signup?callbackUrl=${encodeURIComponent("/dashboard/settings/billing")}`}>{p.id === "FREE" ? "Start free" : `Choose ${p.name}`}</a>
+                      <ul>{items.map(it => <li key={it}><Icon name="check" />{it}</li>)}</ul>
                     </article>
                   </Reveal>
                 );
               })}
             </div>
+            {s.hideHeading && s.intro && <p className="cx-plan-note">{rich(s.intro)}</p>}
           </div>
         </section>
       );
@@ -252,33 +255,49 @@ export function MarketingPage({ page, children }: { page: MarketingPageData; chi
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema(page)).replace(/</g, "\\u003c") }} />
       <main className="cx cx-page" id="top">
-        <section className={`cx-hero${h.film ? " film" : " light"}`}>
-          {h.film && (
-            <div className="cx-hero-film" aria-hidden="true">
-              <video autoPlay muted loop playsInline preload="metadata" poster={`${h.film}/wide.webp`}>
-                <source src={`${h.film}/tall.mp4`} media="(max-aspect-ratio: 4/5)" type="video/mp4" />
-                <source src={`${h.film}/wide.mp4`} type="video/mp4" />
-              </video>
-              <div className="cx-veil" />
+        {h.compact ? (
+          <section className="cx-hero light compact">
+            <div className="cx-shell cx-hero-inner">
+              <nav className="cx-crumbs" aria-label="Breadcrumb">
+                {page.crumbs.map((c, i) => i < page.crumbs.length - 1
+                  ? <Fragment key={c.href}><Link href={c.href}>{c.name}</Link><span aria-hidden="true">/</span></Fragment>
+                  : <span key={c.href} aria-current="page">{c.name}</span>)}
+              </nav>
+              <div className="cx-compact-row">
+                <h1>{[l1, l2, word].filter(Boolean).join(" ")}</h1>
+                <p className="cx-hero-intro">{rich(h.intro)}</p>
+              </div>
             </div>
-          )}
-          <div className="cx-shell cx-hero-inner">
-            <nav className="cx-crumbs" aria-label="Breadcrumb">
-              {page.crumbs.map((c, i) => i < page.crumbs.length - 1
-                ? <Fragment key={c.href}><Link href={c.href}>{c.name}</Link><span aria-hidden="true">/</span></Fragment>
-                : <span key={c.href} aria-current="page">{c.name}</span>)}
-            </nav>
-            <p className="cx-kicker">{h.kicker}</p>
-            <h1>{l1}<br />{l2} <span className="cx-word">{word}</span></h1>
-            <p className="cx-hero-intro">{rich(h.intro)}</p>
-            <div className="cx-hero-actions">
-              <CtaLink cta={h.primary} className={`cx-btn${h.film ? " lime" : ""}`} />
-              {h.secondary && <CtaLink cta={h.secondary} className={`cx-btn ${h.film ? "white" : "ghost"}`} />}
+          </section>
+        ) : (
+          <section className={`cx-hero${h.film ? " film" : " light"}`}>
+            {h.film && (
+              <div className="cx-hero-film" aria-hidden="true">
+                <video autoPlay muted loop playsInline preload="metadata" poster={`${h.film}/wide.webp`}>
+                  <source src={`${h.film}/tall.mp4`} media="(max-aspect-ratio: 4/5)" type="video/mp4" />
+                  <source src={`${h.film}/wide.mp4`} type="video/mp4" />
+                </video>
+                <div className="cx-veil" />
+              </div>
+            )}
+            <div className="cx-shell cx-hero-inner">
+              <nav className="cx-crumbs" aria-label="Breadcrumb">
+                {page.crumbs.map((c, i) => i < page.crumbs.length - 1
+                  ? <Fragment key={c.href}><Link href={c.href}>{c.name}</Link><span aria-hidden="true">/</span></Fragment>
+                  : <span key={c.href} aria-current="page">{c.name}</span>)}
+              </nav>
+              <p className="cx-kicker">{h.kicker}</p>
+              <h1>{l1}<br />{l2} <span className="cx-word">{word}</span></h1>
+              <p className="cx-hero-intro">{rich(h.intro)}</p>
+              <div className="cx-hero-actions">
+                <CtaLink cta={h.primary} className={`cx-btn${h.film ? " lime" : ""}`} />
+                {h.secondary && <CtaLink cta={h.secondary} className={`cx-btn ${h.film ? "white" : "ghost"}`} />}
+              </div>
+              {h.points && <ul className="cx-points">{h.points.map(p => <li key={p}><Icon name="check" />{p}</li>)}</ul>}
+              {!h.film && h.art && <Art name={h.art} className="cx-hero-art" />}
             </div>
-            {h.points && <ul className="cx-points">{h.points.map(p => <li key={p}><Icon name="check" />{p}</li>)}</ul>}
-            {!h.film && h.art && <Art name={h.art} className="cx-hero-art" />}
-          </div>
-        </section>
+          </section>
+        )}
         {children}
         {page.sections.map((s, i) => <SectionView key={i} s={s} i={i} />)}
       </main>

@@ -138,7 +138,21 @@ body:has(.cx-hero.film) .cx-header.paper:not(.past):not(.open) .cx-login { backg
 .cx-plan ul { list-style: none; padding: 0; display: grid; gap: 10px; font-size: 15px; margin-bottom: 8px; }
 .cx-plan li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.35; }
 .cx-plan li i { color: var(--cx-ink); background: var(--cx-lime); border-radius: 50%; width: 20px; height: 20px; font-size: 11px; margin-top: 1px; }
-.cx-plan .cx-btn { margin-top: auto; }
+.cx-plan .cx-btn { justify-content: center; }
+.cx-plan ul { padding-top: 18px !important; border-top: 1px solid rgba(17,17,17,0.12); }
+.cx-plan.featured ul { border-top-color: rgba(255,255,255,0.18); }
+.cx-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Compact hero: one-line title, note beside it, first section straight after */
+.cx-hero.compact .cx-hero-inner { padding: clamp(28px, 4vw, 56px) 0 clamp(24px, 3vw, 40px); }
+.cx-compact-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.cx-hero.compact h1 { font-size: clamp(48px, 6vw, 92px) !important; max-width: none; }
+.cx-hero.compact .cx-hero-intro { margin: 0 0 8px; max-width: 420px; font-size: 16px !important; opacity: 0.75; text-align: right; }
+.cx-hero.compact + .cx-plans { padding-top: 0; }
+@media (max-width: 720px) {
+  .cx-compact-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .cx-hero.compact .cx-hero-intro { text-align: left; }
+}
 
 /* FAQ */
 .cx-faq { background: var(--cx-fog); }
@@ -209,3 +223,5 @@ body:has(.cx-hero.film) .cx-header.paper:not(.past):not(.open) .cx-login { backg
 .cx-legal-copy p, .cx-legal-copy li { font-size: 17px !important; line-height: 1.7; color: #2d2e28; margin-bottom: 14px; }
 .cx-legal-copy ul, .cx-legal-copy ol { padding-left: 1.2em; margin-bottom: 14px; }
 @media (max-width: 1023px) { .cx-legal-grid { grid-template-columns: 1fr; } .cx-legal-nav { position: static; display: flex; flex-wrap: wrap; } }
+.cx-plan-note { margin-top: 22px; font-size: 15px !important; opacity: 0.7; text-align: center; }
+@media (min-width: 721px) { .cx-plan p { min-height: 3.1em; } }

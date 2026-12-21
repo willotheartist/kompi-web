@@ -11,15 +11,13 @@ export const pricing: MarketingPageData = {
   updated: "2026-12-20",
   hero: {
     kicker: "Pricing",
-    title: ["Pick your pace.", "Make your", "mark."],
-    intro: "Start free and upgrade when you need more Cards, QR codes and short links. Monthly billing, prices in GBP, cancel renewal whenever you like.",
+    title: ["Pricing", "", ""],
+    intro: "Monthly billing in GBP. Start free, no card needed. Cancel renewal any time.",
     primary: { label: "Start free", href: `${APP}/signup` },
-    secondary: { label: "Compare plans", href: "#plans" },
-    art: "key",
-    points: ["No card needed for Free", "0% store fee on paid plans", "Cancel renewal any time"],
+    compact: true,
   },
   sections: [
-    { type: "plans", id: "plans", heading: "Four plans. One dashboard.", intro: "Every plan includes Kompi Cards, the store, branded QR codes, short links and analytics. Limits apply per workspace." },
+    { type: "plans", id: "plans", hideHeading: true, heading: "Kompi plans: Free, Starter, Pro and Business", intro: "Every plan includes Kompi Cards, the store, branded QR codes, short links and analytics. Limits apply per workspace." },
     {
       type: "compare",
       kicker: "Plan details",
