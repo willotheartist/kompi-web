@@ -79,6 +79,7 @@ import {
   CalendarDays,
   Rocket,
   Star,
+  Briefcase,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import "./kc-editor.css";
@@ -86,6 +87,7 @@ import { BLOCK_LABELS, type CardBlock, type CardBlockKind, type CardRedirect } f
 import { RedirectRule } from "./RedirectRule";
 import { BlockEditorRow } from "./BlockEditorRow";
 import { SeoPanel } from "./SeoPanel";
+import { MediaKitPanel, type MediaKit } from "./MediaKitPanel";
 import { SOCIAL_ICON_MAP, SOCIAL_NAMES, socialPlaceholder } from "./social-networks";
 
 import type React from "react";
@@ -119,7 +121,8 @@ type DesignSection =
   | "colors"
   | "links"
   | "products"
-  | "seo";
+  | "seo"
+  | "kit";
 
 const SECTION_LABELS: Record<DesignSection, string> = {
   header: "Header",
@@ -131,6 +134,7 @@ const SECTION_LABELS: Record<DesignSection, string> = {
   links: "Links",
   products: "Products",
   seo: "SEO",
+  kit: "Media kit",
 };
 
 const SECTION_ICONS: Record<
@@ -146,6 +150,7 @@ const SECTION_ICONS: Record<
   links: Link2,
   products: ShoppingBag,
   seo: Search,
+  kit: Briefcase,
 };
 
 const FONT_OPTIONS = [
@@ -232,6 +237,7 @@ export type KCardsInitialData = {
   contactDetails?: { email: string; phone: string; company?: string };
   products?: string[];
   seo?: CardSeo;
+  mediaKit?: MediaKit;
   tracking?: CardTracking;
   redirect?: CardRedirect;
 };
@@ -393,6 +399,7 @@ export default function KCardsPage({ initialData, baseUrl, cardId }: KCardsPageP
 
   // header
   const [seo, setSeo] = useState<CardSeo>(initialData?.seo ?? {});
+  const [mediaKit, setMediaKit] = useState<MediaKit>(initialData?.mediaKit ?? {});
   const [redirectRule, setRedirectRule] = useState<CardRedirect>(initialData?.redirect ?? {});
   const [tracking, setTracking] = useState<CardTracking>(initialData?.tracking ?? {});
   const [profileLayout, setProfileLayout] = useState<"classic" | "hero">(
@@ -791,6 +798,8 @@ const showVerified = isPro && theme.verified !== false;
       contactDetails,
       products: cardProducts,
       seo,
+      // A half-typed email isn't saved, so typing never trips the save check.
+      mediaKit: { ...mediaKit, email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mediaKit.email ?? "") ? mediaKit.email : "", rates: (mediaKit.rates ?? []).filter((r) => r.label.trim() || r.price.trim()) },
       // A half-typed address isn't saved, so typing never trips the save check.
       redirect: /^https?:\/\/[^\s/]+\.[^\s]{2,}/i.test(redirectRule.url ?? "") ? redirectRule : { ...redirectRule, url: "", on: false },
       // Half-typed IDs aren't saved, so typing never trips the save check.
@@ -848,6 +857,7 @@ const showVerified = isPro && theme.verified !== false;
     contact,
     cardProducts,
     seo,
+    mediaKit,
     tracking,
     redirectRule,
   ]);
@@ -858,12 +868,13 @@ const showVerified = isPro && theme.verified !== false;
 
   // ---- Undo / redo for design changes ----
   const designSnapshot = useMemo(
-    () => ({ title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout, seo, tracking, redirectRule }),
-    [title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout, seo, tracking, redirectRule],
+    () => ({ title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout, seo, mediaKit, tracking, redirectRule }),
+    [title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout, seo, mediaKit, tracking, redirectRule],
   );
   const applyDesign = useCallback((d: typeof designSnapshot) => {
     setProfileLayout(d.profileLayout);
     setSeo(d.seo);
+    setMediaKit(d.mediaKit);
     setRedirectRule(d.redirectRule);
     setTracking(d.tracking);
     setTitle(d.title);
@@ -1426,6 +1437,11 @@ const showVerified = isPro && theme.verified !== false;
                 fallbackDescription={subtitle}
                 url={shareDisplayUrl}
               />
+            </section>
+
+            {/* Media kit for brands */}
+            <section data-section-id="kit" id="kc-panel-kit" role="tabpanel" aria-labelledby="kc-tab-kit" data-panel="kit" className="kc-panel">
+              <MediaKitPanel kit={mediaKit} setKit={setMediaKit} url={publicUrl ? `${publicUrl}/kit` : null} fallbackEmail={contactDetails?.email ?? ""} />
             </section>
 
             {/* Contact card download */}

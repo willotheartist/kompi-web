@@ -41,6 +41,17 @@ export const cardContentSchema = z.object({
  redirect: z.object({ url: href, until: z.string().datetime().nullable().optional(), on: z.boolean().optional() }).optional(),
  seo: z.object({ title: z.string().max(70).optional(), description: z.string().max(200).optional() }).optional(),
  tracking: z.object({ metaPixel: z.union([z.string().regex(/^\d{6,20}$/, "A Meta Pixel ID is 6 to 20 digits."), z.literal("")]).optional(), ga4: z.union([z.string().regex(/^G-[A-Z0-9]{4,15}$/, "A Google Analytics ID looks like G-ABC123XYZ."), z.literal("")]).optional() }).optional(),
+ mediaKit: z.object({
+  enabled: z.boolean().optional(),
+  headline: z.string().max(100).optional(),
+  about: z.string().max(800).optional(),
+  niches: z.array(z.string().max(30)).max(8).optional(),
+  audience: z.string().max(300).optional(),
+  rates: z.array(z.object({ label: z.string().max(60), price: z.string().max(30) })).max(10).optional(),
+  brands: z.array(z.string().max(40)).max(24).optional(),
+  email: z.union([z.string().email("Use a valid email for brand enquiries.").max(254), z.literal("")]).optional(),
+  showStats: z.boolean().optional(),
+ }).optional(),
  contactDetails: z.object({ email: z.union([z.string().email().max(254), z.literal("")]), phone: z.string().max(40), company: z.string().max(120).optional() }).optional(),
 });
 export function vcardEscape(value: string) { return value.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,"); }

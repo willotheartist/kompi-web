@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { upload } from "@vercel/blob/client";
-import { AlertTriangle, ArrowLeft, Check, ExternalLink, File as FileIcon, ImagePlus, Link2, Loader2, Trash2, Upload, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Check, ExternalLink, File as FileIcon, GraduationCap, ImagePlus, Link2, Loader2, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { buttonStyles } from "@/components/dashboard/ui";
@@ -22,6 +22,7 @@ import {
   type Weekday,
 } from "@/lib/store";
 import { PUBLIC_PROFILE_URL } from "@/lib/urls";
+import { courseSlugFromAccessUrl } from "@/lib/courses";
 import { ProductView, type ProductLook } from "./product-view";
 import { ProductThumb, StatusPill } from "./store-ui";
 
@@ -132,6 +133,8 @@ export function ProductEditor({ initial, look, seller, connectReady, feePercent,
   const pending = useRef<Partial<Product>>({});
   const timer = useRef<number | null>(null);
   const meta = PRODUCT_TYPES[p.type];
+  // Course products hand out a Kompi course link, so the link field is hidden.
+  const courseSlug = courseSlugFromAccessUrl(p.accessUrl);
   const rules = useMemo(() => readBookingRules(p.booking ?? DEFAULT_BOOKING), [p.booking]);
   const issues = productSetupIssues(p, connectReady);
   const live = p.status === "PUBLISHED";
@@ -357,7 +360,7 @@ export function ProductEditor({ initial, look, seller, connectReady, feePercent,
             </Section>
           )}
 
-          {(p.type === "DOWNLOAD" || p.type === "LEAD_MAGNET") && (
+          {(p.type === "DOWNLOAD" || (p.type === "LEAD_MAGNET" && !courseSlug)) && (
             <Section title={p.type === "DOWNLOAD" ? "The file" : "The freebie"} description="Buyers get it on the order page and by email.">
               {p.fileUrl ? (
                 <div className="flex items-center gap-3 rounded-[12px] border border-[#E3E5E7] p-3">
@@ -398,7 +401,7 @@ export function ProductEditor({ initial, look, seller, connectReady, feePercent,
                   {linkMode ? "Upload a file instead" : "Use a link instead"}
                 </button>
               )}
-              {p.type === "LEAD_MAGNET" && !p.fileUrl && (
+              {p.type === "LEAD_MAGNET" && !p.fileUrl && !courseSlug && (
                 <div>
                   <span className={label}>…or a link they unlock</span>
                   <input className={input} value={p.accessUrl ?? ""} placeholder="https://…" onChange={(e) => update({ accessUrl: e.target.value || null })} />
@@ -407,7 +410,15 @@ export function ProductEditor({ initial, look, seller, connectReady, feePercent,
             </Section>
           )}
 
-          {p.type === "PAID_LINK" && (
+          {courseSlug && (
+            <Section title="Course" description="Buyers get into this course with the link on their order page and in their email.">
+              <Link href="/dashboard/earn/courses" className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-[#E3E5E7] px-4 text-[14px] font-medium text-[#151619] transition-colors hover:border-[#CDD1D7]">
+                <GraduationCap size={16} /> Edit the course
+              </Link>
+            </Section>
+          )}
+
+          {p.type === "PAID_LINK" && !courseSlug && (
             <Section title="Private link" description="Only buyers see this, on their order page and in their email.">
               <input className={input} value={p.accessUrl ?? ""} placeholder="https://your-community.com/invite/…" onChange={(e) => update({ accessUrl: e.target.value || null })} />
             </Section>

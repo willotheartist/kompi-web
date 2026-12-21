@@ -16,6 +16,7 @@ import {
   UserRound,
   Users,
   Megaphone,
+  GraduationCap,
   type LucideIcon,
 } from "lucide-react";
 
@@ -48,6 +49,7 @@ export const NAV_GROUPS: NavGroup[] = [
     label: "Earn",
     items: [
       { href: "/dashboard/earn/products", label: "Products", short: "Store", icon: ShoppingBag, keywords: "store shop sell digital download booking tip lead magnet" },
+      { href: "/dashboard/earn/courses", label: "Courses", icon: GraduationCap, keywords: "course lessons teach video class academy" },
       { href: "/dashboard/earn/orders", label: "Orders", icon: Receipt, keywords: "sales purchases bookings customers" },
       { href: "/dashboard/earn/discounts", label: "Discounts", icon: TicketPercent, keywords: "coupon promo code offer sale" },
       { href: "/dashboard/earn/payouts", label: "Payouts", icon: Wallet, keywords: "stripe bank money earnings connect" },
@@ -97,6 +99,7 @@ export function titleFor(path: string): { title: string; parent?: { label: strin
   if (path === "/links/new") return { title: "New short link", parent: { label: "Short Links", href: "/links" } };
   if (/^\/links\/[^/]+\/edit/.test(path)) return { title: "Edit link", parent: { label: "Short Links", href: "/links" } };
   if (/^\/links\/[^/]+/.test(path)) return { title: "Link details", parent: { label: "Short Links", href: "/links" } };
+  if (/^\/dashboard\/earn\/courses\/[^/]+/.test(path)) return { title: "Course", parent: { label: "Courses", href: "/dashboard/earn/courses" } };
   if (/^\/dashboard\/cards\/[^/]+\/insights/.test(path)) return { title: "Insights", parent: { label: "Kompi Cards", href: "/dashboard/cards" } };
   if (path.startsWith("/k-cards")) return { title: "Card editor", parent: { label: "Kompi Cards", href: "/dashboard/cards" } };
   const item = ALL_NAV.find((i) => isActive(i, path));
