@@ -53,7 +53,7 @@ async function resolveParams(
 }
 
 type PageProps = {
-  params: unknown;
+  params: Promise<{ slug: string }>;
 };
 
 export const dynamic = "force-dynamic";
