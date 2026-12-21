@@ -9,6 +9,7 @@ import { KCardPreview } from "@/components/k-cards/KCardPreview";
 import { PUBLIC_PROFILE_URL, appUrl } from "@/lib/urls";
 import { CardViewTracker } from "@/components/k-cards/card-view-tracker";
 import { publicBlock, visibleBlocks, type CardBlock } from "@/lib/card-blocks";
+import { CardPixels } from "@/components/k-cards/card-pixels";
 import { ViewOnMobile } from "@/components/k-cards/view-on-mobile";
 import {
   DEFAULT_KCARD_THEME,
@@ -46,9 +47,9 @@ export async function generateMetadata({
     };
   }
 
-  const data = (kcard.data ?? {}) as KCardsInitialData;
-  const title = data.title || "@yourname";
-  const description = data.subtitle || "All your important links in one Kompi.";
+  const data = (kcard.data ?? {}) as KCardsInitialData & { seo?: { title?: string; description?: string } };
+  const title = data.seo?.title?.trim() || data.title || "@yourname";
+  const description = data.seo?.description?.trim() || data.subtitle || "All your important links in one Kompi.";
   const baseUrl = PUBLIC_PROFILE_URL;
 
   return {
@@ -61,6 +62,7 @@ export async function generateMetadata({
       url: `${baseUrl}/${handle}`,
       type: "website",
     },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -164,6 +166,7 @@ export default async function PublicHandlePage({ params }: PageProps) {
             }
           />
           <CardViewTracker slug={handle} />
+          <CardPixels tracking={(data as { tracking?: { metaPixel?: string; ga4?: string } }).tracking} />
         </div>
       </div>
       <ViewOnMobile url={cardUrl} />

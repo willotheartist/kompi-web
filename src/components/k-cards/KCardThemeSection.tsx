@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Shuffle } from "lucide-react";
+import { ImagePlus, Shuffle } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { getKCardFontClass } from "@/lib/fonts";
@@ -234,6 +234,8 @@ export function KCardThemeSection({ value, onChange, isPro = false }: KCardTheme
         </div>
       )}
 
+      <BackgroundImageRow value={value} onChange={onChange} />
+
       {/* Background colour: switches the Card to a solid colour */}
       <div className="flex items-center justify-between gap-4 border-t border-[#EDEEF0] pt-5">
         <div>
@@ -249,6 +251,74 @@ export function KCardThemeSection({ value, onChange, isPro = false }: KCardTheme
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
         </label>
+      </div>
+    </div>
+  );
+}
+
+
+const BG_IMAGE = /url\("(data:image\/[^"]+)"\)/;
+const DIM = "linear-gradient(rgba(0,0,0,0.32),rgba(0,0,0,0.32)), ";
+
+/** Shrinks a photo to at most 1200px wide as WebP, so the Card stays quick to load. */
+async function backgroundData(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1200 / bitmap.width, 2000 / bitmap.height);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL("image/webp", 0.8);
+}
+
+function BackgroundImageRow({ value, onChange }: { value: KCardThemeState; onChange: (next: KCardThemeState) => void }) {
+  const current = value.wallpaper?.match(BG_IMAGE)?.[1] ?? null;
+  const dimmed = Boolean(current && value.wallpaper.startsWith("linear-gradient(rgba(0,0,0,0.32)"));
+  const [busy, setBusy] = useState(false);
+  const fileRef = useRef<HTMLInputElement | null>(null);
+  const apply = (src: string, dim: boolean) => onChange({ ...value, wallpaper: `${dim ? DIM : ""}url("${src}") center / cover no-repeat` });
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#EDEEF0] pt-5">
+      <div className="flex items-center gap-3">
+        {current ? (
+          <img src={current} alt="" className="size-12 rounded-[10px] border border-[#E3E5E7] object-cover" />
+        ) : (
+          <span className="grid size-12 place-items-center rounded-[10px] border border-dashed border-[#CDD1D7] text-[#A2A6AC]"><ImagePlus className="h-5 w-5" /></span>
+        )}
+        <div>
+          <p className="text-[15px] font-medium text-[#151619]">Background image</p>
+          <p className="text-[12px] text-[#80858C]">Use your own photo behind the Card.</p>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        {current && (
+          <label className="mr-1 inline-flex cursor-pointer items-center gap-2 text-[13px] text-[#3C4045]">
+            <input type="checkbox" checked={dimmed} onChange={(e) => apply(current, e.target.checked)} className="size-4 accent-[#151619]" />
+            Dim for readability
+          </label>
+        )}
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          className="hidden"
+          onChange={async (e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            if (!file) return;
+            setBusy(true);
+            try { apply(await backgroundData(file), true); } catch {} finally { setBusy(false); }
+          }}
+        />
+        <button type="button" onClick={() => fileRef.current?.click()} disabled={busy} className="h-9 rounded-[9px] border border-[#E3E5E7] px-3 text-[13px] font-medium transition-colors hover:border-[#CDD1D7] disabled:opacity-50">
+          {busy ? "Preparing…" : current ? "Change" : "Upload"}
+        </button>
+        {current && (
+          <button type="button" onClick={() => onChange({ ...value, wallpaper: "none" })} className="h-9 rounded-[9px] px-3 text-[13px] text-[#80858C] transition-colors hover:bg-[#F3F4F5]">
+            Remove
+          </button>
+        )}
       </div>
     </div>
   );

@@ -80,6 +80,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import "./kc-editor.css";
 import { BLOCK_LABELS, type CardBlock, type CardBlockKind } from "@/lib/card-blocks";
 import { BlockEditorRow } from "./BlockEditorRow";
+import { SeoPanel } from "./SeoPanel";
 import { SOCIAL_ICON_MAP, SOCIAL_NAMES, socialPlaceholder } from "./social-networks";
 
 import type React from "react";
@@ -112,7 +113,8 @@ type DesignSection =
   | "buttons"
   | "colors"
   | "links"
-  | "products";
+  | "products"
+  | "seo";
 
 const SECTION_LABELS: Record<DesignSection, string> = {
   header: "Header",
@@ -123,6 +125,7 @@ const SECTION_LABELS: Record<DesignSection, string> = {
   colors: "Colors",
   links: "Links",
   products: "Products",
+  seo: "SEO",
 };
 
 const SECTION_ICONS: Record<
@@ -137,6 +140,7 @@ const SECTION_ICONS: Record<
   colors: Palette,
   links: Link2,
   products: ShoppingBag,
+  seo: Search,
 };
 
 const FONT_OPTIONS = [
@@ -222,7 +226,12 @@ export type KCardsInitialData = {
   contact?: KCardContact;
   contactDetails?: { email: string; phone: string; company?: string };
   products?: string[];
+  seo?: CardSeo;
+  tracking?: CardTracking;
 };
+
+type CardSeo = { title?: string; description?: string };
+type CardTracking = { metaPixel?: string; ga4?: string };
 
 type EditorTabsApi = { select: (id: DesignSection) => void };
 
@@ -377,6 +386,8 @@ export default function KCardsPage({ initialData, baseUrl, cardId }: KCardsPageP
 
 
   // header
+  const [seo, setSeo] = useState<CardSeo>(initialData?.seo ?? {});
+  const [tracking, setTracking] = useState<CardTracking>(initialData?.tracking ?? {});
   const [profileLayout, setProfileLayout] = useState<"classic" | "hero">(
     initialData?.profileLayout === "hero" ? "hero" : "classic",
   );
@@ -766,6 +777,12 @@ const showVerified = isPro && theme.verified !== false;
       contact,
       contactDetails,
       products: cardProducts,
+      seo,
+      // Half-typed IDs aren't saved, so typing never trips the save check.
+      tracking: {
+        metaPixel: /^\d{6,20}$/.test(tracking.metaPixel ?? "") ? tracking.metaPixel : "",
+        ga4: /^G-[A-Z0-9]{4,15}$/.test(tracking.ga4 ?? "") ? tracking.ga4 : "",
+      },
     };
 
     if (saveTimeoutRef.current) {
@@ -815,6 +832,8 @@ const showVerified = isPro && theme.verified !== false;
     contactDetails,
     contact,
     cardProducts,
+    seo,
+    tracking,
   ]);
 
   function scrollToSection(id: DesignSection) {
@@ -823,11 +842,13 @@ const showVerified = isPro && theme.verified !== false;
 
   // ---- Undo / redo for design changes ----
   const designSnapshot = useMemo(
-    () => ({ title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout }),
-    [title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout],
+    () => ({ title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout, seo, tracking }),
+    [title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout, seo, tracking],
   );
   const applyDesign = useCallback((d: typeof designSnapshot) => {
     setProfileLayout(d.profileLayout);
+    setSeo(d.seo);
+    setTracking(d.tracking);
     setTitle(d.title);
     setSubtitle(d.subtitle);
     setTheme(d.theme);
@@ -1371,6 +1392,19 @@ const showVerified = isPro && theme.verified !== false;
                   <CardProductsPanel all={storeProducts} selected={cardProducts} onChange={setCardProducts} />
                 </CardContent>
               </Card>
+            </section>
+
+            {/* SEO and tracking */}
+            <section data-section-id="seo" id="kc-panel-seo" role="tabpanel" aria-labelledby="kc-tab-seo" data-panel="seo" className="kc-panel">
+              <SeoPanel
+                seo={seo}
+                setSeo={setSeo}
+                tracking={tracking}
+                setTracking={setTracking}
+                fallbackTitle={title}
+                fallbackDescription={subtitle}
+                url={shareDisplayUrl}
+              />
             </section>
 
             {/* Contact card download */}
