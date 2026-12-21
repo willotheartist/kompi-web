@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
-  ArrowLeft, BarChart3, Download, ExternalLink, Eye, Globe2, Link2, Monitor, MousePointerClick, Pencil, Percent,
+  ArrowLeft, BarChart3, Download, ExternalLink, Eye, Globe2, Lightbulb, Link2, Monitor, MousePointerClick, Pencil, Percent,
   Smartphone, Tablet, Users, type LucideIcon,
 } from "lucide-react";
 import type { CardInsights } from "@/lib/card-insights";
@@ -63,6 +63,43 @@ function BarRow({ label, value, total, icon, delay = 0 }: { label: React.ReactNo
   );
 }
 
+type Tip = { title: string; text: string };
+
+/** Up to three suggestions worked out from this Card's own numbers. */
+function tipsFor(insights: CardInsights, links: LinkInfo[]): Tip[] {
+  const { totals, previous } = insights;
+  const tips: Tip[] = [];
+  const live = links.filter((l) => !l.archived && l.enabled);
+  const clicksOf = (id: string) => insights.links.find((r) => r.id === id)?.clicks ?? 0;
+  const top = [...live].sort((a, b) => clicksOf(b.id) - clicksOf(a.id))[0];
+  const topPos = top ? live.findIndex((l) => l.id === top.id) : -1;
+  if (top && totals.clicks >= 10 && topPos >= 2) {
+    tips.push({ title: `Move "${top.title}" up`, text: `It gets ${Math.round((clicksOf(top.id) / totals.clicks) * 100)}% of your clicks but sits at number ${topPos + 1}. Put it first, or turn on Spotlight so more visitors see it.` });
+  }
+  const silent = live.filter((l) => clicksOf(l.id) === 0);
+  if (totals.views >= 50 && silent.length) {
+    tips.push({ title: `${silent.length} ${silent.length === 1 ? "link has" : "links have"} no clicks`, text: `${silent.slice(0, 2).map((l) => `"${l.title}"`).join(" and ")}${silent.length > 2 ? " and others" : ""} got no clicks in this period. Rename ${silent.length === 1 ? "it" : "them"}, add a thumbnail, or archive ${silent.length === 1 ? "it" : "them"} to keep your Card focused.` });
+  }
+  if (totals.views >= 50 && totals.ctr < 0.15) {
+    tips.push({ title: "Few visitors click a link", text: `Only ${(totals.ctr * 100).toFixed(1)}% of views end in a click. A clear first link with a thumbnail usually lifts this.` });
+  }
+  const viewTotal = insights.sources.reduce((a, b) => a + b.count, 0);
+  const lead = insights.sources[0];
+  if (lead && viewTotal >= 30 && lead.count / viewTotal >= 0.6 && lead.label !== "Direct") {
+    tips.push({ title: `${lead.label} brings most of your visitors`, text: `${Math.round((lead.count / viewTotal) * 100)}% of views come from ${lead.label}. Add your Card to your other profiles and email signature to reach people beyond it.` });
+  }
+  if (previous.views >= 20) {
+    const change = (totals.views - previous.views) / previous.views;
+    if (change <= -0.3) tips.push({ title: "Views are down", text: `Views fell ${Math.round(-change * 100)}% on the previous period. Share a new link or post your Card again.` });
+    else if (change >= 0.3) tips.push({ title: "Views are up", text: `Views rose ${Math.round(change * 100)}% on the previous period. A Sign-up form now would turn that attention into contacts.` });
+  }
+  const mobile = insights.devices.find((d) => d.label === "Mobile")?.count ?? 0;
+  if (viewTotal >= 30 && mobile / viewTotal >= 0.8) {
+    tips.push({ title: "Most visitors are on phones", text: `${Math.round((mobile / viewTotal) * 100)}% visit from a phone. For app links, use Devices to send iPhone and Android visitors straight to the right store.` });
+  }
+  return tips.slice(0, 3);
+}
+
 export function CardInsightsView({ cardId, title, avatar, publicUrl, insights, links, ranges }: Props) {
   const router = useRouter();
   const [pending, setPending] = useState<number | null>(null);
@@ -77,6 +114,7 @@ export function CardInsightsView({ cardId, title, avatar, publicUrl, insights, l
   }, [insights.links, links]);
   const topClicks = Math.max(1, ...linkRows.map((r) => r.clicks));
   const viewTotal = insights.sources.reduce((s, r) => s + r.count, 0);
+  const tips = useMemo(() => tipsFor(insights, links), [insights, links]);
 
   function setRange(r: number) {
     if (r === range) return;
@@ -177,6 +215,24 @@ export function CardInsightsView({ cardId, title, avatar, publicUrl, insights, l
         </Rise>
       ) : (
         <>
+          {tips.length > 0 && (
+            <Rise className="mt-4">
+              <Panel title="Tips" icon={Lightbulb} bodyClassName="p-0">
+                <ul className="grid divide-y divide-[#F0F1F3] md:grid-cols-3 md:divide-x md:divide-y-0">
+                  {tips.map((t) => (
+                    <li key={t.title} className="flex gap-3 px-5 py-4">
+                      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-[8px] bg-[#FDF6EC] text-[#9A5B14]"><Lightbulb size={14} /></span>
+                      <span>
+                        <span className="block text-[14px] font-medium text-[#151619]">{t.title}</span>
+                        <span className="mt-1 block text-[13px] leading-relaxed text-[#696C72]">{t.text}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Panel>
+            </Rise>
+          )}
+
           <Rise className="mt-4">
             <Panel title="Views and clicks" icon={BarChart3} action={
               <span className="flex items-center gap-4 text-[13px] text-[#696C72]">

@@ -2,13 +2,15 @@
 export const dynamic = "force-dynamic"; // public page cache (tune: 30/60/300)
 
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { KCardPreview } from "@/components/k-cards/KCardPreview";
 import { PUBLIC_PROFILE_URL, appUrl } from "@/lib/urls";
 import { CardViewTracker } from "@/components/k-cards/card-view-tracker";
-import { publicBlock, visibleBlocks, type CardBlock } from "@/lib/card-blocks";
+import { activeRedirect, forVisitor, publicBlock, visibleBlocks, visitorFrom, type CardBlock, type CardRedirect } from "@/lib/card-blocks";
+import { headers } from "next/headers";
+import { safePublicHref } from "@/lib/card-content";
 import { CardPixels } from "@/components/k-cards/card-pixels";
 import { ViewOnMobile } from "@/components/k-cards/view-on-mobile";
 import {
@@ -104,8 +106,16 @@ export default async function PublicHandlePage({ params }: PageProps) {
   const buttonBaseStyles = kcardButtonStyles(theme);
   const wallpaperStyle = kcardWallpaperStyle(theme);
 
-  // Switched on, not archived, inside its schedule; locked links lose their address.
-  const visibleLinks = visibleBlocks(linksRaw as CardBlock[] | undefined).map(publicBlock);
+  // Redirect rule: everyone who opens the Card goes straight to one link, until it ends.
+  const ruleUrl = activeRedirect((data as { redirect?: CardRedirect }).redirect);
+  const ruleTarget = ruleUrl ? safePublicHref(ruleUrl) : null;
+  if (ruleTarget) redirect(ruleTarget);
+
+  // Switched on, not archived, inside its schedule and meant for this visitor;
+  // smart links resolved for their phone; locked links lose their address.
+  const h = await headers();
+  const visitor = visitorFrom(h.get("user-agent") ?? "", h.get("x-vercel-ip-country"));
+  const visibleLinks = visibleBlocks(linksRaw as CardBlock[] | undefined).filter((b) => forVisitor(b, visitor)).map((b) => publicBlock(b, visitor));
   const socials = socialsRaw ?? ["Instagram", "YouTube", "Website"];
 
 

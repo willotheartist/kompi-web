@@ -3,15 +3,15 @@
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Archive, CalendarClock, GripVertical, Heading, HelpCircle, Image as ImageIcon, Lock, Mail, MapPin,
-  MousePointerClick, Music2, Plus, Sparkles, Trash2, X,
+  Archive, CalendarClock, CalendarDays, Globe2, GripVertical, Heading, HelpCircle, Image as ImageIcon, Lock, Mail, MapPin,
+  MousePointerClick, Music2, Plus, Rocket, Smartphone, Sparkles, Star, Trash2, X,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { blockKind, embedFor, scheduleState, type CardBlock, type CardSpotlight } from "@/lib/card-blocks";
+import { blockKind, DROP_LABELS, embedFor, scheduleState, type CardBlock, type CardDropType, type CardSpotlight } from "@/lib/card-blocks";
 import { LinkLogo } from "./LinkLogo";
 
-type Panel = "thumb" | "schedule" | "spotlight" | "lock";
+type Panel = "thumb" | "schedule" | "spotlight" | "lock" | "devices" | "audience";
 
 type Props = {
   block: CardBlock;
@@ -25,7 +25,7 @@ type Props = {
   onDrop: (e: DragEvent<HTMLDivElement>) => void;
 };
 
-const KIND_ICON = { header: Heading, embed: Music2, map: MapPin, faq: HelpCircle, signup: Mail } as const;
+const KIND_ICON = { header: Heading, embed: Music2, map: MapPin, faq: HelpCircle, signup: Mail, event: CalendarDays, drop: Rocket, proof: Star } as const;
 
 /** ISO → value for <input type="datetime-local"> in the editor's own time zone. */
 function toLocalInput(iso?: string | null) {
@@ -100,6 +100,8 @@ export function BlockEditorRow({ block, clicks, dragging, onChange, onDelete, on
   if (schedule === "live" && block.endAt) chips.push(`Ends ${shortDate(block.endAt)}`);
   if (schedule === "ended") chips.push("Ended");
   if (block.lock) chips.push(block.lock.kind === "age" ? "18+" : "Code lock");
+  if (block.targets?.ios || block.targets?.android) chips.push("Smart link");
+  if (block.audience?.device || block.audience?.countries?.length) chips.push(block.audience.device === "mobile" ? "Mobile only" : block.audience.device === "desktop" ? "Desktop only" : `${block.audience.countries!.length} ${block.audience.countries!.length === 1 ? "country" : "countries"}`);
   if (block.spotlight && block.spotlight !== "none") chips.push(block.spotlight === "pulse" ? "Pulse" : block.spotlight === "shake" ? "Shake" : "Highlight");
 
   const tools: { id: Panel | "archive"; icon: typeof ImageIcon; label: string; on: boolean }[] = [
@@ -108,7 +110,9 @@ export function BlockEditorRow({ block, clicks, dragging, onChange, onDelete, on
     ...(isLink ? [
       { id: "spotlight" as const, icon: Sparkles, label: "Spotlight", on: Boolean(block.spotlight && block.spotlight !== "none") },
       { id: "lock" as const, icon: Lock, label: "Lock", on: Boolean(block.lock) },
+      { id: "devices" as const, icon: Smartphone, label: "Devices", on: Boolean(block.targets?.ios || block.targets?.android) },
     ] : []),
+    { id: "audience", icon: Globe2, label: "Audience", on: Boolean(block.audience?.device || block.audience?.countries?.length) },
     { id: "archive", icon: Archive, label: "Archive", on: false },
   ];
 
@@ -149,7 +153,7 @@ export function BlockEditorRow({ block, clicks, dragging, onChange, onDelete, on
               value={block.title}
               onChange={(e) => onChange({ title: e.target.value })}
               className={cn(field, "text-[15px] font-medium", block.enabled ? "text-[#151619]" : "text-[#80858C]")}
-              placeholder={kind === "header" ? "Header text, e.g. Latest work" : kind === "embed" ? "Title (optional)" : kind === "map" ? "Button label, e.g. Visit the studio" : kind === "faq" ? "Heading (optional)" : kind === "signup" ? "Heading, e.g. Join my newsletter" : "Title"}
+              placeholder={kind === "header" ? "Header text, e.g. Latest work" : kind === "embed" ? "Title (optional)" : kind === "map" ? "Button label, e.g. Visit the studio" : kind === "faq" ? "Heading (optional)" : kind === "signup" ? "Heading, e.g. Join my newsletter" : kind === "event" ? "Heading, e.g. Tour dates" : kind === "drop" ? "Heading, e.g. Album launch party" : kind === "proof" ? "Heading (optional)" : "Title"}
               aria-label="Title"
             />
             {!block.enabled && <span className="shrink-0 rounded-[5px] bg-[#F1F2F4] px-1.5 py-0.5 text-[11px] font-medium text-[#80858C]">Hidden</span>}
@@ -219,6 +223,9 @@ export function BlockEditorRow({ block, clicks, dragging, onChange, onDelete, on
       </div>
 
       {kind === "faq" && <FaqEditor block={block} onChange={onChange} />}
+      {kind === "event" && <EventsEditor block={block} onChange={onChange} />}
+      {kind === "drop" && <DropEditor block={block} onChange={onChange} />}
+      {kind === "proof" && <ProofEditor block={block} onChange={onChange} />}
 
       {/* Options toolbar */}
       <div className="flex flex-wrap items-center gap-1 border-t border-[#F0F1F3] px-3 py-1.5">
@@ -326,6 +333,49 @@ export function BlockEditorRow({ block, clicks, dragging, onChange, onDelete, on
                   {block.lock?.kind === "code" && !block.lock.hash && !block.lock.code && <p className="text-[12px] text-[#9B3E35]">Add a code, or the lock is removed when you save.</p>}
                 </div>
               )}
+              {panel === "devices" && (
+                <div className="space-y-3">
+                  <p className="text-[12px] text-[#80858C]">Send iPhone and Android visitors somewhere else, like the App Store and Google Play. Everyone else gets the main link.</p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {(["ios", "android"] as const).map((k) => (
+                      <label key={k} className="text-[12px] font-medium text-[#3C4045]">
+                        {k === "ios" ? "iPhone and iPad" : "Android"}
+                        <input
+                          value={block.targets?.[k] ?? ""}
+                          onChange={(e) => onChange({ targets: { ...block.targets, [k]: e.target.value || undefined } })}
+                          placeholder={k === "ios" ? "https://apps.apple.com/…" : "https://play.google.com/…"}
+                          className="mt-1.5 block h-10 w-full rounded-[10px] border border-[#E3E5E7] bg-white px-3 text-[14px] font-normal text-[#151619] outline-none focus:border-[#80858C]"
+                        />
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {panel === "audience" && (
+                <div className="space-y-3">
+                  <Segmented
+                    label="Who sees this"
+                    value={block.audience?.device ?? "all"}
+                    options={[["all", "Everyone"], ["mobile", "Mobile only"], ["desktop", "Desktop only"]]}
+                    onChange={(v) => onChange({ audience: { ...block.audience, device: v === "all" ? undefined : (v as "mobile" | "desktop") } })}
+                  />
+                  <label className="block text-[12px] font-medium text-[#3C4045]">
+                    Only in these countries (optional)
+                    <input
+                      defaultValue={(block.audience?.countries ?? []).join(", ")}
+                      onBlur={(e) => {
+                        const codes = [...new Set(e.target.value.toUpperCase().split(/[^A-Z]+/).filter((c) => /^[A-Z]{2}$/.test(c)))];
+                        e.target.value = codes.join(", ");
+                        onChange({ audience: { ...block.audience, countries: codes.length ? codes : undefined } });
+                      }}
+                      placeholder="Two-letter codes, e.g. GB, IE, US"
+                      className="mt-1.5 block h-10 w-full max-w-[360px] rounded-[10px] border border-[#E3E5E7] bg-white px-3 text-[14px] font-normal text-[#151619] outline-none focus:border-[#80858C]"
+                    />
+                  </label>
+                  <p className="text-[12px] text-[#80858C]">Your live preview shows every block. Visitors only see what&apos;s meant for them.</p>
+                </div>
+              )}
             </div>
           </motion.div>
         )}
@@ -371,6 +421,85 @@ function FaqEditor({ block, onChange }: { block: CardBlock; onChange: (patch: Pa
           <Plus className="h-3.5 w-3.5" /> Add question
         </button>
       )}
+    </div>
+  );
+}
+
+const small = "h-9 rounded-[9px] border border-[#E3E5E7] bg-white px-3 text-[14px] text-[#151619] outline-none placeholder:text-[#A2A6AC] focus:border-[#80858C]";
+const addBtn = "inline-flex h-9 items-center gap-1.5 rounded-[9px] border border-dashed border-[#CDD1D7] px-3 text-[13px] font-medium text-[#3C4045] hover:border-[#80858C]";
+const removeBtn = "grid size-8 shrink-0 place-items-center rounded-[8px] text-[#A2A6AC] hover:bg-[#F3F4F5] hover:text-[#151619]";
+
+function EventsEditor({ block, onChange }: { block: CardBlock; onChange: (patch: Partial<CardBlock>) => void }) {
+  const events = block.events ?? [];
+  const set = (i: number, patch: Partial<NonNullable<CardBlock["events"]>[number]>) => onChange({ events: events.map((e, j) => (j === i ? { ...e, ...patch } : e)) });
+  return (
+    <div className="space-y-2 px-4 pb-3">
+      {events.map((e, i) => (
+        <div key={i} className="grid gap-2 rounded-[12px] border border-[#E3E5E7] p-3 sm:grid-cols-[150px_1fr_1fr_auto]">
+          <input type="date" value={e.date.slice(0, 10)} onChange={(ev) => set(i, { date: ev.target.value })} aria-label="Date" className={small} />
+          <input value={e.title} onChange={(ev) => set(i, { title: ev.target.value })} maxLength={120} placeholder="Title, e.g. London, Roundhouse" aria-label="Title" className={small} />
+          <input value={e.url ?? ""} onChange={(ev) => set(i, { url: ev.target.value || undefined })} placeholder="Ticket link (optional)" aria-label="Ticket link" className={small} />
+          <button type="button" onClick={() => onChange({ events: events.filter((_, j) => j !== i) })} aria-label="Remove date" className={removeBtn}><X className="h-3.5 w-3.5" /></button>
+          <input value={e.venue ?? ""} onChange={(ev) => set(i, { venue: ev.target.value || undefined })} maxLength={120} placeholder="Venue or note (optional)" aria-label="Venue" className={`${small} sm:col-span-2 sm:col-start-2`} />
+        </div>
+      ))}
+      {events.length < 30 && <button type="button" onClick={() => onChange({ events: [...events, { date: new Date().toISOString().slice(0, 10), title: "" }] })} className={addBtn}><Plus className="h-3.5 w-3.5" /> Add date</button>}
+    </div>
+  );
+}
+
+function DropEditor({ block, onChange }: { block: CardBlock; onChange: (patch: Partial<CardBlock>) => void }) {
+  const drop = block.drop ?? { type: "rsvp" as CardDropType };
+  return (
+    <div className="space-y-3 px-4 pb-3">
+      <Segmented
+        label="What kind of drop"
+        value={drop.type}
+        options={(Object.keys(DROP_LABELS) as CardDropType[]).map((k) => [k, DROP_LABELS[k].name])}
+        onChange={(v) => onChange({ drop: { ...drop, type: v as CardDropType } })}
+      />
+      <div className="flex flex-wrap gap-3">
+        <label className="text-[12px] font-medium text-[#3C4045]">
+          Countdown to (optional)
+          <input type="datetime-local" value={drop.at ? new Date(new Date(drop.at).getTime() - new Date(drop.at).getTimezoneOffset() * 6e4).toISOString().slice(0, 16) : ""} onChange={(e) => onChange({ drop: { ...drop, at: e.target.value ? new Date(e.target.value).toISOString() : null } })} className={`mt-1.5 block ${small}`} />
+        </label>
+        <label className="text-[12px] font-medium text-[#3C4045]">
+          Button text
+          <input value={drop.button ?? ""} maxLength={40} placeholder={DROP_LABELS[drop.type].button} onChange={(e) => onChange({ drop: { ...drop, button: e.target.value || undefined } })} className={`mt-1.5 block w-56 ${small}`} />
+        </label>
+      </div>
+      <p className="text-[12px] text-[#80858C]">Entries go to Contacts, tagged with this drop. Email them all from Broadcasts.</p>
+    </div>
+  );
+}
+
+function ProofEditor({ block, onChange }: { block: CardBlock; onChange: (patch: Partial<CardBlock>) => void }) {
+  const stats = block.stats ?? [];
+  const reviews = block.reviews ?? [];
+  return (
+    <div className="space-y-4 px-4 pb-3">
+      <div className="space-y-2">
+        <p className="text-[12px] font-medium text-[#3C4045]">Key numbers</p>
+        {stats.map((st, i) => (
+          <div key={i} className="flex gap-2">
+            <input value={st.value} maxLength={20} placeholder="10k" aria-label="Number" onChange={(e) => onChange({ stats: stats.map((x, j) => (j === i ? { ...x, value: e.target.value } : x)) })} className={`w-28 ${small}`} />
+            <input value={st.label} maxLength={40} placeholder="Followers" aria-label="Label" onChange={(e) => onChange({ stats: stats.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)) })} className={`flex-1 ${small}`} />
+            <button type="button" onClick={() => onChange({ stats: stats.filter((_, j) => j !== i) })} aria-label="Remove number" className={removeBtn}><X className="h-3.5 w-3.5" /></button>
+          </div>
+        ))}
+        {stats.length < 6 && <button type="button" onClick={() => onChange({ stats: [...stats, { value: "", label: "" }] })} className={addBtn}><Plus className="h-3.5 w-3.5" /> Add number</button>}
+      </div>
+      <div className="space-y-2">
+        <p className="text-[12px] font-medium text-[#3C4045]">Reviews</p>
+        {reviews.map((r, i) => (
+          <div key={i} className="relative rounded-[12px] border border-[#E3E5E7] p-3 pr-10">
+            <textarea value={r.quote} maxLength={400} rows={2} placeholder="What they said" aria-label="Review" onChange={(e) => onChange({ reviews: reviews.map((x, j) => (j === i ? { ...x, quote: e.target.value } : x)) })} className="w-full resize-y bg-transparent text-[14px] text-[#151619] outline-none placeholder:text-[#A2A6AC]" />
+            <input value={r.name} maxLength={60} placeholder="Name" aria-label="Name" onChange={(e) => onChange({ reviews: reviews.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })} className="w-full bg-transparent text-[13px] text-[#5A5E65] outline-none placeholder:text-[#A2A6AC]" />
+            <button type="button" onClick={() => onChange({ reviews: reviews.filter((_, j) => j !== i) })} aria-label="Remove review" className={`absolute right-2 top-2 ${removeBtn}`}><X className="h-3.5 w-3.5" /></button>
+          </div>
+        ))}
+        {reviews.length < 10 && <button type="button" onClick={() => onChange({ reviews: [...reviews, { quote: "", name: "" }] })} className={addBtn}><Plus className="h-3.5 w-3.5" /> Add review</button>}
+      </div>
     </div>
   );
 }

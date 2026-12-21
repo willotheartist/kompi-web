@@ -5,6 +5,7 @@ import { rateLimit, requestIp } from "@/lib/rate-limit";
 import { apiError } from "@/lib/api-errors";
 import { prisma } from "@/lib/prisma";
 import { visitContext } from "@/lib/card-tracking";
+import { blockUrls, type CardBlock } from "@/lib/card-blocks";
 
 // POST  /api/k-cards/clicks
 // Body: { slug: string; linkId: string; url: string }
@@ -39,8 +40,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const content = kcard.data as { links?: Array<{ id: string; url: string; enabled: boolean }> };
-    if (!Array.isArray(content.links) || !content.links.some(l => l.id === linkId && l.url === url && l.enabled)) return NextResponse.json({ error: "Link not found" }, { status: 404 });
+    const content = kcard.data as { links?: CardBlock[] };
+    if (!Array.isArray(content.links) || !content.links.some(l => l.id === linkId && l.enabled && blockUrls(l).some(u => u === url || new URL(/^[a-z][a-z0-9+.-]*:/i.test(u) ? u : `https://${u}`).href === url))) return NextResponse.json({ error: "Link not found" }, { status: 404 });
     const referer = null;
     const userAgent = null;
 

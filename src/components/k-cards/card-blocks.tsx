@@ -1,10 +1,12 @@
 "use client";
 
+import type React from "react";
+
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { Check, ChevronDown, Lock, MapPin, Music2, Navigation, ShieldAlert, X } from "lucide-react";
+import { Check, ChevronDown, Lock, MapPin, Music2, Navigation, Quote, ShieldAlert, Ticket, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { embedFor, mapDirectionsHref, mapEmbedSrc, type CardBlock } from "@/lib/card-blocks";
+import { DROP_LABELS, embedFor, mapDirectionsHref, mapEmbedSrc, type CardBlock } from "@/lib/card-blocks";
 import "./card-blocks.css";
 
 /** Spotlight effect classes for a link button. */
@@ -165,7 +167,7 @@ export function LockPrompt({ block, slug, onClose, onOpened }: { block: CardBloc
 }
 
 /** Email (and optional phone) sign-up on the Card. Sends to the owner's contacts list. */
-export function BlockSignup({ block, slug, fullSize, interactive, button, color, accent, ownerName }: { block: CardBlock; slug?: string; fullSize: boolean; interactive: boolean; button: { className?: string; style: CSSProperties }; color: string; accent: string; ownerName: string }) {
+export function BlockSignup({ block, slug, fullSize, interactive, button, color, accent, ownerName, header, buttonText, doneText }: { block: CardBlock; slug?: string; fullSize: boolean; interactive: boolean; button: { className?: string; style: CSSProperties }; color: string; accent: string; ownerName: string; header?: React.ReactNode; buttonText?: string; doneText?: string }) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
@@ -192,19 +194,137 @@ export function BlockSignup({ block, slug, fullSize, interactive, button, color,
   return (
     <div className={cn("rounded-[18px] p-4", !fullSize && "rounded-[12px] p-2.5", button.className)} style={button.style}>
       <p className={cn("text-center font-semibold", fullSize ? "mb-3 text-[16px]" : "mb-2 text-[11px]")}>{block.title || "Join my list"}</p>
+      {header}
       {state === "done" ? (
-        <p className={cn("flex items-center justify-center gap-2 py-2 text-center", fullSize ? "text-[15px]" : "text-[11px]")}><Check className="h-4 w-4" /> You&apos;re on the list.</p>
+        <p className={cn("flex items-center justify-center gap-2 py-2 text-center", fullSize ? "text-[15px]" : "text-[11px]")}><Check className="h-4 w-4" /> {doneText ?? "You\u2019re on the list."}</p>
       ) : (
         <form onSubmit={submit} className={fullSize ? "space-y-2" : "space-y-1.5"}>
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" aria-label="Your email" className={field} readOnly={!interactive} />
           {withPhone && <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone (optional)" aria-label="Phone" className={field} readOnly={!interactive} />}
           <button type={interactive ? "submit" : "button"} disabled={state === "busy"} className={cn("w-full rounded-[12px] font-medium transition-opacity hover:opacity-90 disabled:opacity-60", fullSize ? "h-12 text-[15px]" : "h-8 text-[11px]")} style={{ background: accent, color: String(button.style.background ?? button.style.backgroundColor ?? "#ffffff").startsWith("#") ? String(button.style.background ?? button.style.backgroundColor) : "#ffffff" }}>
-            {state === "busy" ? "Joining…" : block.signup?.button || "Sign up"}
+            {state === "busy" ? "Joining…" : buttonText || block.signup?.button || "Sign up"}
           </button>
           {error && <p role="alert" className="text-center text-[12px]" style={{ color }}>{error}</p>}
           {fullSize && <p className="pt-1 text-center text-[11px] opacity-70">You&apos;ll get emails from {ownerName}. Unsubscribe any time.</p>}
         </form>
       )}
+    </div>
+  );
+}
+
+/** Upcoming dates with a ticket button each. Past dates drop off by themselves. */
+export function BlockEvents({ block, fullSize, button, accent }: { block: CardBlock; fullSize: boolean; button: { className?: string; style: CSSProperties }; accent: string }) {
+  const [now] = useState(() => Date.now());
+  const events = (block.events ?? [])
+    .filter((e) => e.title.trim() && e.date)
+    .filter((e) => Date.parse(e.date) >= now - 864e5)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const list = events.length ? events : [{ date: new Date(now + 7 * 864e5).toISOString().slice(0, 10), title: "Add your first date", venue: "" }];
+  const bg = String(button.style.background ?? button.style.backgroundColor ?? "#ffffff");
+  return (
+    <div className={cn("overflow-hidden", fullSize ? "rounded-[18px]" : "rounded-[12px]", button.className)} style={button.style}>
+      {block.title && <p className={cn("border-b border-current/10 text-center font-semibold", fullSize ? "px-4 py-3 text-[15px]" : "px-2 py-1.5 text-[11px]")}>{block.title}</p>}
+      <ul>
+        {list.slice(0, fullSize ? 30 : 3).map((e, i) => {
+          const d = new Date(`${e.date.slice(0, 10)}T12:00:00Z`);
+          return (
+            <li key={i} className={cn("flex items-center gap-3 text-left", fullSize ? "px-4 py-3" : "px-2.5 py-1.5", i > 0 && "border-t border-current/10")}>
+              <span className={cn("grid shrink-0 place-items-center rounded-[10px] text-center leading-none", fullSize ? "size-12" : "size-7")} style={{ background: accent, color: bg.startsWith("#") ? bg : "#fff" }}>
+                <span>
+                  <span className={cn("block font-semibold uppercase", fullSize ? "text-[10px]" : "text-[6px]")}>{d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" })}</span>
+                  <span className={cn("block font-semibold", fullSize ? "text-[18px]" : "text-[10px]")}>{d.getUTCDate()}</span>
+                </span>
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className={cn("block truncate font-medium", fullSize ? "text-[15px]" : "text-[10px]")}>{e.title}</span>
+                {e.venue && <span className={cn("block truncate opacity-70", fullSize ? "text-[13px]" : "text-[8px]")}>{e.venue}</span>}
+              </span>
+              {"url" in e && e.url && (
+                <a href={e.url} target="_blank" rel="noreferrer" className={cn("inline-flex shrink-0 items-center gap-1.5 rounded-full font-medium", fullSize ? "h-9 px-3.5 text-[13px]" : "h-5 px-2 text-[8px]")} style={{ background: accent, color: bg.startsWith("#") ? bg : "#fff" }}>
+                  <Ticket className={fullSize ? "h-3.5 w-3.5" : "h-2.5 w-2.5"} /> Tickets
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function useCountdown(at?: string | null) {
+  const target = at ? Date.parse(at) : NaN;
+  // Starts after mount, so the server and browser render the same first frame.
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    if (Number.isNaN(target)) return;
+    const tick = () => setNow(Date.now());
+    const first = window.setTimeout(tick, 0);
+    const t = window.setInterval(tick, 1000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(t);
+    };
+  }, [target]);
+  if (Number.isNaN(target)) return null;
+  if (now === null) return { pending: true as const, done: false, d: 0, h: 0, m: 0, s: 0 };
+  const left = Math.max(0, target - now);
+  return { pending: false as const, done: left === 0, d: Math.floor(left / 864e5), h: Math.floor(left / 36e5) % 24, m: Math.floor(left / 6e4) % 60, s: Math.floor(left / 1000) % 60 };
+}
+
+/** RSVP, giveaway, pre-save or early access: a countdown and an entry form that feeds Contacts. */
+export function BlockDrop(props: { block: CardBlock; slug?: string; fullSize: boolean; interactive: boolean; button: { className?: string; style: CSSProperties }; color: string; accent: string; ownerName: string }) {
+  const { block, fullSize } = props;
+  const type = block.drop?.type ?? "rsvp";
+  const cd = useCountdown(block.drop?.at);
+  const unit = (n: number, l: string) => (
+    <span className={cn("rounded-[10px] bg-current/10 text-center", fullSize ? "min-w-[56px] px-2 py-1.5" : "min-w-[30px] px-1 py-0.5")}>
+      <span className={cn("block font-semibold tabular-nums", fullSize ? "text-[20px]" : "text-[11px]")}>{cd?.pending ? "--" : String(n).padStart(2, "0")}</span>
+      <span className={cn("block opacity-70", fullSize ? "text-[10px]" : "text-[6px]")}>{l}</span>
+    </span>
+  );
+  const header = (
+    <div className={cn("flex flex-col items-center", fullSize ? "mb-3 gap-2" : "mb-1.5 gap-1")}>
+      <span className={cn("rounded-full border border-current/25 font-medium uppercase tracking-[0.08em]", fullSize ? "px-2.5 py-0.5 text-[10px]" : "px-1.5 text-[6px]")}>{DROP_LABELS[type].name}</span>
+      {cd && !cd.done && <div className="flex gap-1.5">{unit(cd.d, "days")}{unit(cd.h, "hrs")}{unit(cd.m, "min")}{unit(cd.s, "sec")}</div>}
+      {cd?.done && <span className={cn("font-semibold", fullSize ? "text-[14px]" : "text-[9px]")}>{type === "presave" ? "Out now" : "Live now"}</span>}
+    </div>
+  );
+  return (
+    <BlockSignup
+      {...props}
+      header={header}
+      buttonText={block.drop?.button || DROP_LABELS[type].button}
+      doneText={type === "giveaway" ? "You\u2019re in. Good luck!" : type === "presave" ? "We\u2019ll tell you when it\u2019s out." : "You\u2019re in."}
+    />
+  );
+}
+
+/** Key numbers and short reviews. */
+export function BlockProof({ block, fullSize, button }: { block: CardBlock; fullSize: boolean; button: { className?: string; style: CSSProperties } }) {
+  const stats = (block.stats ?? []).filter((s) => s.value.trim());
+  const reviews = (block.reviews ?? []).filter((r) => r.quote.trim());
+  const empty = !stats.length && !reviews.length;
+  return (
+    <div className={fullSize ? "space-y-2.5" : "space-y-1.5"}>
+      {block.title && <p className={cn("text-center font-semibold", fullSize ? "text-[15px]" : "text-[11px]")} style={{ color: button.style.color }}>{block.title}</p>}
+      {(stats.length > 0 || empty) && (
+        <div className={cn("grid gap-2", (stats.length || 3) >= 3 ? "grid-cols-3" : "grid-cols-2")}>
+          {(stats.length ? stats : [{ value: "10k", label: "Followers" }, { value: "4.9", label: "Rating" }, { value: "300+", label: "Clients" }]).map((st, i) => (
+            <div key={i} className={cn("text-center", fullSize ? "rounded-[16px] px-2 py-3.5" : "rounded-[10px] px-1 py-1.5", empty && "opacity-50", button.className)} style={button.style}>
+              <span className={cn("block font-semibold tracking-[-0.02em]", fullSize ? "text-[22px]" : "text-[12px]")}>{st.value}</span>
+              <span className={cn("block opacity-70", fullSize ? "text-[12px]" : "text-[7px]")}>{st.label}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      {reviews.slice(0, fullSize ? 10 : 2).map((r, i) => (
+        <figure key={i} className={cn("text-left", fullSize ? "rounded-[16px] p-4" : "rounded-[10px] p-2", button.className)} style={button.style}>
+          <Quote className={cn("opacity-50", fullSize ? "mb-1.5 h-4 w-4" : "mb-0.5 h-2.5 w-2.5")} />
+          <blockquote className={cn("leading-snug", fullSize ? "text-[14px]" : "text-[9px]")}>{r.quote}</blockquote>
+          {r.name && <figcaption className={cn("mt-1.5 font-medium opacity-70", fullSize ? "text-[12px]" : "text-[7px]")}>{r.name}</figcaption>}
+        </figure>
+      ))}
     </div>
   );
 }

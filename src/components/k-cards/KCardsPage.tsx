@@ -76,10 +76,14 @@ import {
   Heading,
   HelpCircle,
   MapPin,
+  CalendarDays,
+  Rocket,
+  Star,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import "./kc-editor.css";
-import { BLOCK_LABELS, type CardBlock, type CardBlockKind } from "@/lib/card-blocks";
+import { BLOCK_LABELS, type CardBlock, type CardBlockKind, type CardRedirect } from "@/lib/card-blocks";
+import { RedirectRule } from "./RedirectRule";
 import { BlockEditorRow } from "./BlockEditorRow";
 import { SeoPanel } from "./SeoPanel";
 import { SOCIAL_ICON_MAP, SOCIAL_NAMES, socialPlaceholder } from "./social-networks";
@@ -229,6 +233,7 @@ export type KCardsInitialData = {
   products?: string[];
   seo?: CardSeo;
   tracking?: CardTracking;
+  redirect?: CardRedirect;
 };
 
 type CardSeo = { title?: string; description?: string };
@@ -388,6 +393,7 @@ export default function KCardsPage({ initialData, baseUrl, cardId }: KCardsPageP
 
   // header
   const [seo, setSeo] = useState<CardSeo>(initialData?.seo ?? {});
+  const [redirectRule, setRedirectRule] = useState<CardRedirect>(initialData?.redirect ?? {});
   const [tracking, setTracking] = useState<CardTracking>(initialData?.tracking ?? {});
   const [profileLayout, setProfileLayout] = useState<"classic" | "hero">(
     initialData?.profileLayout === "hero" ? "hero" : "classic",
@@ -706,7 +712,13 @@ const showVerified = isPro && theme.verified !== false;
   // New blocks go to the top, as on Linktree, and the row is brought into view.
   function addLink(kind: CardBlockKind = "link") {
     const id = newBlockId();
-    const block: KCardLink = { id, kind, title: "", url: "", enabled: true, ...(kind === "faq" ? { faqs: [{ q: "", a: "" }] } : {}) };
+    const block: KCardLink = {
+      id, kind, title: "", url: "", enabled: true,
+      ...(kind === "faq" ? { faqs: [{ q: "", a: "" }] } : {}),
+      ...(kind === "event" ? { events: [{ date: new Date().toISOString().slice(0, 10), title: "" }] } : {}),
+      ...(kind === "drop" ? { drop: { type: "rsvp" as const } } : {}),
+      ...(kind === "proof" ? { stats: [{ value: "", label: "" }], reviews: [] } : {}),
+    };
     setLinks((prev) => [block, ...prev]);
     tabsApi.current?.select("links");
     window.setTimeout(() => {
@@ -779,6 +791,8 @@ const showVerified = isPro && theme.verified !== false;
       contactDetails,
       products: cardProducts,
       seo,
+      // A half-typed address isn't saved, so typing never trips the save check.
+      redirect: /^https?:\/\/[^\s/]+\.[^\s]{2,}/i.test(redirectRule.url ?? "") ? redirectRule : { ...redirectRule, url: "", on: false },
       // Half-typed IDs aren't saved, so typing never trips the save check.
       tracking: {
         metaPixel: /^\d{6,20}$/.test(tracking.metaPixel ?? "") ? tracking.metaPixel : "",
@@ -835,6 +849,7 @@ const showVerified = isPro && theme.verified !== false;
     cardProducts,
     seo,
     tracking,
+    redirectRule,
   ]);
 
   function scrollToSection(id: DesignSection) {
@@ -843,12 +858,13 @@ const showVerified = isPro && theme.verified !== false;
 
   // ---- Undo / redo for design changes ----
   const designSnapshot = useMemo(
-    () => ({ title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout, seo, tracking }),
-    [title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout, seo, tracking],
+    () => ({ title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout, seo, tracking, redirectRule }),
+    [title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout, seo, tracking, redirectRule],
   );
   const applyDesign = useCallback((d: typeof designSnapshot) => {
     setProfileLayout(d.profileLayout);
     setSeo(d.seo);
+    setRedirectRule(d.redirectRule);
     setTracking(d.tracking);
     setTitle(d.title);
     setSubtitle(d.subtitle);
@@ -1329,6 +1345,7 @@ const showVerified = isPro && theme.verified !== false;
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2.5">
+                  <RedirectRule value={redirectRule} onChange={setRedirectRule} links={links.filter((l) => (l.kind ?? "link") === "link" && l.url)} />
                   {links.filter((l) => !l.archived).map((link) => (
                     <BlockEditorRow
                       key={link.id}
@@ -1470,6 +1487,9 @@ const showVerified = isPro && theme.verified !== false;
                       { k: "map", icon: MapPin, title: "Map", text: "Show a place with a Get directions button." },
                       { k: "faq", icon: HelpCircle, title: "FAQs", text: "Answer common questions right on your Card." },
                       { k: "signup", icon: Mail, title: "Sign-up form", text: "Collect emails, and phone numbers if you like, into Contacts." },
+                      { k: "event", icon: CalendarDays, title: "Events", text: "Upcoming dates with ticket links. Past dates hide themselves." },
+                      { k: "drop", icon: Rocket, title: "Drop", text: "RSVP, giveaway, pre-save or early access with a countdown." },
+                      { k: "proof", icon: Star, title: "Social proof", text: "Key numbers and reviews from happy customers." },
                     ] as const).map((o) => (
                       <button
                         key={o.k}
