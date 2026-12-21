@@ -17,7 +17,7 @@ export const cardContentSchema = z.object({
  profileLayout: z.enum(["classic", "hero"]).optional(), titleSize: z.enum(["small", "large"]).optional(),
  theme: z.record(z.string(), z.unknown()).optional(), links: z.array(z.object({
   id: z.string().max(128), title: z.string().max(200), url: href, enabled: z.boolean(),
-  kind: z.enum(["link", "header", "embed", "map", "faq"]).optional(),
+  kind: z.enum(["link", "header", "embed", "map", "faq", "signup"]).optional(),
   thumb: z.string().max(300000).refine(v => /^data:image\/(png|jpeg|jpg|webp|gif);base64,/.test(v) || /^https:\/\//.test(v), "Use a supported image.").nullable().optional(),
   startAt: z.string().datetime().nullable().optional(), endAt: z.string().datetime().nullable().optional(),
   spotlight: z.enum(["none", "pulse", "shake", "highlight"]).optional(),
@@ -25,6 +25,7 @@ export const cardContentSchema = z.object({
   lock: z.union([z.object({ kind: z.literal("age") }), z.object({ kind: z.literal("code"), hash: z.string().regex(/^[a-f0-9]{64}$/).optional(), code: z.string().max(64).optional() })]).nullable().optional(),
   address: z.string().max(300).optional(),
   faqs: z.array(z.object({ q: z.string().max(200), a: z.string().max(1500) })).max(20).optional(),
+  signup: z.object({ button: z.string().max(40).optional(), phone: z.boolean().optional() }).optional(),
  })).max(150).optional(),
  socials: z.array(z.string().max(40)).max(40).optional(), socialUrls: z.record(z.string().max(40), z.string().max(4096)).refine(o => Object.entries(o).every(([k, v]) => !v || !!safePublicHref(socialHref(k, v))), "Use a website, email or phone link.").optional(),
  avatarDataUrl: z.string().max(2500000).refine(v => /^data:image\/(png|jpeg|jpg|webp|gif);base64,/.test(v) || /^https:\/\//.test(v), "Use a supported profile image.").nullable().optional(),

@@ -4,7 +4,7 @@
  * Shared by the editor, the preview, the public Card and the save schema.
  */
 
-export type CardBlockKind = "link" | "header" | "embed" | "map" | "faq";
+export type CardBlockKind = "link" | "header" | "embed" | "map" | "faq" | "signup";
 export type CardSpotlight = "none" | "pulse" | "shake" | "highlight";
 export type CardLock = { kind: "age" } | { kind: "code"; hash?: string; code?: string };
 export type CardFaq = { q: string; a: string };
@@ -27,6 +27,8 @@ export type CardBlock = {
   address?: string;
   /** FAQs block. */
   faqs?: CardFaq[];
+  /** Sign-up form block. */
+  signup?: { button?: string; phone?: boolean };
 };
 
 export const BLOCK_LABELS: Record<CardBlockKind, string> = {
@@ -35,6 +37,7 @@ export const BLOCK_LABELS: Record<CardBlockKind, string> = {
   embed: "Video or music",
   map: "Map",
   faq: "FAQs",
+  signup: "Sign-up form",
 };
 
 export function blockKind(b: Pick<CardBlock, "kind">): CardBlockKind {

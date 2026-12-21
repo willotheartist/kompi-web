@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { createPortal } from "react-dom";
-import { ChevronDown, Lock, MapPin, Music2, Navigation, ShieldAlert, X } from "lucide-react";
+import { Check, ChevronDown, Lock, MapPin, Music2, Navigation, ShieldAlert, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { embedFor, mapDirectionsHref, mapEmbedSrc, type CardBlock } from "@/lib/card-blocks";
 import "./card-blocks.css";
@@ -161,5 +161,50 @@ export function LockPrompt({ block, slug, onClose, onOpened }: { block: CardBloc
       </div>
     </div>,
     document.body,
+  );
+}
+
+/** Email (and optional phone) sign-up on the Card. Sends to the owner's contacts list. */
+export function BlockSignup({ block, slug, fullSize, interactive, button, color, accent, ownerName }: { block: CardBlock; slug?: string; fullSize: boolean; interactive: boolean; button: { className?: string; style: CSSProperties }; color: string; accent: string; ownerName: string }) {
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
+  const [error, setError] = useState("");
+  const withPhone = Boolean(block.signup?.phone);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (!interactive || !slug) return;
+    setState("busy");
+    setError("");
+    try {
+      const res = await fetch("/api/k-cards/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug, blockId: block.id, email, phone: withPhone ? phone : undefined }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Couldn't sign you up. Please try again.");
+      setState("done");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Couldn't sign you up. Please try again.");
+      setState("error");
+    }
+  }
+
+  const field = cn("w-full rounded-[12px] border border-black/10 bg-white/95 text-[#151619] outline-none placeholder:text-[#8A9099] focus:border-black/40", fullSize ? "h-12 px-4 text-[15px]" : "h-8 px-3 text-[11px]");
+  return (
+    <div className={cn("rounded-[18px] p-4", !fullSize && "rounded-[12px] p-2.5", button.className)} style={button.style}>
+      <p className={cn("text-center font-semibold", fullSize ? "mb-3 text-[16px]" : "mb-2 text-[11px]")}>{block.title || "Join my list"}</p>
+      {state === "done" ? (
+        <p className={cn("flex items-center justify-center gap-2 py-2 text-center", fullSize ? "text-[15px]" : "text-[11px]")}><Check className="h-4 w-4" /> You&apos;re on the list.</p>
+      ) : (
+        <form onSubmit={submit} className={fullSize ? "space-y-2" : "space-y-1.5"}>
+          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" aria-label="Your email" className={field} readOnly={!interactive} />
+          {withPhone && <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Phone (optional)" aria-label="Phone" className={field} readOnly={!interactive} />}
+          <button type={interactive ? "submit" : "button"} disabled={state === "busy"} className={cn("w-full rounded-[12px] font-medium transition-opacity hover:opacity-90 disabled:opacity-60", fullSize ? "h-12 text-[15px]" : "h-8 text-[11px]")} style={{ background: accent, color: String(button.style.background ?? button.style.backgroundColor ?? "#ffffff").startsWith("#") ? String(button.style.background ?? button.style.backgroundColor) : "#ffffff" }}>
+            {state === "busy" ? "Joining…" : block.signup?.button || "Sign up"}
+          </button>
+          {error && <p role="alert" className="text-center text-[12px]" style={{ color }}>{error}</p>}
+          {fullSize && <p className="pt-1 text-center text-[11px] opacity-70">You&apos;ll get emails from {ownerName}. Unsubscribe any time.</p>}
+        </form>
+      )}
+    </div>
   );
 }

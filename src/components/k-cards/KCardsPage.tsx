@@ -1469,6 +1469,7 @@ const showVerified = isPro && theme.verified !== false;
                       { k: "embed", icon: Music2, title: "Video or music", text: "Play YouTube, Spotify, SoundCloud, Vimeo, Apple Music or TikTok." },
                       { k: "map", icon: MapPin, title: "Map", text: "Show a place with a Get directions button." },
                       { k: "faq", icon: HelpCircle, title: "FAQs", text: "Answer common questions right on your Card." },
+                      { k: "signup", icon: Mail, title: "Sign-up form", text: "Collect emails, and phone numbers if you like, into Contacts." },
                     ] as const).map((o) => (
                       <button
                         key={o.k}

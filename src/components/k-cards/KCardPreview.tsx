@@ -19,7 +19,7 @@ import { StickerLayer } from "./StickerLayer";
 import { SOCIAL_ICON_MAP, socialHref } from "./social-networks";
 import { blockKind, type CardBlock } from "@/lib/card-blocks";
 import { visitSource } from "./card-view-tracker";
-import { BlockEmbed, BlockFaq, BlockHeader, BlockMap, BlockThumb, LockPrompt, spotlightClass } from "./card-blocks";
+import { BlockEmbed, BlockFaq, BlockHeader, BlockMap, BlockSignup, BlockThumb, LockPrompt, spotlightClass } from "./card-blocks";
 import { cardProductPrice, type CardProduct } from "./CardProductsPanel";
 import { ProductThumb } from "@/components/store/store-ui";
 
@@ -401,6 +401,7 @@ export function KCardPreview({
                   if (kind === "embed") return wrap(<BlockEmbed block={link} fullSize={fullSize} interactive={isPublic} color={effectiveTextColor} />, "Edit player");
                   if (kind === "map") return wrap(<BlockMap block={link} fullSize={fullSize} interactive={isPublic} button={btn(buttonIndex++)} />, "Edit map");
                   if (kind === "faq") return wrap(<BlockFaq block={link} fullSize={fullSize} button={btn(buttonIndex++)} />, "Edit FAQs");
+                  if (kind === "signup") return wrap(<BlockSignup block={link} slug={slug} fullSize={fullSize} interactive={isPublic} button={btn(buttonIndex++)} color={effectiveTextColor} accent={effectiveTitleColor} ownerName={title || "this Card"} />, "Edit sign-up");
 
                   const href = safePublicHref(link.url);
                   const b = btn(buttonIndex++);

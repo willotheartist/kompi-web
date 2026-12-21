@@ -14,6 +14,7 @@ import {
   Wallet,
   ShieldCheck,
   UserRound,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -52,10 +53,16 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    label: "Audience",
+    items: [
+      { href: "/contacts", label: "Contacts", icon: Users, keywords: "subscribers people email list sign-ups export" },
+      { href: "/messages", label: "Messages", icon: Inbox, match: ["/dashboard/messages"], keywords: "inbox contact" },
+    ],
+  },
+  {
     label: "Insights",
     items: [
       { href: "/analytics", label: "Analytics", icon: BarChart3, keywords: "stats visits clicks scans" },
-      { href: "/messages", label: "Messages", icon: Inbox, match: ["/dashboard/messages"], keywords: "inbox contact" },
     ],
   },
 ];

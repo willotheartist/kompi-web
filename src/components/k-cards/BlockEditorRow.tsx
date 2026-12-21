@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  Archive, CalendarClock, GripVertical, Heading, HelpCircle, Image as ImageIcon, Lock, MapPin,
+  Archive, CalendarClock, GripVertical, Heading, HelpCircle, Image as ImageIcon, Lock, Mail, MapPin,
   MousePointerClick, Music2, Plus, Sparkles, Trash2, X,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -25,7 +25,7 @@ type Props = {
   onDrop: (e: DragEvent<HTMLDivElement>) => void;
 };
 
-const KIND_ICON = { header: Heading, embed: Music2, map: MapPin, faq: HelpCircle } as const;
+const KIND_ICON = { header: Heading, embed: Music2, map: MapPin, faq: HelpCircle, signup: Mail } as const;
 
 /** ISO → value for <input type="datetime-local"> in the editor's own time zone. */
 function toLocalInput(iso?: string | null) {
@@ -149,7 +149,7 @@ export function BlockEditorRow({ block, clicks, dragging, onChange, onDelete, on
               value={block.title}
               onChange={(e) => onChange({ title: e.target.value })}
               className={cn(field, "text-[15px] font-medium", block.enabled ? "text-[#151619]" : "text-[#80858C]")}
-              placeholder={kind === "header" ? "Header text, e.g. Latest work" : kind === "embed" ? "Title (optional)" : kind === "map" ? "Button label, e.g. Visit the studio" : kind === "faq" ? "Heading (optional)" : "Title"}
+              placeholder={kind === "header" ? "Header text, e.g. Latest work" : kind === "embed" ? "Title (optional)" : kind === "map" ? "Button label, e.g. Visit the studio" : kind === "faq" ? "Heading (optional)" : kind === "signup" ? "Heading, e.g. Join my newsletter" : "Title"}
               aria-label="Title"
             />
             {!block.enabled && <span className="shrink-0 rounded-[5px] bg-[#F1F2F4] px-1.5 py-0.5 text-[11px] font-medium text-[#80858C]">Hidden</span>}
@@ -177,6 +177,23 @@ export function BlockEditorRow({ block, clicks, dragging, onChange, onDelete, on
               placeholder="Address or place, e.g. 10 Broadway, London"
               aria-label="Address"
             />
+          )}
+          {kind === "signup" && (
+            <div className="flex flex-wrap items-center gap-3 px-1.5 pt-1">
+              <input
+                value={block.signup?.button ?? ""}
+                onChange={(e) => onChange({ signup: { ...block.signup, button: e.target.value } })}
+                maxLength={40}
+                placeholder="Button text: Sign up"
+                aria-label="Button text"
+                className="h-8 w-44 rounded-[8px] border border-[#E3E5E7] bg-white px-2.5 text-[13px] outline-none focus:border-[#80858C]"
+              />
+              <label className="inline-flex items-center gap-2 text-[13px] text-[#3C4045]">
+                <input type="checkbox" checked={Boolean(block.signup?.phone)} onChange={(e) => onChange({ signup: { ...block.signup, phone: e.target.checked } })} className="size-4 accent-[#151619]" />
+                Ask for a phone number too
+              </label>
+              <span className="text-[12px] text-[#80858C]">Sign-ups go to Contacts.</span>
+            </div>
           )}
           {kind === "embed" && block.url.trim() && (
             <p className={cn("px-1.5 pt-0.5 text-[12px]", embed ? "text-[#357452]" : "text-[#9B3E35]")}>
