@@ -1,0 +1,10 @@
+/* Spotlight effects for Card links. Calm by default and off for reduced motion. */
+.kb-pulse { animation: kb-pulse 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+@keyframes kb-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+.kb-shake { animation: kb-shake 4s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes kb-shake { 0%, 84%, 100% { transform: rotate(0); } 87% { transform: rotate(-2.5deg); } 90% { transform: rotate(2.5deg); } 93% { transform: rotate(-1.5deg); } 96% { transform: rotate(1deg); } }
+.kb-highlight { outline: 2px solid currentColor; outline-offset: 3px; }
+.kb-faq summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .kb-pulse, .kb-shake { animation: none; }
+}

@@ -70,9 +70,16 @@ import {
   Redo2,
   Undo2,
   X,
+  Archive,
+  ChevronDown,
+  Heading,
+  HelpCircle,
+  MapPin,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import "./kc-editor.css";
+import { BLOCK_LABELS, type CardBlock, type CardBlockKind } from "@/lib/card-blocks";
+import { BlockEditorRow } from "./BlockEditorRow";
 import { SOCIAL_ICON_MAP, SOCIAL_NAMES, socialPlaceholder } from "./social-networks";
 
 import type React from "react";
@@ -141,12 +148,12 @@ const FONT_OPTIONS = [
 const _BUTTON_STYLES: KCardButtonStyle[] = ["solid", "glass", "outline"];
 const _BUTTON_SHADOWS: KCardButtonShadow[] = ["none", "soft", "hard", "3d"];
 
-type KCardLink = {
-  id: string;
-  title: string;
-  url: string;
-  enabled: boolean;
-};
+type KCardLink = CardBlock;
+
+/** Unique id for a new block (module scope keeps it out of render). */
+function newBlockId() {
+  return `b${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+}
 
 type KCardContactIntent = {
   key: string;
@@ -684,12 +691,16 @@ const showVerified = isPro && theme.verified !== false;
     );
   }
 
-  function addLink() {
-    const id = String(Date.now());
-    setLinks((prev) => [
-      ...prev,
-      { id, title: "New link", url: "https://", enabled: true },
-    ]);
+  // New blocks go to the top, as on Linktree, and the row is brought into view.
+  function addLink(kind: CardBlockKind = "link") {
+    const id = newBlockId();
+    const block: KCardLink = { id, kind, title: "", url: "", enabled: true, ...(kind === "faq" ? { faqs: [{ q: "", a: "" }] } : {}) };
+    setLinks((prev) => [block, ...prev]);
+    tabsApi.current?.select("links");
+    window.setTimeout(() => {
+      const row = document.querySelector<HTMLElement>(`[data-link-row="${id}"]`);
+      row?.querySelector<HTMLInputElement>(kind === "link" || kind === "embed" ? "input[aria-label$='link'], input[aria-label='Link address']" : "input")?.focus();
+    }, 80);
   }
 
 
@@ -725,7 +736,7 @@ const showVerified = isPro && theme.verified !== false;
     setDraggingLinkId(null);
   }
 
-  const visibleLinks = links.filter((l) => l.enabled);
+  const visibleLinks = links.filter((l) => l.enabled && !l.archived);
 
   // mark initial load as completed so autosave can run
   useEffect(() => {
@@ -1293,85 +1304,22 @@ const showVerified = isPro && theme.verified !== false;
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2.5">
-                  {links.map((link) => (
-                    <div
+                  {links.filter((l) => !l.archived).map((link) => (
+                    <BlockEditorRow
                       key={link.id}
-                      data-link-row={link.id}
-                      draggable
+                      block={link}
+                      clicks={linkClicks[link.id]}
+                      dragging={draggingLinkId === link.id}
+                      onChange={(patch) => updateLink(link.id, patch)}
+                      onDelete={() => setLinks((prev) => prev.filter((l) => l.id !== link.id))}
                       onDragStart={() => handleLinkDragStart(link.id)}
                       onDragEnd={handleLinkDragEnd}
                       onDragOver={handleLinkDragOver}
                       onDrop={(e) => handleLinkDrop(e, link.id)}
-                      className={cn(
-                        "group flex items-center gap-3 rounded-[14px] border bg-white py-3 pl-2 pr-3 transition-[opacity,border-color]",
-                        link.enabled ? "border-[#E3E5E7] hover:border-[#CDD1D7]" : "border-dashed border-[#DCDFE3]",
-                        draggingLinkId === link.id ? "opacity-60" : "opacity-100",
-                      )}
-                    >
-                      <button
-                        type="button"
-                        className="flex h-10 w-5 shrink-0 cursor-grab items-center justify-center text-[#C2C5CA] transition-colors hover:text-[#696C72] active:cursor-grabbing"
-                        aria-label="Drag to reorder"
-                        title="Drag to reorder"
-                      >
-                        <GripVertical className="h-4 w-4" />
-                      </button>
-
-                      <LinkLogo url={link.url} size={44} muted={!link.enabled} />
-
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <Input
-                            value={link.title}
-                            onChange={(e) => updateLink(link.id, { title: e.target.value })}
-                            className={cn(
-                              "h-8 rounded-[7px] border-0 bg-transparent px-1.5 text-[15px] font-medium shadow-none transition-colors hover:bg-[#F5F6F7] focus-visible:bg-[#F5F6F7] focus-visible:outline-none focus-visible:ring-0",
-                              link.enabled ? "text-[#151619]" : "text-[#80858C]",
-                            )}
-                            placeholder={linkHost(link.url) ?? "Title"}
-                            aria-label="Link title"
-                          />
-                          {!link.enabled && <span className="shrink-0 rounded-[5px] bg-[#F1F2F4] px-1.5 py-0.5 text-[11px] font-medium text-[#80858C]">Hidden</span>}
-                          {linkClicks[link.id] !== undefined && (
-                            <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-[12px] tabular-nums text-[#80858C]" title="Clicks on your public Card">
-                              <MousePointerClick className="h-3.5 w-3.5 text-[#A2A6AC]" />
-                              {linkClicks[link.id].toLocaleString()} {linkClicks[link.id] === 1 ? "click" : "clicks"}
-                            </span>
-                          )}
-                        </div>
-                        <Input
-                          value={link.url}
-                          onChange={(e) => updateLink(link.id, { url: e.target.value })}
-                          className="h-7 rounded-[7px] border-0 bg-transparent px-1.5 text-[13px] text-[#80858C] shadow-none transition-colors hover:bg-[#F5F6F7] focus-visible:bg-[#F5F6F7] focus-visible:text-[#151619] focus-visible:outline-none focus-visible:ring-0"
-                          placeholder="Paste a link, e.g. dribbble.com/you"
-                          aria-label="Link address"
-                        />
-                      </div>
-
-                      <button
-                        type="button"
-                        role="switch"
-                        aria-checked={link.enabled}
-                        aria-label={link.enabled ? "Hide this link" : "Show this link"}
-                        title={link.enabled ? "Shown on your Card" : "Hidden from your Card"}
-                        onClick={() => updateLink(link.id, { enabled: !link.enabled })}
-                        className={cn("relative inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full transition-colors duration-200", link.enabled ? "bg-[#151619]" : "bg-[#DCDFE3]")}
-                      >
-                        <span className={cn("inline-block size-[18px] rounded-full bg-white transition-transform duration-200", link.enabled ? "translate-x-[18px]" : "translate-x-[2px]")} />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setLinks((prev) => prev.filter((l) => l.id !== link.id))}
-                        className="grid size-9 shrink-0 place-items-center rounded-[9px] text-[#A2A6AC] transition-colors hover:bg-[#FBEFED] hover:text-[#9B3E35]"
-                        aria-label="Delete link"
-                        title="Delete link"
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </button>
-                    </div>
+                    />
                   ))}
 
-                  {links.length === 0 && (
+                  {links.filter((l) => !l.archived).length === 0 && (
                     <div
                       className="rounded-2xl border border-dashed px-4 py-6 text-center text-sm"
                       style={{
@@ -1380,15 +1328,33 @@ const showVerified = isPro && theme.verified !== false;
                         color: "var(--color-subtle)",
                       }}
                     >
-                      No links yet. Click{" "}
+                      Nothing here yet. Click{" "}
                       <span className="font-medium">Add</span>{" "}
-                      to start building your Kompi Card.
+                      to add a link, header, video, map or FAQs.
                     </div>
                   )}
                 
                   {/* Contact / Message button */}
                   {contact.enabled && (
                     <MessageButtonSettings contact={contact} setContact={setContact} />
+                  )}
+
+                  {links.some((l) => l.archived) && (
+                    <details className="group rounded-[14px] border border-[#E3E5E7] bg-[#FAFAFB]">
+                      <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-[14px] font-medium text-[#3C4045]">
+                        <span className="flex items-center gap-2"><Archive className="h-4 w-4 text-[#80858C]" /> Archived ({links.filter((l) => l.archived).length})</span>
+                        <ChevronDown className="h-4 w-4 text-[#80858C] transition-transform group-open:rotate-180" />
+                      </summary>
+                      <div className="space-y-1.5 border-t border-[#E3E5E7] p-2">
+                        {links.filter((l) => l.archived).map((l) => (
+                          <div key={l.id} className="flex items-center gap-3 rounded-[10px] bg-white px-3 py-2">
+                            <span className="min-w-0 flex-1 truncate text-[14px] text-[#3C4045]">{l.title || l.url || BLOCK_LABELS[l.kind ?? "link"]}</span>
+                            <button type="button" onClick={() => updateLink(l.id, { archived: false })} className="h-8 rounded-[8px] border border-[#E3E5E7] px-3 text-[13px] font-medium hover:border-[#CDD1D7]">Restore</button>
+                            <button type="button" onClick={() => setLinks((prev) => prev.filter((x) => x.id !== l.id))} aria-label="Delete" className="grid size-8 place-items-center rounded-[8px] text-[#A2A6AC] hover:bg-[#FBEFED] hover:text-[#9B3E35]"><Trash2 className="h-4 w-4" /></button>
+                          </div>
+                        ))}
+                      </div>
+                    </details>
                   )}
 </CardContent>
               </Card>
@@ -1437,63 +1403,70 @@ const showVerified = isPro && theme.verified !== false;
             </section>
           </div>
 
-          {addOpen && (
-            <div className="fixed inset-0 z-[90] flex items-center justify-center px-4">
-              <button
-                type="button"
-                aria-label="Close"
-                onClick={() => setAddOpen(false)}
-                className="absolute inset-0 bg-black/40"
-              />
-
-              <div className="relative w-full max-w-[420px] rounded-[32px] bg-white p-5 border border-[#E3E5E7]">
-                <button
-                  type="button"
-                  onClick={() => setAddOpen(false)}
-                  className="absolute right-4 top-4 text-[18px] leading-none text-black/60 hover:text-black"
-                  aria-label="Close"
+          <AnimatePresence>
+            {addOpen && (
+              <motion.div className="fixed inset-0 z-[90] flex items-end justify-center p-4 sm:items-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+                <button type="button" aria-label="Close" onClick={() => setAddOpen(false)} className="absolute inset-0 bg-black/40" />
+                <motion.div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Add to your Card"
+                  initial={{ y: 12, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: 8, opacity: 0 }}
+                  transition={{ duration: 0.2, ease: [0.2, 0.75, 0.2, 1] }}
+                  className="relative w-full max-w-[520px] rounded-[24px] border border-[#E3E5E7] bg-white p-5"
                 >
-                  ×
-                </button>
-
-                <div className="mb-4 text-center">
-                  <p className="text-[15px] font-semibold tracking-tight text-[#050505]">
-                    Add to your Kompi Card
-                  </p>
-                  <p className="mt-1 text-[12px] text-black/55">
-                    Choose what you want to add.
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      addLink();
-                      setAddOpen(false);
-                    }}
-                    className="w-full rounded-[22px] border border-black/10 bg-[#F5F6F7] px-4 py-4 text-left hover:bg-white transition"
-                  >
-                    <div className="text-[13px] font-semibold text-[#050505]">Link</div>
-                    <div className="mt-1 text-[11px] text-black/55">Add a normal link button.</div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setContact((prev) => ({ ...prev, enabled: true }));
-                      setAddOpen(false);
-                      toast.success("Contact button added");
-                    }}
-                    className="w-full rounded-[22px] border border-black/10 bg-[#F5F6F7] px-4 py-4 text-left hover:bg-white transition"
-                  >
-                    <div className="text-[13px] font-semibold text-[#050505]">Contact Button</div>
-                    <div className="mt-1 text-[11px] text-black/55">Let visitors message you.</div>
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
+                  <div className="mb-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-[18px] font-medium tracking-[-0.02em] text-[#151619]">Add to your Card</p>
+                      <p className="text-[13px] text-[#80858C]">New blocks appear at the top. Drag to reorder.</p>
+                    </div>
+                    <button type="button" onClick={() => setAddOpen(false)} aria-label="Close" className="grid size-9 place-items-center rounded-full text-[#80858C] hover:bg-[#F3F4F5]"><X className="h-4 w-4" /></button>
+                  </div>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {([
+                      { k: "link", icon: Link2, title: "Link", text: "A button to any page. Add a thumbnail, schedule or lock." },
+                      { k: "header", icon: Heading, title: "Header", text: "A heading to group the links below it." },
+                      { k: "embed", icon: Music2, title: "Video or music", text: "Play YouTube, Spotify, SoundCloud, Vimeo, Apple Music or TikTok." },
+                      { k: "map", icon: MapPin, title: "Map", text: "Show a place with a Get directions button." },
+                      { k: "faq", icon: HelpCircle, title: "FAQs", text: "Answer common questions right on your Card." },
+                    ] as const).map((o) => (
+                      <button
+                        key={o.k}
+                        type="button"
+                        onClick={() => { addLink(o.k); setAddOpen(false); }}
+                        className="flex items-start gap-3 rounded-[16px] border border-[#E3E5E7] p-3.5 text-left transition-colors hover:border-[#CDD1D7] hover:bg-[#FAFAFB]"
+                      >
+                        <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-[#F3F4F5] text-[#151619]"><o.icon className="h-[18px] w-[18px]" /></span>
+                        <span>
+                          <span className="block text-[14px] font-medium text-[#151619]">{o.title}</span>
+                          <span className="mt-0.5 block text-[12px] leading-snug text-[#80858C]">{o.text}</span>
+                        </span>
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setContact((prev) => ({ ...prev, enabled: true }));
+                        setAddOpen(false);
+                        tabsApi.current?.select("links");
+                        toast.success("Message button added");
+                      }}
+                      disabled={contact.enabled}
+                      className="flex items-start gap-3 rounded-[16px] border border-[#E3E5E7] p-3.5 text-left transition-colors hover:border-[#CDD1D7] hover:bg-[#FAFAFB] disabled:opacity-50 disabled:hover:bg-white"
+                    >
+                      <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-[#F3F4F5] text-[#151619]"><MessageCircle className="h-[18px] w-[18px]" /></span>
+                      <span>
+                        <span className="block text-[14px] font-medium text-[#151619]">Message button</span>
+                        <span className="mt-0.5 block text-[12px] leading-snug text-[#80858C]">{contact.enabled ? "Already on your Card." : "Let visitors message you or leave their email."}</span>
+                      </span>
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
 
           {/* Live preview: a real-size phone that scales to stay fully in view */}

@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { KCardPreview } from "@/components/k-cards/KCardPreview";
 import { PUBLIC_PROFILE_URL, appUrl } from "@/lib/urls";
 import { CardViewTracker } from "@/components/k-cards/card-view-tracker";
+import { publicBlock, visibleBlocks, type CardBlock } from "@/lib/card-blocks";
 import { ViewOnMobile } from "@/components/k-cards/view-on-mobile";
 import {
   DEFAULT_KCARD_THEME,
@@ -101,8 +102,8 @@ export default async function PublicHandlePage({ params }: PageProps) {
   const buttonBaseStyles = kcardButtonStyles(theme);
   const wallpaperStyle = kcardWallpaperStyle(theme);
 
-  const visibleLinks =
-    (Array.isArray(linksRaw) ? linksRaw : []).filter((l) => l && l.enabled !== false) ?? [];
+  // Switched on, not archived, inside its schedule; locked links lose their address.
+  const visibleLinks = visibleBlocks(linksRaw as CardBlock[] | undefined).map(publicBlock);
   const socials = socialsRaw ?? ["Instagram", "YouTube", "Website"];
 
 

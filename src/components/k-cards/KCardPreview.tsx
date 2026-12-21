@@ -9,20 +9,7 @@ import * as React from "react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { KCardMessageDialog } from "./KCardMessageDialog";
-import {
-  UserCircle2,
-  Instagram,
-  Youtube,
-  Music2,
-  Facebook,
-  Linkedin,
-  MessageCircle,
-  Mail,
-  Globe2,
-  Pencil,
-  Share,
-  Check,
-} from "lucide-react";
+import { UserCircle2, Pencil, Share, Check, Lock } from "lucide-react";
 import { LinkLogo } from "./LinkLogo";
 import { VerifiedBadge } from "./VerifiedBadge";
 import { SkinBackdrop, SkinBioSuffix, SkinFooter, SkinHeader, skinButton, skinSizes, skinTitleStyle } from "./kcard-skins";
@@ -30,6 +17,8 @@ import type { KCardSkin } from "./kcard-theme-presets";
 import type { KCardSticker } from "./kcard-stickers";
 import { StickerLayer } from "./StickerLayer";
 import { SOCIAL_ICON_MAP, socialHref } from "./social-networks";
+import { blockKind, type CardBlock } from "@/lib/card-blocks";
+import { BlockEmbed, BlockFaq, BlockHeader, BlockMap, BlockThumb, LockPrompt, spotlightClass } from "./card-blocks";
 import { cardProductPrice, type CardProduct } from "./CardProductsPanel";
 import { ProductThumb } from "@/components/store/store-ui";
 
@@ -111,7 +100,7 @@ type KCardPreviewProps = {
   avatarPreview: string | null;
   socials: string[];
   socialUrls?: Record<string, string>;
-  visibleLinks: { id: string; title: string; url: string; enabled: boolean }[];
+  visibleLinks: CardBlock[];
   contact?: { enabled: boolean; buttonLabel: string; emailOnly?: boolean; intents?: { key: string; label: string; enabled?: boolean }[] };
   buttonBaseStyles: React.CSSProperties;
   avatarSize: "small" | "medium" | "large";
@@ -245,6 +234,8 @@ export function KCardPreview({
     .filter((i) => i.enabled !== false && i.label?.trim())
     .map(({ key, label }) => ({ key, label }));
 
+
+  const [lockFor, setLockFor] = useState<CardBlock | null>(null);
 
   function trackKCardLinkClick(linkId: string, url: string) {
     if (!slug || !url) return;
@@ -396,55 +387,70 @@ export function KCardPreview({
                 Add a link below to see it here.
               </div>
             ) : (
-              (fullSize ? visibleLinks : visibleLinks.slice(0, 8)).map((link, index) => {
-                const href = safePublicHref(link.url);
-                const b = btn(index);
-                const content = (
-                  <>
-                    {linkIcons && (
-                      <LinkLogo url={link.url} size={fullSize ? 42 : 24} className={cn("absolute left-2 top-1/2 -translate-y-1/2 border-0 bg-white", fullSize ? "rounded-[10px]" : "rounded-full")} />
-                    )}
-                    <span className={cn("truncate", linkIcons && (fullSize ? "px-12" : "px-7"))}>
-                      {b.prefix}
-                      {link.title || "Untitled link"}
-                      {b.suffix}
-                    </span>
-                  </>
-                );
+              (() => {
+                // Buttons are counted separately so skins that alternate styles stay in step.
+                let buttonIndex = 0;
+                return (fullSize ? visibleLinks : visibleLinks.slice(0, 8)).map((link) => {
+                  const kind = blockKind(link);
+                  const edit = onEdit ? () => onEdit({ type: "link", id: link.id }) : undefined;
+                  const wrap = (node: React.ReactNode, label = "Edit link") =>
+                    isPublic ? <React.Fragment key={link.id}>{node}</React.Fragment> : <EditSpot key={link.id} label={label} onEdit={edit}>{node}</EditSpot>;
 
-                if (isPublic) {
-                  return (
-                    <a
-                      key={link.id}
-                      href={href || "#"}
-                      target={href ? "_blank" : undefined}
-                      rel={href ? "noreferrer" : undefined}
-                      onClick={() => {
-                        if (href) {
-                          trackKCardLinkClick(link.id, href);
-                        }
-                      }}
-                      className={cn("relative flex w-full items-center justify-center px-4 font-medium transition", buttonSizeClass, linkIcons && !fullSize && "min-h-[42px] py-2", b.className)}
-                      style={b.style}
-                    >
-                      {content}
-                    </a>
+                  if (kind === "header") return wrap(<BlockHeader block={link} color={effectiveTextColor} fullSize={fullSize} />, "Edit header");
+                  if (kind === "embed") return wrap(<BlockEmbed block={link} fullSize={fullSize} interactive={isPublic} color={effectiveTextColor} />, "Edit player");
+                  if (kind === "map") return wrap(<BlockMap block={link} fullSize={fullSize} interactive={isPublic} button={btn(buttonIndex++)} />, "Edit map");
+                  if (kind === "faq") return wrap(<BlockFaq block={link} fullSize={fullSize} button={btn(buttonIndex++)} />, "Edit FAQs");
+
+                  const href = safePublicHref(link.url);
+                  const b = btn(buttonIndex++);
+                  const media = link.thumb ? <BlockThumb src={link.thumb} fullSize={fullSize} /> : linkIcons && link.url ? (
+                    <LinkLogo url={link.url} size={fullSize ? 42 : 24} className={cn("absolute left-2 top-1/2 -translate-y-1/2 border-0 bg-white", fullSize ? "rounded-[10px]" : "rounded-full")} />
+                  ) : null;
+                  const content = (
+                    <>
+                      {media}
+                      <span className={cn("truncate", (media || link.lock) && (fullSize ? "px-12" : "px-7"))}>
+                        {b.prefix}
+                        {link.title || "Untitled link"}
+                        {b.suffix}
+                      </span>
+                      {link.lock && <Lock aria-label="Locked" className={cn("absolute top-1/2 -translate-y-1/2 opacity-70", fullSize ? "right-5 h-4 w-4" : "right-3 h-3 w-3")} />}
+                    </>
                   );
-                }
+                  const cls = cn("relative flex w-full items-center justify-center px-4 font-medium transition", buttonSizeClass, (linkIcons || link.thumb) && !fullSize && "min-h-[42px] py-2", spotlightClass(link), b.className);
 
-                return (
-                  <EditSpot key={link.id} label="Edit link" onEdit={onEdit ? () => onEdit({ type: "link", id: link.id }) : undefined}>
-                    <button
-                      type="button"
-                      onClick={onEdit ? () => onEdit({ type: "link", id: link.id }) : undefined}
-                      className={cn("relative flex w-full items-center justify-center px-4 font-medium transition", buttonSizeClass, linkIcons && !fullSize && "min-h-[42px] py-2", b.className)}
-                      style={b.style}
-                    >
+                  if (isPublic) {
+                    return wrap(
+                      <a
+                        href={link.lock ? "#" : href || "#"}
+                        target={href && !link.lock ? "_blank" : undefined}
+                        rel={href && !link.lock ? "noreferrer" : undefined}
+                        onClick={(e) => {
+                          if (link.lock) {
+                            e.preventDefault();
+                            setLockFor(link);
+                          } else if (href) {
+                            trackKCardLinkClick(link.id, href);
+                          }
+                        }}
+                        className={cls}
+                        style={b.style}
+                      >
+                        {content}
+                      </a>,
+                    );
+                  }
+                  return wrap(
+                    <button type="button" onClick={edit} className={cls} style={b.style}>
                       {content}
-                    </button>
-                  </EditSpot>
-                );
-              })
+                    </button>,
+                  );
+                });
+              })()
+            )}
+
+            {lockFor && (
+              <LockPrompt block={lockFor} slug={slug} onClose={() => setLockFor(null)} onOpened={(url) => trackKCardLinkClick(lockFor.id, url)} />
             )}
 
             {/* store products */}
