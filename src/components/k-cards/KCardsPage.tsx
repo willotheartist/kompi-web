@@ -237,7 +237,8 @@ function EditorTabs({ apiRef, rootRef }: { apiRef: React.Ref<EditorTabsApi>; roo
   const ids = Object.keys(SECTION_LABELS) as DesignSection[];
   const [active, setActive] = useState<DesignSection>("header");
   const tabsRef = useRef<HTMLDivElement | null>(null);
-  const onRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const pillRef = useRef<HTMLSpanElement | null>(null);
   const [fade, setFade] = useState({ left: false, right: false });
 
   function select(id: DesignSection) {
@@ -258,18 +259,18 @@ function EditorTabs({ apiRef, rootRef }: { apiRef: React.Ref<EditorTabsApi>; roo
 
   // Slide the indicator (direct style writes, no React state) and keep the tab in view.
   useLayoutEffect(() => {
-    const nav = tabsRef.current, on = onRef.current;
-    if (!nav || !on) return;
+    const nav = tabsRef.current, pill = pillRef.current;
+    if (!nav || !pill) return;
     const measure = (scroll: boolean) => {
       const btn = nav.querySelector<HTMLElement>(`[data-tab="${active}"]`);
       if (!btn) return;
-      // Reveal the inverted (black, white, lime) copy only where the active tab is.
-      const right = on.offsetWidth - (btn.offsetLeft + btn.offsetWidth);
-      on.style.clipPath = `inset(0px ${right}px 0px ${btn.offsetLeft}px round 10px)`;
-      on.style.opacity = "1";
+      pill.style.transform = `translateX(${btn.offsetLeft}px)`;
+      pill.style.width = `${btn.offsetWidth}px`;
+      pill.style.opacity = "1";
       const pad = 32;
-      if (scroll && (btn.offsetLeft < nav.scrollLeft + pad || btn.offsetLeft + btn.offsetWidth > nav.scrollLeft + nav.clientWidth - pad)) {
-        nav.scrollTo({ left: Math.max(0, btn.offsetLeft - pad) });
+      const x = btn.offsetLeft + (trackRef.current?.offsetLeft ?? 0);
+      if (scroll && (x < nav.scrollLeft + pad || x + btn.offsetWidth > nav.scrollLeft + nav.clientWidth - pad)) {
+        nav.scrollTo({ left: Math.max(0, x - pad) });
       }
     };
     measure(true);
@@ -307,43 +308,33 @@ function EditorTabs({ apiRef, rootRef }: { apiRef: React.Ref<EditorTabsApi>; roo
   return (
     <div
       ref={tabsRef}
-      role="tablist"
-      aria-label="Card sections"
-      className="kc-tabs relative flex gap-1 overflow-x-auto px-3 pb-3 sm:px-7"
+      className="kc-tabs overflow-x-auto px-4 pb-3 sm:px-8"
       data-fade-left={fade.left || undefined}
       data-fade-right={fade.right || undefined}
     >
-      {ids.map((id) => {
-        const on = active === id;
-        const Icon = SECTION_ICONS[id];
-        return (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            id={`kc-tab-${id}`}
-            data-tab={id}
-            aria-selected={on}
-            aria-controls={`kc-panel-${id}`}
-            tabIndex={on ? 0 : -1}
-            onPointerDown={(e) => { if (e.button === 0 && !on) select(id); }}
-            onClick={() => { if (!on) select(id); }}
-            onKeyDown={onKey}
-            className={cn("kc-tab flex h-9 shrink-0 items-center gap-2 px-3.5 text-[14px] text-[#5A5E65]", on ? "is-on" : "hover:text-[#151619]")}
-          >
-            {Icon && <Icon className="h-4 w-4" />}
-            <span>{SECTION_LABELS[id]}</span>
-          </button>
-        );
-      })}
-      <div ref={onRef} aria-hidden="true" className="kc-tabs-on flex gap-1 px-3 sm:px-7">
+      <div ref={trackRef} role="tablist" aria-label="Card sections" className="kc-track">
+        <span ref={pillRef} aria-hidden="true" className="kc-pill" />
         {ids.map((id) => {
+          const on = active === id;
           const Icon = SECTION_ICONS[id];
           return (
-            <span key={id} className="flex h-9 shrink-0 items-center gap-2 px-3.5 text-[14px]">
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`kc-tab-${id}`}
+              data-tab={id}
+              aria-selected={on}
+              aria-controls={`kc-panel-${id}`}
+              tabIndex={on ? 0 : -1}
+              onPointerDown={(e) => { if (e.button === 0 && !on) select(id); }}
+              onClick={() => { if (!on) select(id); }}
+              onKeyDown={onKey}
+              className={cn("kc-tab", on && "is-on")}
+            >
               {Icon && <Icon className="h-4 w-4" />}
               <span>{SECTION_LABELS[id]}</span>
-            </span>
+            </button>
           );
         })}
       </div>
@@ -1733,15 +1724,15 @@ function HeaderSection({
               <p className="text-[11px] text-[var(--color-subtle)]">
                 Avatar style
               </p>
-              <div className="inline-flex rounded-full bg-[var(--color-bg)] p-1 text-[11px]">
+              <div className="inline-flex rounded-full bg-[#EDEEF0] p-1 text-[13px] font-medium">
                 <button
                   type="button"
                   onClick={() => setAvatarShadow("shadow")}
                   className={cn(
-                    "flex-1 rounded-full px-3 py-1",
+                    "flex-1 rounded-full border px-3.5 py-1.5 transition-colors",
                     avatarShadow === "shadow"
-                      ? "bg-[var(--color-text)] text-[var(--color-bg)]"
-                      : "text-[var(--color-subtle)]",
+                      ? "border-[#DCDEE2] bg-white text-[#151619]"
+                      : "border-transparent text-[#5A5E65] hover:text-[#151619]",
                   )}
                 >
                   Shadow
@@ -1750,10 +1741,10 @@ function HeaderSection({
                   type="button"
                   onClick={() => setAvatarShadow("flat")}
                   className={cn(
-                    "flex-1 rounded-full px-3 py-1",
+                    "flex-1 rounded-full border px-3.5 py-1.5 transition-colors",
                     avatarShadow === "flat"
-                      ? "bg-[var(--color-text)] text-[var(--color-bg)]"
-                      : "text-[var(--color-subtle)]",
+                      ? "border-[#DCDEE2] bg-white text-[#151619]"
+                      : "border-transparent text-[#5A5E65] hover:text-[#151619]",
                   )}
                 >
                   Flat
