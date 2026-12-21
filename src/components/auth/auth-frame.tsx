@@ -1,8 +1,50 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { PUBLIC_SITE_URL } from "@/lib/urls";
-export function AuthFrame({ title, description, children }: { title: string; description: string; children: ReactNode }) {
-  return <main className="grid min-h-screen bg-white lg:grid-cols-2"><section className="flex flex-col px-6 py-8 sm:px-12"><Link href={PUBLIC_SITE_URL} className="text-2xl font-semibold tracking-tight">Kompi.</Link><div className="mx-auto my-auto w-full max-w-md py-12"><h1 className="text-4xl font-medium tracking-tight">{title}</h1><p className="mt-3 text-base leading-relaxed text-neutral-600">{description}</p><div className="mt-8">{children}</div><p className="mt-7 text-sm leading-relaxed text-neutral-500">By continuing, you agree to our <a className="underline" href={`${PUBLIC_SITE_URL}/legal/terms`}>Terms</a> and <a className="underline" href={`${PUBLIC_SITE_URL}/legal/privacy`}>Privacy Policy</a>.</p></div></section><aside className="hidden flex-col justify-between bg-[var(--color-accent-pink-soft)] p-16 lg:flex"><span className="text-sm font-medium uppercase tracking-widest">Your next connection starts here</span><div><p className="max-w-lg text-6xl font-medium leading-[1.04] tracking-tight">A little link.<br/>A bigger world.</p><p className="mt-6 max-w-md text-lg leading-relaxed">Your Card, your QR codes, your links. One beautifully simple place to make the connection.</p></div><span className="text-base">Made for sharing.</span></aside></main>;
+import "@/components/cine/cine.css";
+import "./auth.css";
+
+const FILM = "/cinematic/film";
+
+/** Sign-in, sign-up and account pages in the cinematic Kompi look. */
+export function AuthFrame({ title, description, children, terms = true }: { title: string; description: string; children: ReactNode; terms?: boolean }) {
+  return (
+    <main className="ka">
+      <section className="ka-side">
+        <Link className="ka-brand" href={PUBLIC_SITE_URL} aria-label="Kompi home">
+          <img src="/customers-site/assets/mark.svg" width={42} height={46} alt="" />Kompi
+        </Link>
+        <div className="ka-form">
+          <h1>{title}</h1>
+          <p className="ka-lede">{description}</p>
+          <div className="ka-body">{children}</div>
+          {terms && (
+            <p className="ka-terms">
+              By continuing, you agree to our <a href={`${PUBLIC_SITE_URL}/legal/terms`}>Terms</a> and <a href={`${PUBLIC_SITE_URL}/legal/privacy`}>Privacy Policy</a>.
+            </p>
+          )}
+        </div>
+        <nav className="ka-foot" aria-label="Kompi">
+          <a href={PUBLIC_SITE_URL}>kompi.app</a>
+          <a href={`${PUBLIC_SITE_URL}/pricing`}>Pricing</a>
+          <a href={`${PUBLIC_SITE_URL}/support`}>Support</a>
+        </nav>
+      </section>
+      <aside className="ka-film" aria-hidden="true">
+        <video autoPlay muted loop playsInline preload="metadata" poster={`${FILM}/tall.webp`}>
+          <source src={`${FILM}/tall.webm`} type="video/webm" />
+          <source src={`${FILM}/tall.mp4`} type="video/mp4" />
+        </video>
+        <div className="ka-veil" />
+        <span className="ka-kicker">Your next connection starts here</span>
+        <div className="ka-film-copy">
+          <p className="ka-big">A little link.<br />A bigger <span>world.</span></p>
+          <p>Your Card, your QR codes, your links. One simple place to make the connection.</p>
+        </div>
+      </aside>
+    </main>
+  );
 }
-export const authInput = "mt-2 h-12 w-full rounded-xl border border-neutral-300 bg-white px-4 text-base outline-none focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10";
-export const authButton = "flex min-h-12 w-full items-center justify-center rounded-full bg-neutral-950 px-5 py-3 text-base font-medium text-white disabled:opacity-50";
+
+export const authInput = "ka-input";
+export const authButton = "ka-btn";
