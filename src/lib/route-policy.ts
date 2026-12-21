@@ -3,6 +3,7 @@ export function isPublicApi(path: string, method: string) {
   if (method === "GET" && path === "/api/cron/maintenance") return true;
   if (path.startsWith("/api/auth/") || path.startsWith("/api/chat/public/")) return true;
   if (["/api/stripe/webhook", "/api/stripe/connect-webhook", "/api/health", "/api/handles/check"].includes(path)) return true;
+  if (method === "POST" && path === "/api/unsubscribe") return true;
   // Store: buyers aren't signed in.
   if (method === "POST" && ["/api/store/checkout", "/api/store/track"].includes(path)) return true;
   if (method === "GET" && (path === "/api/store/slots" || path === "/api/store/discount" || /^\/api\/store\/(download|ics)\/[^/]+$/.test(path))) return true;

@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   UserRound,
   Users,
+  Megaphone,
   type LucideIcon,
 } from "lucide-react";
 
@@ -57,6 +58,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { href: "/contacts", label: "Contacts", icon: Users, keywords: "subscribers people email list sign-ups export" },
       { href: "/messages", label: "Messages", icon: Inbox, match: ["/dashboard/messages"], keywords: "inbox contact" },
+      { href: "/broadcasts", label: "Broadcasts", icon: Megaphone, keywords: "email newsletter send subscribers announce" },
     ],
   },
   {
