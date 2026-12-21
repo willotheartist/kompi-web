@@ -112,7 +112,7 @@ export default function KCardMessagesPage() {
               No messages yet
             </div>
             <div className="mt-1 text-[12px] text-black/55">
-              When someone messages you from your K-Card, it’ll show up here.
+              When someone messages you from your Kompi Card, it’ll show up here.
             </div>
           </div>
         )}

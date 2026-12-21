@@ -59,7 +59,7 @@ const CATEGORIES: Category[] = [
         icon: QrCode,
       },
       {
-        title: "K-Cards",
+        title: "Kompi Cards",
         desc: "A premium alternative to link-in-bio.",
         href: "/k-cards",
         icon: LayoutGrid,

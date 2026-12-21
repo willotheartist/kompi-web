@@ -109,10 +109,10 @@ export function SolutionsToolsStrip({ className }: SolutionsToolsStripProps) {
   const tools: ToolConfig[] = [
     {
       imageSrc: "/kcard-dashboard-card.png",
-      imageAlt: "K-Card example",
+      imageAlt: "Kompi Card example",
       headingLines: ["Your", "digital", "card,", "optimized."],
       body:
-        "Customize your K-Card, track performance, and make every interaction count.",
+        "Customize your Kompi Card, track performance, and make every interaction count.",
       href: "/k-cards",
     },
     {

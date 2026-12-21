@@ -73,6 +73,7 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import "./kc-editor.css";
+import { SOCIAL_ICON_MAP, SOCIAL_NAMES, socialPlaceholder } from "./social-networks";
 
 import type React from "react";
 
@@ -167,21 +168,8 @@ const INITIAL_LINKS: KCardLink[] = [
   { id: "2", title: "Book a call", url: "https://cal.com", enabled: true },
 ];
 
-const SOCIAL_ICON_MAP: Record<
-  string,
-  React.ComponentType<React.SVGProps<SVGSVGElement>>
-> = {
-  Instagram,
-  YouTube: Youtube,
-  TikTok: Music2,
-  Twitter: Facebook, // placeholder
-  LinkedIn: Linkedin,
-  WhatsApp: MessageCircle,
-  Email: Mail,
-  Website: Globe2,
-};
 
-const _SOCIAL_OPTIONS = Object.keys(SOCIAL_ICON_MAP);
+
 
 function slugFromTitle(raw: string): string {
   if (!raw) return "";
@@ -382,7 +370,7 @@ export default function KCardsPage({ initialData, baseUrl, cardId }: KCardsPageP
 
 
   // header
-  const [profileLayout, _setProfileLayout] = useState<"classic" | "hero">(
+  const [profileLayout, setProfileLayout] = useState<"classic" | "hero">(
     initialData?.profileLayout === "hero" ? "hero" : "classic",
   );
   const [title, setTitle] = useState(initialData?.title ?? "@yourname");
@@ -390,7 +378,7 @@ export default function KCardsPage({ initialData, baseUrl, cardId }: KCardsPageP
     initialData?.subtitle ?? "Designer · Creator · Founder",
   );
 
-  // header sizing (applies to the live K-Card)
+  // header sizing (applies to the live Kompi Card)
   const [avatarSize, setAvatarSize] = useState<
     "small" | "medium" | "large"
   >(initialData?.avatarSize ?? "medium");
@@ -402,7 +390,7 @@ export default function KCardsPage({ initialData, baseUrl, cardId }: KCardsPageP
     initialData?.avatarShadow ?? "shadow",
   );
 
-  // profile image – persisted as data URL in K-Card JSON
+  // profile image – persisted as data URL in Kompi Card JSON
   const [avatarDataUrl, setAvatarDataUrl] = useState<string | null>(
     initialData?.avatarDataUrl ?? null,
   );
@@ -569,7 +557,7 @@ export default function KCardsPage({ initialData, baseUrl, cardId }: KCardsPageP
 
   async function saveShareSettings() {
     if (!shareSlug.trim()) {
-      toast.error("Add a public slug for your K-Card");
+      toast.error("Add a public slug for your Kompi Card");
       return;
     }
 
@@ -614,7 +602,7 @@ export default function KCardsPage({ initialData, baseUrl, cardId }: KCardsPageP
 
     try {
       await navigator.clipboard.writeText(urlToCopy);
-      toast.success("K-Card link copied to clipboard");
+      toast.success("Kompi Card link copied to clipboard");
     } catch {
       toast.error("Could not copy link");
     }
@@ -788,7 +776,7 @@ const showVerified = isPro && theme.verified !== false;
         setSaveStatus("saved");
         setLastSavedAt(new Date().toLocaleTimeString());
       } catch (err) {
-        console.error("Failed to autosave K-Card", err);
+        console.error("Failed to autosave Kompi Card", err);
         setSaveStatus("error");
         toast.error(err instanceof Error ? err.message : "Could not save your Card.");
       }
@@ -824,10 +812,11 @@ const showVerified = isPro && theme.verified !== false;
 
   // ---- Undo / redo for design changes ----
   const designSnapshot = useMemo(
-    () => ({ title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts }),
-    [title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts],
+    () => ({ title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout }),
+    [title, subtitle, theme, links, socials, socialUrls, avatarDataUrl, avatarSize, headerTextSize, avatarShadow, contact, contactDetails, cardProducts, profileLayout],
   );
   const applyDesign = useCallback((d: typeof designSnapshot) => {
+    setProfileLayout(d.profileLayout);
     setTitle(d.title);
     setSubtitle(d.subtitle);
     setTheme(d.theme);
@@ -1118,6 +1107,8 @@ const showVerified = isPro && theme.verified !== false;
                     setHeaderTextSize={setHeaderTextSize}
                     avatarShadow={avatarShadow}
                     setAvatarShadow={setAvatarShadow}
+                    profileLayout={profileLayout}
+                    setProfileLayout={setProfileLayout}
                   />
                 </CardContent>
               </Card>
@@ -1169,7 +1160,7 @@ const showVerified = isPro && theme.verified !== false;
                     Text
                   </CardTitle>
                   <CardDescription className="text-[13px] text-[#80858C]">
-                    Typography and text colors for your K-Card.
+                    Typography and text colors for your Kompi Card.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -1391,7 +1382,7 @@ const showVerified = isPro && theme.verified !== false;
                     >
                       No links yet. Click{" "}
                       <span className="font-medium">Add</span>{" "}
-                      to start building your K-Card.
+                      to start building your Kompi Card.
                     </div>
                   )}
                 
@@ -1467,7 +1458,7 @@ const showVerified = isPro && theme.verified !== false;
 
                 <div className="mb-4 text-center">
                   <p className="text-[15px] font-semibold tracking-tight text-[#050505]">
-                    Add to your K-Card
+                    Add to your Kompi Card
                   </p>
                   <p className="mt-1 text-[12px] text-black/55">
                     Choose what you want to add.
@@ -1595,6 +1586,8 @@ type HeaderSectionProps = {
   setHeaderTextSize: (v: "small" | "medium" | "large") => void;
   avatarShadow: "shadow" | "flat";
   setAvatarShadow: (v: "shadow" | "flat") => void;
+  profileLayout: "classic" | "hero";
+  setProfileLayout: (v: "classic" | "hero") => void;
 };
 
 function HeaderSection({
@@ -1616,6 +1609,8 @@ function HeaderSection({
   setHeaderTextSize,
   avatarShadow,
   setAvatarShadow,
+  profileLayout,
+  setProfileLayout,
 }: HeaderSectionProps) {
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [isSocialDialogOpen, setIsSocialDialogOpen] = useState(false);
@@ -1647,9 +1642,7 @@ function HeaderSection({
         ? "h-14 w-14"
         : "h-18 w-18";
 
-  const filteredSocialOptions = (
-    Object.keys(socialIconMap) as string[]
-  ).filter(
+  const filteredSocialOptions = SOCIAL_NAMES.filter(
     (name) =>
       !socialSearch.trim() ||
       name
@@ -1718,7 +1711,28 @@ function HeaderSection({
           </div>
 
           {/* Layout + sizes */}
-          <div className="grid gap-6 pt-2 md:grid-cols-3">
+          <div className="grid gap-6 pt-2 sm:grid-cols-2 md:grid-cols-4">
+            {/* Profile layout */}
+            <div className="space-y-2">
+              <p className="text-[11px] text-[var(--color-subtle)]">Layout</p>
+              <div className="inline-flex rounded-full bg-[#EDEEF0] p-1 text-[13px] font-medium">
+                {(["classic", "hero"] as const).map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    onClick={() => setProfileLayout(v)}
+                    title={v === "hero" ? "Your photo fills the top of the Card" : "Round photo above your name"}
+                    className={cn(
+                      "flex-1 rounded-full border px-3.5 py-1.5 capitalize transition-colors",
+                      profileLayout === v ? "border-[#DCDEE2] bg-white text-[#151619]" : "border-transparent text-[#5A5E65] hover:text-[#151619]",
+                    )}
+                  >
+                    {v}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Avatar style */}
             <div className="space-y-2">
               <p className="text-[11px] text-[var(--color-subtle)]">
@@ -2098,7 +2112,7 @@ function HeaderSection({
             </DialogTitle>
             <DialogDescription className="text-xs">
               Choose which social platforms appear on your
-              K-Card.
+              Kompi Card.
             </DialogDescription>
           </DialogHeader>
 
@@ -2164,34 +2178,16 @@ function HeaderSection({
                   className="text-[11px] font-medium"
                   style={{ color: "var(--color-text)" }}
                 >
-                  {editingPlatform === "YouTube"
-                    ? "Enter your YouTube channel link"
-                    : editingPlatform === "Instagram"
-                    ? "Enter your Instagram profile link"
-                    : editingPlatform === "TikTok"
-                    ? "Enter your TikTok profile link"
-                    : editingPlatform === "Email"
-                    ? "Enter your email link (mailto:you@example.com)"
-                    : `Enter your ${editingPlatform} link`}
+                  {editingPlatform === "Email"
+                    ? "Your email address"
+                    : editingPlatform === "Phone"
+                    ? "Your phone number"
+                    : `Your ${editingPlatform === "Twitter" ? "X" : editingPlatform} link`}
                 </p>
                 <Input
                   value={socialUrls[editingPlatform] ?? ""}
                   onChange={(e) => setSocialUrl(editingPlatform, e.target.value)}
-                  placeholder={
-                    editingPlatform === "YouTube"
-                      ? "https://youtube.com/@yourchannel"
-                      : editingPlatform === "Instagram"
-                      ? "https://instagram.com/yourusername"
-                      : editingPlatform === "TikTok"
-                      ? "https://www.tiktok.com/@yourusername"
-                      : editingPlatform === "LinkedIn"
-                      ? "https://www.linkedin.com/in/yourprofile"
-                      : editingPlatform === "WhatsApp"
-                      ? "https://wa.me/1234567890"
-                      : editingPlatform === "Email"
-                      ? "mailto:you@example.com"
-                      : "https://your-link.com"
-                  }
+                  placeholder={socialPlaceholder(editingPlatform)}
                   className="h-9 rounded-2xl text-xs"
                   style={{
                     backgroundColor: "var(--color-bg)",

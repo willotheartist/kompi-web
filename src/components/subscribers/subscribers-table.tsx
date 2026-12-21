@@ -82,7 +82,7 @@ export function SubscribersTable() {
             Subscribers
           </h1>
           <p className="text-sm text-[color:var(--color-subtle)]">
-            People who&apos;ve joined your lists from menus, K-Cards and bio
+            People who&apos;ve joined your lists from menus, Kompi Cards and bio
             pages.
           </p>
           <p className="text-xs text-[color:var(--color-subtle)]">

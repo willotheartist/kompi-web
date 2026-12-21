@@ -75,7 +75,7 @@ export async function GET(_req: NextRequest, ctx: RouteContext) {
 
 /**
  * POST /api/contact-forms/:id/submissions
- * Public submission endpoint – used by K-Cards, menus, bio pages, etc.
+ * Public submission endpoint – used by Kompi Cards, menus, bio pages, etc.
  *
  * Body:
  * {

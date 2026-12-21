@@ -6,10 +6,10 @@ export function KCardsPaywall() {
   return (
     <div className="flex min-h-[360px] flex-col items-center justify-center gap-4 px-4 text-center">
       <h1 className="text-2xl font-semibold tracking-tight">
-        Unlock Kompi K-Cards
+        Unlock Kompi Cards
       </h1>
       <p className="max-w-md text-sm text-muted-foreground">
-        K-Cards are available on the Creator plan. Upgrade to design a fully
+        Kompi Cards are available on the Creator plan. Upgrade to design a fully
         branded digital card, share it everywhere, and track what actually
         gets clicked.
       </p>

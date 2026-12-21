@@ -38,7 +38,7 @@ const SLIDES: Slide[] = [
     bg: "#0F766E",
   },
   {
-    title: "K-Cards",
+    title: "Kompi Cards",
     description:
       "A digital card for your name, links, and CTA. Share instantly, look professional, and make it easy for people to act.",
     imageSrc: "/solutions/solutions23.png",

@@ -49,7 +49,7 @@ export default function Head() {
         name: "What can I do with Kompi Codes™?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Kompi Codes™ are branded QR-style codes that connect directly to Kompi links, menus and K-Cards, giving you trackable offline and on-screen experiences.",
+          text: "Kompi Codes™ are branded QR-style codes that connect directly to Kompi links, menus and Kompi Cards, giving you trackable offline and on-screen experiences.",
         },
       },
       {

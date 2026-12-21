@@ -66,7 +66,7 @@ export default function TestimonialsSection() {
             />
             <TestimonialCard
               badge="Brands"
-              quote="“QRs, short links and K-Cards all point to the same place.”"
+              quote="“QRs, short links and Kompi Cards all point to the same place.”"
               meta="DTC growth team"
               tone="yellow"
             />

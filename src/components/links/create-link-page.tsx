@@ -283,7 +283,7 @@ export function CreateLinkPage({ workspaceId, usage, shortBase }: CreateLinkPage
   }
 
   const finalPreview = utmEnabled ? buildUtmUrl(targetUrl) : null;
-  const chips = [withKompiCode && "Kompi Code", addToBio && "On your K-Card", utmEnabled && "UTM tracking"].filter(Boolean) as string[];
+  const chips = [withKompiCode && "Kompi Code", addToBio && "On your Kompi Card", utmEnabled && "UTM tracking"].filter(Boolean) as string[];
 
   async function copyCreated() {
     if (!created) return;
@@ -342,7 +342,7 @@ export function CreateLinkPage({ workspaceId, usage, shortBase }: CreateLinkPage
           </Section>
 
           <Section index={1}>
-            <SectionHead icon={QrCode} title="Sharing options" text="Generate a Kompi Code or attach this link to a K-Card." />
+            <SectionHead icon={QrCode} title="Sharing options" text="Generate a Kompi Code or attach this link to a Kompi Card." />
             <div className="space-y-3">
               <div className={cn("rounded-2xl border px-4 py-4 transition-colors", withKompiCode ? "border-[#151619] bg-white" : "border-(--color-border) bg-[#FAFAFB] hover:border-[#CDD1D7]")}>
                 <button type="button" onClick={() => setWithKompiCode((v) => !v)} aria-pressed={withKompiCode} className="flex w-full items-center justify-between gap-4 text-left">
@@ -400,8 +400,8 @@ export function CreateLinkPage({ workspaceId, usage, shortBase }: CreateLinkPage
                 className={cn("flex w-full items-center justify-between gap-4 rounded-2xl border px-4 py-4 text-left transition-colors", addToBio ? "border-[#151619] bg-white" : "border-(--color-border) bg-[#FAFAFB] hover:border-[#CDD1D7]")}
               >
                 <div className="space-y-1">
-                  <p className="text-sm font-medium text-(--color-text)">Add to a K-Card</p>
-                  <p className="text-sm text-(--color-subtle)">Attach this link to your K-Card so it&apos;s ready to share with one tap.</p>
+                  <p className="text-sm font-medium text-(--color-text)">Add to a Kompi Card</p>
+                  <p className="text-sm text-(--color-subtle)">Attach this link to your Kompi Card so it&apos;s ready to share with one tap.</p>
                 </div>
                 <Switch on={addToBio} />
               </button>

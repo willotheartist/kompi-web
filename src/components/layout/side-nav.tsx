@@ -26,7 +26,7 @@ type NavItem = {
 const myKompiItems: NavItem[] = [
   { label: "Overview", href: "/", icon: LayoutDashboard },
   { label: "Links", href: "/links", icon: Link2 },
-  { label: "K-Cards", href: "/k-cards", icon: LayoutGrid },
+  { label: "Kompi Cards", href: "/k-cards", icon: LayoutGrid },
   { label: "Kompi Codes™ (KR)", href: "/kr-codes", icon: QrCode },
   { label: "Bio Pages", href: "/bio-pages", icon: LayoutTemplate },
 ];

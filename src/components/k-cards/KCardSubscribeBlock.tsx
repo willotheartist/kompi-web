@@ -19,7 +19,7 @@ type KCardSubscribeBlockProps = {
   listName?: string;
 
   /**
-   * Used for attribution when this appears on a public K-Card.
+   * Used for attribution when this appears on a public Kompi Card.
    * e.g. sourceSlug = k-card slug, sourceType = "kcard"
    */
   sourceSlug?: string;
@@ -38,9 +38,9 @@ type KCardSubscribeBlockProps = {
 };
 
 /**
- * Drop-in subscribe block for K-Cards.
+ * Drop-in subscribe block for Kompi Cards.
  *
- * Example usage (in your public K-Card page):
+ * Example usage (in your public Kompi Card page):
  *
  *   <KCardSubscribeBlock
  *     workspaceSlug={workspace.slug}

@@ -29,22 +29,11 @@ import { SkinBackdrop, SkinBioSuffix, SkinFooter, SkinHeader, skinButton, skinSi
 import type { KCardSkin } from "./kcard-theme-presets";
 import type { KCardSticker } from "./kcard-stickers";
 import { StickerLayer } from "./StickerLayer";
+import { SOCIAL_ICON_MAP, socialHref } from "./social-networks";
 import { cardProductPrice, type CardProduct } from "./CardProductsPanel";
 import { ProductThumb } from "@/components/store/store-ui";
 
-const SOCIAL_ICON_MAP: Record<
-  string,
-  React.ComponentType<React.SVGProps<SVGSVGElement>>
-> = {
-  Instagram,
-  YouTube: Youtube,
-  TikTok: Music2,
-  Twitter: Facebook, // placeholder
-  LinkedIn: Linkedin,
-  WhatsApp: MessageCircle,
-  Email: Mail,
-  Website: Globe2,
-};
+
 
 /** Linktree-style corner buttons: Kompi badge (free plans) and Share. */
 function CardTopBar({ showKompiBadge, shareUrl, title }: { showKompiBadge?: boolean; shareUrl?: string; title: string }) {
@@ -156,7 +145,7 @@ type KCardPreviewProps = {
   shareUrl?: string;
   /** Extra content at the bottom of the Card (e.g. Save contact). */
   footer?: React.ReactNode;
-  /** slug of the public K-Card, used for analytics */
+  /** slug of the public Kompi Card, used for analytics */
   slug?: string;
   className?: string;
 };
@@ -326,6 +315,11 @@ export function KCardPreview({
               headerMarginTop
             )}
           >
+            {_profileLayout === "hero" && avatarPreview ? (
+              <div className={cn("w-full overflow-hidden", fullSize ? "-mx-0 aspect-[4/3] rounded-[28px]" : "aspect-[4/3] rounded-[20px]")}>
+                <img src={avatarPreview} alt="Profile" className="h-full w-full object-cover" />
+              </div>
+            ) : (
             <div
               className={cn(
                 "overflow-hidden",
@@ -350,6 +344,7 @@ export function KCardPreview({
                 </div>
               )}
             </div>
+            )}
             {/* Name and bio sit close together as one unit, clear of the avatar. */}
             <div className="flex flex-col items-center gap-1">
               <div className="flex max-w-full items-center justify-center gap-1.5">
@@ -379,7 +374,7 @@ export function KCardPreview({
             {socials.map((s) => {
               const Icon = SOCIAL_ICON_MAP[s];
               if (!Icon) return null;
-              const href = safePublicHref(socialUrls[s]);
+              const href = safePublicHref(socialHref(s, socialUrls[s]));
               return (
                 <a
                   key={s}

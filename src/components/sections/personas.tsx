@@ -110,7 +110,7 @@ export default function PersonasSection() {
               imageAlt="Studios & agencies"
               title="Studios & agencies"
               blurb="Client workspaces with links, bios and QR codes."
-              tag="Popular with K-Cards"
+              tag="Popular with Kompi Cards"
             />
             <PersonaCard
               imageSrc="/kompi-platform.png"

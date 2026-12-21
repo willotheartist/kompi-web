@@ -7,7 +7,7 @@ export default function KPromo() {
     {
       id: "c1",
       title: "Tap-to-share, instantly.",
-      subtitle: "K-Cards make real-world moments clickable.",
+      subtitle: "Kompi Cards make real-world moments clickable.",
       img: "/rosadjkompi.png",
       color: "#F6F3E7",
       text: "#0A0A0A",
@@ -95,7 +95,7 @@ export default function KPromo() {
             <div className="w-full h-[70%] overflow-hidden">
               <img
                 src={card.img}
-                alt="Kompi K-Card"
+                alt="Kompi Card"
                 className="w-full h-full object-cover"
               />
             </div>

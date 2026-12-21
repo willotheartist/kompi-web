@@ -88,7 +88,7 @@ export default function KSuite2() {
             Kompi Suite wraps those small jobs into a set of dependable utilities: strong
             password generation, random numbers for giveaways, readable JSON when
             an integration misbehaves, and fresh username ideas when you are launching
-            something new. They sit alongside your links, QR menus and K-Cards, so the
+            something new. They sit alongside your links, QR menus and Kompi Cards, so the
             boring but essential tasks live in the same space as the creative ones.
           </motion.p>
 

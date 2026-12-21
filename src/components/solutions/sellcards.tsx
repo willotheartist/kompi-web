@@ -35,7 +35,7 @@ export default function SellCards() {
               <div className="mb-6 rounded-[28px] bg-[#D9FF57] px-6 pt-6 pb-4">
                 <Image
                   src="/cards48.png"
-                  alt="Kompi links and K-Card preview"
+                  alt="Kompi links and Kompi Card preview"
                   width={520}
                   height={260}
                   className="h-auto w-full rounded-[24px]"

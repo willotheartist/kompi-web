@@ -26,10 +26,10 @@ const PERKS: PerkCard[] = [
   },
   {
     id: "qr-magic",
-    label: "K-Cards & QR",
+    label: "Cards & QR",
     title: "Physical touchpoints that",
     accent: "actually convert.",
-    body: "Pair K-Cards and QR posters with smart links so every tap and scan is tracked.",
+    body: "Pair Kompi Cards and QR posters with smart links so every tap and scan is tracked.",
     imageSrc: "/kompitwo.png",
     imageAlt: "Kompi promo artwork",
   },

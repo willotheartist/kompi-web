@@ -121,7 +121,7 @@ export function ContactFormsTable() {
               Contact forms
             </h1>
             <p className="text-sm text-[color:var(--color-subtle)]">
-              Collect enquiries from menus, K-Cards, and landing pages – then
+              Collect enquiries from menus, Kompi Cards, and landing pages – then
               review them here.
             </p>
           </div>

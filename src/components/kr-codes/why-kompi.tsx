@@ -115,7 +115,7 @@ export function WhyKompi() {
           <InfoCard
             icon={LayoutGrid}
             title="Menus, cards & landing pages"
-            body="Build QR menus, K-Cards and lightweight pages that give people context instead of just dropping them on a raw URL."
+            body="Build QR menus, Kompi Cards and lightweight pages that give people context instead of just dropping them on a raw URL."
           />
           <InfoCard
             icon={BarChart3}

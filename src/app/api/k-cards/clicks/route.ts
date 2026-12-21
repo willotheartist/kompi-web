@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
 
     if (!kcard) {
       return NextResponse.json(
-        { error: "K-Card not found" },
+        { error: "Kompi Card not found" },
         { status: 404 }
       );
     }
@@ -79,7 +79,7 @@ export async function GET(req: NextRequest) {
 
     if (!kcard) {
       return NextResponse.json(
-        { error: "K-Card not found" },
+        { error: "Kompi Card not found" },
         { status: 404 }
       );
     }

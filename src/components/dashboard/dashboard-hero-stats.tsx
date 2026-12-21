@@ -39,7 +39,7 @@ export function DashboardHeroStats({ stats }: DashboardHeroStatsProps) {
     { label: "Views", value: formatNumber(totalClicks), delta: "+0%", Icon: Eye },
     { label: "Links created", value: formatNumber(activeLinks), delta: "+0%", Icon: Link2 },
     { label: "QR Scans", value: formatNumber(0), delta: "+0%", Icon: QrCode },
-    { label: "K-Card Taps", value: formatNumber(0), delta: "+0%", Icon: IdCard },
+    { label: "Card taps", value: formatNumber(0), delta: "+0%", Icon: IdCard },
     { label: "Messages", value: formatNumber(0), delta: "+0%", Icon: MessageSquare },
     { label: "Leads", value: formatNumber(0), delta: "+0%", Icon: UserPlus },
   ];
