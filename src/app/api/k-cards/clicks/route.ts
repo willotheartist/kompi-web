@@ -4,17 +4,21 @@ import { requireUser } from "@/lib/auth";
 import { rateLimit, requestIp } from "@/lib/rate-limit";
 import { apiError } from "@/lib/api-errors";
 import { prisma } from "@/lib/prisma";
+import { visitContext } from "@/lib/card-tracking";
 
 // POST  /api/k-cards/clicks
 // Body: { slug: string; linkId: string; url: string }
 export async function POST(req: NextRequest) {
   try {
     await rateLimit("card-click", requestIp(req), 120, 3600);
-    const { slug, linkId, url } = (await req.json()) as {
+    const body = (await req.json()) as {
       slug?: string;
       linkId?: string;
       url?: string;
+      ref?: string;
+      utm?: string;
     };
+    const { slug, linkId, url } = body;
 
     if (!slug || !linkId || !url) {
       return NextResponse.json(
@@ -25,7 +29,7 @@ export async function POST(req: NextRequest) {
 
     const kcard = await prisma.kCard.findFirst({
       where: { slug, isPublic: true, user: { bannedAt: null } },
-      select: { id: true, data: true },
+      select: { id: true, data: true, workspaceId: true },
     });
 
     if (!kcard) {
@@ -49,6 +53,11 @@ export async function POST(req: NextRequest) {
         userAgent,
       },
     });
+
+    // Source, country and device for Card insights.
+    if (kcard.workspaceId) {
+      await prisma.engagementEvent.create({ data: { workspaceId: kcard.workspaceId, type: "card_click", value: kcard.id, context: { linkId, ...visitContext(req, body, kcard.id) } } });
+    }
 
     // best-effort – nothing for client to do
     return NextResponse.json({ ok: true });

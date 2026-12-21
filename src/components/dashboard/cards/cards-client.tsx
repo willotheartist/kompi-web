@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Eye, IdCard, Inbox, Loader2, Pencil, Plus } from "lucide-react";
+import { ArrowUpRight, BarChart3, Eye, IdCard, Inbox, Loader2, Pencil, Plus } from "lucide-react";
 import { DeleteCardButton } from "@/components/k-cards/delete-card-button";
 import { useCreate } from "../shell/create-actions";
 import { EASE, EmptyState, Meter, PageHeader, Rise, Stagger, buttonStyles } from "../ui";
@@ -145,10 +145,10 @@ function CardTile({ card, canvas }: { card: CardItem; canvas: (typeof CANVASES)[
         </div>
 
         <div className="mt-4 flex items-center gap-4 text-[13px] text-[#5A5E65]">
-          <span className="flex items-center gap-1.5" title="Views in the last 30 days">
+          <Link href={`/dashboard/cards/${card.id}/insights`} className="flex items-center gap-1.5 hover:text-[#151619]" title="Views in the last 30 days. Open insights">
             <Eye size={15} className="text-[#A2A6AC]" />
             <span className="font-medium tabular-nums text-[#151619]">{card.views.toLocaleString()}</span> views
-          </span>
+          </Link>
           <Link href="/messages" className="flex items-center gap-1.5 hover:text-[#151619]" title="Messages received">
             <Inbox size={15} className="text-[#A2A6AC]" />
             <span className="font-medium tabular-nums text-[#151619]">{card.messages.toLocaleString()}</span> messages
@@ -159,6 +159,9 @@ function CardTile({ card, canvas }: { card: CardItem; canvas: (typeof CANVASES)[
         <div className="mt-5 flex items-center gap-1.5 border-t border-[#EDEEF0] pt-4">
           <Link href={`/k-cards?cardId=${card.id}`} className={`${buttonStyles.primary} min-h-10 flex-1`}>
             <Pencil size={15} /> Edit Card
+          </Link>
+          <Link href={`/dashboard/cards/${card.id}/insights`} className={`${buttonStyles.secondary} min-h-10 px-3`} title="Views, clicks and where visitors came from">
+            <BarChart3 size={16} /> Insights
           </Link>
           {card.publicUrl && (
             <a href={card.publicUrl} target="_blank" rel="noreferrer" className={`${buttonStyles.secondary} min-h-10 px-3`} title="Open public Card">

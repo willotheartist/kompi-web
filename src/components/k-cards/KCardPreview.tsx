@@ -18,6 +18,7 @@ import type { KCardSticker } from "./kcard-stickers";
 import { StickerLayer } from "./StickerLayer";
 import { SOCIAL_ICON_MAP, socialHref } from "./social-networks";
 import { blockKind, type CardBlock } from "@/lib/card-blocks";
+import { visitSource } from "./card-view-tracker";
 import { BlockEmbed, BlockFaq, BlockHeader, BlockMap, BlockThumb, LockPrompt, spotlightClass } from "./card-blocks";
 import { cardProductPrice, type CardProduct } from "./CardProductsPanel";
 import { ProductThumb } from "@/components/store/store-ui";
@@ -240,7 +241,7 @@ export function KCardPreview({
   function trackKCardLinkClick(linkId: string, url: string) {
     if (!slug || !url) return;
 
-    const payload = JSON.stringify({ slug, linkId, url });
+    const payload = JSON.stringify({ slug, linkId, url, ...visitSource() });
 
     try {
       if (typeof navigator !== "undefined" && navigator.sendBeacon) {

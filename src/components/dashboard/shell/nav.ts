@@ -88,6 +88,7 @@ export function titleFor(path: string): { title: string; parent?: { label: strin
   if (path === "/links/new") return { title: "New short link", parent: { label: "Short Links", href: "/links" } };
   if (/^\/links\/[^/]+\/edit/.test(path)) return { title: "Edit link", parent: { label: "Short Links", href: "/links" } };
   if (/^\/links\/[^/]+/.test(path)) return { title: "Link details", parent: { label: "Short Links", href: "/links" } };
+  if (/^\/dashboard\/cards\/[^/]+\/insights/.test(path)) return { title: "Insights", parent: { label: "Kompi Cards", href: "/dashboard/cards" } };
   if (path.startsWith("/k-cards")) return { title: "Card editor", parent: { label: "Kompi Cards", href: "/dashboard/cards" } };
   const item = ALL_NAV.find((i) => isActive(i, path));
   return { title: item?.label ?? "Your workspace" };

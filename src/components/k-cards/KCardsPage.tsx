@@ -71,6 +71,7 @@ import {
   Undo2,
   X,
   Archive,
+  BarChart3,
   ChevronDown,
   Heading,
   HelpCircle,
@@ -1056,6 +1057,9 @@ const showVerified = isPro && theme.verified !== false;
               </span>
               Public
             </button>
+            <a href={`/dashboard/cards/${cardId}/insights`} className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-[#E3E5E7] bg-white px-3 text-[14px] font-medium text-[#151619] transition-colors hover:border-[#CDD1D7] hover:bg-[#F7F8F9]" title="Views, clicks and where visitors came from">
+              <BarChart3 className="h-3.5 w-3.5" /> Insights
+            </a>
             {publicUrl && (
               <a href={publicUrl} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-[#E3E5E7] bg-white px-3 text-[14px] font-medium text-[#151619] transition-colors hover:border-[#CDD1D7] hover:bg-[#F7F8F9]">
                 View <ExternalLink className="h-3.5 w-3.5" />
