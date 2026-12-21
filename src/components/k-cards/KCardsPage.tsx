@@ -7,6 +7,8 @@ import {
   useState,
   useEffect,
   useRef,
+  useLayoutEffect,
+  useImperativeHandle,
   ChangeEvent,
 } from "react";
 
@@ -70,6 +72,7 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import "./kc-editor.css";
 
 import type React from "react";
 
@@ -226,6 +229,117 @@ export type KCardsInitialData = {
   products?: string[];
 };
 
+type EditorTabsApi = { select: (id: DesignSection) => void };
+
+/** Card editor tabs. Owns the active tab so a switch re-renders only this bar;
+ *  panels are shown by a data attribute on the editor root. */
+function EditorTabs({ apiRef, rootRef }: { apiRef: React.Ref<EditorTabsApi>; rootRef: React.RefObject<HTMLDivElement | null> }) {
+  const ids = Object.keys(SECTION_LABELS) as DesignSection[];
+  const [active, setActive] = useState<DesignSection>("header");
+  const tabsRef = useRef<HTMLDivElement | null>(null);
+  const inkRef = useRef<HTMLSpanElement | null>(null);
+  const [fade, setFade] = useState({ left: false, right: false });
+
+  function select(id: DesignSection) {
+    const root = rootRef.current;
+    if (root) {
+      root.dataset.tab = id;
+      // Bring the panel top back under the bar only if the page was scrolled past it.
+      const bar = tabsRef.current?.closest(".sticky") as HTMLElement | null;
+      const body = root.querySelector<HTMLElement>("[data-editor-body]");
+      if (bar && body) {
+        const delta = body.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+        if (delta < 0) window.scrollTo({ top: window.scrollY + delta, behavior: "instant" as ScrollBehavior });
+      }
+    }
+    setActive(id);
+  }
+  useImperativeHandle(apiRef, () => ({ select }));
+
+  // Slide the indicator (direct style writes, no React state) and keep the tab in view.
+  useLayoutEffect(() => {
+    const nav = tabsRef.current, ink = inkRef.current;
+    if (!nav || !ink) return;
+    const measure = (scroll: boolean) => {
+      const btn = nav.querySelector<HTMLElement>(`[data-tab="${active}"]`);
+      if (!btn) return;
+      ink.style.transform = `translateX(${btn.offsetLeft}px)`;
+      ink.style.width = `${btn.offsetWidth}px`;
+      ink.style.opacity = "1";
+      const pad = 32;
+      if (scroll && (btn.offsetLeft < nav.scrollLeft + pad || btn.offsetLeft + btn.offsetWidth > nav.scrollLeft + nav.clientWidth - pad)) {
+        nav.scrollTo({ left: Math.max(0, btn.offsetLeft - pad) });
+      }
+    };
+    measure(true);
+    const ro = new ResizeObserver(() => measure(false));
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [active]);
+
+  useEffect(() => {
+    const nav = tabsRef.current;
+    if (!nav) return;
+    const update = () => {
+      const left = nav.scrollLeft > 2, right = nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 2;
+      setFade(f => (f.left === left && f.right === right ? f : { left, right }));
+    };
+    update();
+    nav.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(nav);
+    return () => { nav.removeEventListener("scroll", update); ro.disconnect(); };
+  }, []);
+
+  function onKey(e: React.KeyboardEvent<HTMLButtonElement>) {
+    const i = ids.indexOf(active);
+    const next = e.key === "ArrowRight" ? ids[(i + 1) % ids.length]
+      : e.key === "ArrowLeft" ? ids[(i - 1 + ids.length) % ids.length]
+      : e.key === "Home" ? ids[0]
+      : e.key === "End" ? ids[ids.length - 1] : null;
+    if (!next) return;
+    e.preventDefault();
+    select(next);
+    tabsRef.current?.querySelector<HTMLElement>(`[data-tab="${next}"]`)?.focus();
+  }
+
+  return (
+    <div
+      ref={tabsRef}
+      role="tablist"
+      aria-label="Card sections"
+      className="kc-tabs relative flex gap-1 overflow-x-auto px-3 sm:px-7"
+      data-fade-left={fade.left || undefined}
+      data-fade-right={fade.right || undefined}
+    >
+      {ids.map((id) => {
+        const on = active === id;
+        const Icon = SECTION_ICONS[id];
+        return (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            id={`kc-tab-${id}`}
+            data-tab={id}
+            aria-selected={on}
+            aria-controls={`kc-panel-${id}`}
+            tabIndex={on ? 0 : -1}
+            onPointerDown={(e) => { if (e.button === 0 && !on) select(id); }}
+            onClick={() => { if (!on) select(id); }}
+            onKeyDown={onKey}
+            className={cn("kc-tab relative flex h-11 shrink-0 items-center gap-2 px-3 text-[14px]", on ? "text-[#151619]" : "text-[#80858C] hover:text-[#151619]")}
+          >
+            {Icon && <Icon className="h-4 w-4" />}
+            <span>{SECTION_LABELS[id]}</span>
+          </button>
+        );
+      })}
+      <span ref={inkRef} aria-hidden="true" className="kc-tab-ink" />
+    </div>
+  );
+}
+
 type KCardsPageProps = {
   cardId: string;
   initialData?: KCardsInitialData | null;
@@ -247,8 +361,9 @@ export default function KCardsPage({ initialData, baseUrl, cardId }: KCardsPageP
     };
   }, []);
   // which section is currently "active" for the left nav
-  const [activeSection, setActiveSection] =
-    useState<DesignSection>("header");
+  // The tab bar owns the active tab, so switching never re-renders the editor.
+  const tabsApi = useRef<EditorTabsApi | null>(null);
+  const editorRootRef = useRef<HTMLDivElement | null>(null);
 
 
   const [addOpen, setAddOpen] = useState(false);
@@ -263,21 +378,6 @@ export default function KCardsPage({ initialData, baseUrl, cardId }: KCardsPageP
   const productsRef = useRef<HTMLElement | null>(null);
 
 
-  const sectionRefs = useMemo<
-    Record<DesignSection, React.RefObject<HTMLElement | null>>
-  >(
-    () => ({
-      header: headerRef,
-      theme: themeRef,
-      stickers: stickersRef,
-      text: textRef,
-      buttons: buttonsRef,
-      colors: colorsRef,
-      links: linksRef,
-      products: productsRef,
-    }),
-    [],
-  );
 
   // header
   const [profileLayout, _setProfileLayout] = useState<"classic" | "hero">(
@@ -716,55 +816,8 @@ const showVerified = isPro && theme.verified !== false;
     cardProducts,
   ]);
 
-  // IntersectionObserver for auto-highlight in the sections list
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // Track which section is most visible
-        let bestId: DesignSection | null = null;
-        let bestRatio = 0;
-
-        entries.forEach((entry) => {
-          const idAttr = entry.target.getAttribute("data-section-id");
-          const id = idAttr as DesignSection | null;
-          if (!id) return;
-
-          const ratio = entry.intersectionRatio;
-
-          if (ratio > bestRatio) {
-            bestRatio = ratio;
-            bestId = id;
-          }
-        });
-
-        // Only update when a section is meaningfully visible
-        if (bestId && bestRatio > 0) {
-          setActiveSection(bestId);
-        }
-      },
-      {
-        root: null,
-        // Ignore the area under the sticky shell + publish bar.
-        rootMargin: "-200px 0px -35% 0px",
-        threshold: [0, 0.2, 0.4, 0.6, 1],
-      },
-    );
-
-    (Object.keys(sectionRefs) as DesignSection[]).forEach((key) => {
-      const el = sectionRefs[key].current;
-      if (el) observer.observe(el);
-    });
-
-    return () => {
-      observer.disconnect();
-    };
-  }, [sectionRefs]);
-
-
   function scrollToSection(id: DesignSection) {
-    const el = sectionRefs[id].current;
-    if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    tabsApi.current?.select(id);
   }
 
   // ---- Undo / redo for design changes ----
@@ -900,6 +953,8 @@ const showVerified = isPro && theme.verified !== false;
 
   return (
     <div
+      ref={editorRootRef}
+      data-tab="header"
       className="kc-editor -mx-4 -mt-6 sm:-mx-8 sm:-mt-8"
       style={EDITOR_VARS}
     >
@@ -1000,38 +1055,17 @@ const showVerified = isPro && theme.verified !== false;
           </div>
         </section>
 
-        <nav aria-label="Card sections" className="flex gap-1 overflow-x-auto px-3 pb-2 sm:px-7">
-          {(Object.keys(SECTION_LABELS) as DesignSection[]).map((id) => {
-            const active = activeSection === id;
-            const Icon = SECTION_ICONS[id];
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => scrollToSection(id)}
-                aria-current={active ? "true" : undefined}
-                className={cn(
-                  "relative flex h-9 shrink-0 items-center gap-2 rounded-[9px] px-3 text-[14px] transition-colors",
-                  active ? "font-medium text-[#151619]" : "text-[#80858C] hover:text-[#151619]",
-                )}
-              >
-                {active && <motion.span layoutId="kc-section-pill" className="absolute inset-0 rounded-[9px] bg-[#F1F2F4]" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
-                {Icon && <Icon className="relative h-4 w-4" />}
-                <span className="relative">{SECTION_LABELS[id]}</span>
-              </button>
-            );
-          })}
-        </nav>
+        <EditorTabs apiRef={tabsApi} rootRef={editorRootRef} />
       </div>
 
-      <div className="grid gap-8 px-4 py-6 sm:px-8 sm:py-8 xl:grid-cols-[minmax(0,1fr)_400px]">
+      <div data-editor-body className="grid gap-8 px-4 py-6 sm:px-8 sm:py-8 xl:grid-cols-[minmax(0,1fr)_400px]">
           {/* Editor stack */}
           <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-6">
             {/* Header section */}
             <section
               ref={headerRef}
               data-section-id="header"
-              className="scroll-mt-[200px]"
+              id="kc-panel-header" role="tabpanel" aria-labelledby="kc-tab-header" data-panel="header" className="kc-panel"
             >
               <Card className="rounded-[16px] border border-[#E3E5E7] bg-white shadow-none">
                 <CardHeader className="pb-3">
@@ -1091,7 +1125,7 @@ const showVerified = isPro && theme.verified !== false;
             <section
               ref={themeRef}
               data-section-id="theme"
-              className="scroll-mt-[200px]"
+              id="kc-panel-theme" role="tabpanel" aria-labelledby="kc-tab-theme" data-panel="theme" className="kc-panel"
             >
               <Card className="rounded-[16px] border border-[#E3E5E7] bg-white shadow-none">
                 <CardHeader className="pb-3">
@@ -1109,7 +1143,7 @@ const showVerified = isPro && theme.verified !== false;
             </section>
 
             {/* Stickers */}
-            <section ref={stickersRef} data-section-id="stickers" className="scroll-mt-[200px]">
+            <section ref={stickersRef} data-section-id="stickers" id="kc-panel-stickers" role="tabpanel" aria-labelledby="kc-tab-stickers" data-panel="stickers" className="kc-panel">
               <Card className="rounded-[16px] border border-[#E3E5E7] bg-white shadow-none">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-[16px] font-medium tracking-[-0.02em] text-[#151619]">Stickers</CardTitle>
@@ -1125,7 +1159,7 @@ const showVerified = isPro && theme.verified !== false;
             <section
               ref={textRef}
               data-section-id="text"
-              className="scroll-mt-[200px]"
+              id="kc-panel-text" role="tabpanel" aria-labelledby="kc-tab-text" data-panel="text" className="kc-panel"
             >
               <Card className="rounded-[16px] border border-[#E3E5E7] bg-white shadow-none">
                 <CardHeader className="pb-3">
@@ -1163,7 +1197,7 @@ const showVerified = isPro && theme.verified !== false;
             <section
               ref={buttonsRef}
               data-section-id="buttons"
-              className="scroll-mt-[200px]"
+              id="kc-panel-buttons" role="tabpanel" aria-labelledby="kc-tab-buttons" data-panel="buttons" className="kc-panel"
             >
               <Card className="rounded-[16px] border border-[#E3E5E7] bg-white shadow-none">
                 <CardHeader className="pb-4">
@@ -1198,7 +1232,7 @@ const showVerified = isPro && theme.verified !== false;
             <section
               ref={colorsRef}
               data-section-id="colors"
-              className="scroll-mt-[200px]"
+              id="kc-panel-colors" role="tabpanel" aria-labelledby="kc-tab-colors" data-panel="colors" className="kc-panel"
             >
               <Card className="rounded-[16px] border border-[#E3E5E7] bg-white shadow-none">
                 <CardHeader className="pb-3">
@@ -1234,7 +1268,7 @@ const showVerified = isPro && theme.verified !== false;
             <section
               ref={linksRef}
               data-section-id="links"
-              className="scroll-mt-[200px]"
+              id="kc-panel-links" role="tabpanel" aria-labelledby="kc-tab-links" data-panel="links" className="kc-panel"
             >
               <Card className="rounded-[16px] border border-[#E3E5E7] bg-white shadow-none">
                 <CardHeader className="pb-3">
@@ -1368,7 +1402,7 @@ const showVerified = isPro && theme.verified !== false;
             </section>
 
             {/* Products from the store */}
-            <section ref={productsRef} data-section-id="products" className="scroll-mt-[200px]">
+            <section ref={productsRef} data-section-id="products" id="kc-panel-products" role="tabpanel" aria-labelledby="kc-tab-products" data-panel="products" className="kc-panel">
               <Card className="rounded-[16px] border border-[#E3E5E7] bg-white shadow-none">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-[16px] font-medium tracking-[-0.02em] text-[#151619]">Products</CardTitle>
@@ -1381,7 +1415,7 @@ const showVerified = isPro && theme.verified !== false;
             </section>
 
             {/* Contact card download */}
-            <section aria-label="Save contact details">
+            <section aria-label="Save contact details" data-panel="links" className="kc-panel">
               <Card className="rounded-[16px] border border-[#E3E5E7] bg-white shadow-none">
                 <CardHeader className="pb-3">
                   <CardTitle className="flex items-center gap-2 text-[16px] font-medium tracking-[-0.02em] text-[#151619]">
