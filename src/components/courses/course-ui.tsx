@@ -33,7 +33,7 @@ export function Modal({ open, onClose, title, children, className, bodyClassName
                   className={cn("pointer-events-auto flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-[20px] border border-[#E3E5E7] bg-white text-[#151619] outline-none sm:max-w-[500px] sm:rounded-[20px]", className)}
                 >
                   <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#EDEEF0] py-3 pl-5 pr-3">
-                    <Dialog.Title className="truncate text-[19px] font-medium tracking-[-0.035em]">{title}</Dialog.Title>
+                    <Dialog.Title className="truncate text-[17px] font-medium tracking-[-0.02em]">{title}</Dialog.Title>
                     <div className="flex items-center gap-1">
                       {header}
                       <Dialog.Close aria-label="Close" className={buttonStyles.icon}>
@@ -134,7 +134,11 @@ async function readCoverFile(file: File): Promise<string> {
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const ctx = canvas.getContext("2d")!;
+  // Transparent images would otherwise turn black as a JPEG.
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL("image/jpeg", 0.8);
 }
 
@@ -150,9 +154,10 @@ export function CoverPicker({ value, onChange, onError }: { value: string; onCha
       {onError && (
         <label className={cn(swatch, "grid cursor-pointer place-items-center border border-dashed border-[#C2C5CA] bg-white text-[#5A5E65] focus-within:outline-[#151619] hover:border-[#80858C] hover:text-[#151619]", !isPresetCover(value) ? "outline-[#151619]" : "outline-transparent")} title="Upload your own">
           {!isPresetCover(value) && <CourseCover cover={value} />}
-          <span className={cn("relative grid size-8 place-items-center rounded-full", !isPresetCover(value) && "bg-white")}>
+          <span className={cn("relative grid size-8 place-items-center rounded-full", isPresetCover(value) ? "sm:-translate-y-2" : "bg-white")}>
             <Upload size={16} />
           </span>
+          {isPresetCover(value) && <span className="absolute inset-x-0 bottom-[9%] hidden text-center text-[12px] font-medium sm:block">Upload</span>}
           <input
             type="file"
             accept="image/png,image/jpeg,image/webp"

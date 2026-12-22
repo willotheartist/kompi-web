@@ -98,7 +98,7 @@ function CourseTile({ c, onCopy, onDelete }: { c: Course; onCopy: () => void; on
       </Link>
       <div className="mt-3.5 flex items-start justify-between gap-3">
         <Link href={href} className="min-w-0" tabIndex={-1}>
-          <h3 className="truncate text-[20px] font-medium leading-tight tracking-[-0.035em]">{c.title}</h3>
+          <h3 className="truncate text-[16px] font-medium leading-snug tracking-[-0.02em]">{c.title}</h3>
           <p className="mt-1 text-[14px] text-[#696C72]">{[plural(c.lessons, "lesson"), c.price, c.students > 0 && plural(c.students, "student")].filter(Boolean).join(" · ")}</p>
         </Link>
         <MoreMenu
@@ -126,7 +126,7 @@ function TemplateTile({ t, onOpen }: { t: CourseTemplate; onOpen: () => void }) 
       </span>
       <span className="mt-3.5 flex items-center justify-between gap-3">
         <span className="min-w-0">
-          <span className="block truncate text-[20px] font-medium leading-tight tracking-[-0.035em]">{t.title}</span>
+          <span className="block truncate text-[16px] font-medium leading-snug tracking-[-0.02em]">{t.title}</span>
           <span className="mt-1 block text-[14px] text-[#696C72]">{t.category}</span>
         </span>
         <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[#DADCE0] bg-white transition-colors group-hover:border-[#151619] group-hover:bg-[#151619] group-hover:text-white">
@@ -171,7 +171,7 @@ export function CoursesClient({ courses }: { courses: Course[] }) {
       ) : (
         <section>
           <div className="mb-5 flex items-center justify-between gap-4">
-            <h1 className="text-[28px] font-medium leading-tight tracking-[-0.045em] sm:text-[31px]">Your courses</h1>
+            <h1 className="text-[24px] font-medium leading-tight tracking-[-0.035em]">Your courses</h1>
             <button type="button" onClick={() => setNaming(true)} className={buttonStyles.primary}>
               <Plus size={17} /> New course
             </button>
@@ -196,7 +196,7 @@ export function CoursesClient({ courses }: { courses: Course[] }) {
 
       <section className={cn("mt-9", mine.length > 0 && "mt-11 border-t border-[#E3E5E7] pt-8")}>
         <div className="mb-4 flex items-center justify-between gap-4">
-          <h2 className="text-[24px] font-medium leading-tight tracking-[-0.045em] sm:text-[27px]">Start with a template</h2>
+          <h2 className="text-[19px] font-medium leading-tight tracking-[-0.03em]">Start with a template</h2>
           <button type="button" onClick={() => setAllTemplates((v) => !v)} aria-expanded={allTemplates} className="min-h-9 shrink-0 text-[14px] text-[#5A5E65] underline-offset-4 hover:text-[#151619] hover:underline">
             {allTemplates ? "Show fewer" : "View all"}
           </button>
@@ -225,7 +225,7 @@ export function CoursesClient({ courses }: { courses: Course[] }) {
             <input autoFocus className={cn(field, "mt-2 h-12")} value={title} maxLength={100} placeholder="e.g. Photography for beginners" onChange={(e) => setTitle(e.target.value)} />
           </label>
           <p className="mb-2.5 mt-5 text-[14px] font-medium">Cover</p>
-          <CoverPicker value={cover} onChange={setCover} />
+          <CoverPicker value={cover} onChange={setCover} onError={(m) => toast.error(m)} />
           <div className="mt-7 flex justify-end gap-2">
             <button type="button" onClick={() => setNaming(false)} className={buttonStyles.secondary}>
               Cancel
@@ -243,7 +243,7 @@ export function CoursesClient({ courses }: { courses: Course[] }) {
             <div className="relative aspect-[1.9] overflow-hidden rounded-[14px]">
               <CourseCover cover={template.cover} title={template.title} moving />
             </div>
-            <h3 className="mt-5 text-[24px] font-medium tracking-[-0.04em]">{template.title}</h3>
+            <h3 className="mt-5 text-[19px] font-medium tracking-[-0.03em]">{template.title}</h3>
             <p className="mt-1.5 text-[15px] leading-relaxed text-[#696C72]">{template.description}</p>
             <ol className="mt-4">
               {template.lessons.map((l, i) => (

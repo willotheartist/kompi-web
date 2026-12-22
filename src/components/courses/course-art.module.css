@@ -18,20 +18,20 @@
 .titled.photo::after { content: ""; position: absolute; inset: 0; background: #0005; }
 .title {
   position: absolute; z-index: 1; left: 5.3%; bottom: 6.7%; width: 52%; padding-bottom: .14em;
-  font-size: 8.1cqw; font-weight: 510; line-height: .97; letter-spacing: -.06em; text-align: left; text-wrap: balance;
+  font-size: clamp(17px, 5.6cqw, 40px); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; text-align: left; text-wrap: balance;
   overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: #151619;
 }
 .photo .title { width: 72%; }
-.long { font-size: 6cqw; -webkit-line-clamp: 4; }
+.long { font-size: clamp(15px, 4.6cqw, 32px); -webkit-line-clamp: 4; }
 .dark .title { color: #fff; }
 
 @media (hover: hover) { :global(.group):hover .cover img { scale: 1.035; } }
 
 /* Welcome banner */
-.welcome { position: relative; display: flex; align-items: center; overflow: clip; border-radius: 22px; background: #FBE4FA; isolation: isolate; container-type: inline-size; }
+.welcome { position: relative; min-height: 280px; display: flex; align-items: center; overflow: clip; border-radius: 22px; background: #FBE4FA; isolation: isolate; container-type: inline-size; }
 .intro { position: relative; z-index: 1; width: 54%; padding: clamp(32px, 3.6cqw, 56px) 0 clamp(32px, 3.6cqw, 56px) 4.4cqw; }
-.intro h1 { font-size: clamp(46px, 6.1cqw, 91px); line-height: .945; font-weight: 490; letter-spacing: -.063em; }
-.intro p { max-width: 23.6em; margin: 19px 0 25px; font-size: clamp(16px, 1.53cqw, 20px); line-height: 1.43; color: #38323B; text-wrap: pretty; }
+.intro h1 { font-size: clamp(32px, 3.5cqw, 46px); line-height: 1.06; font-weight: 500; letter-spacing: -.04em; }
+.intro p { max-width: 23.6em; margin: 12px 0 22px; font-size: 16px; line-height: 1.5; color: #38323B; text-wrap: pretty; }
 .artwrap { position: absolute; right: 0; width: 52%; height: 100%; display: flex; align-items: center; justify-content: center; pointer-events: none; container-type: size; }
 .collage { position: relative; aspect-ratio: 550 / 340; width: min(100%, 146cqh); transform: translate(-4%, 1%); }
 .snapshot { position: absolute; left: 38%; top: 6%; width: 41%; aspect-ratio: .835; padding: 1.45%; border-radius: 6%; background: #fff; rotate: 11deg; transition: rotate .6s cubic-bezier(.16, 1, .3, 1), translate .6s cubic-bezier(.16, 1, .3, 1); }
@@ -48,7 +48,7 @@
 @media (max-width: 640px) {
   .welcome { flex-direction: column; align-items: flex-start; border-radius: 18px; }
   .intro { width: 100%; padding: 26px 22px 0; }
-  .intro h1 { font-size: clamp(42px, 13cqw, 58px); }
+  .intro h1 { font-size: 32px; }
   .intro p { margin: 14px 0 19px; }
   .artwrap { position: relative; width: 100%; height: clamp(190px, 58vw, 260px); margin: 8px 0; }
   .collage { width: auto; height: 100%; transform: translate(0, 1%) scale(.92); }
@@ -62,10 +62,10 @@
 .prompt .photo img { left: auto; right: 0; width: 44%; }
 
 /* Lesson notes, shared by the editor and the page students see. */
-.notes { font-family: var(--cine-body), var(--font-primary), system-ui, sans-serif; font-size: 17px; line-height: 1.6; letter-spacing: -.012em; color: #34363B; overflow-wrap: anywhere; }
+.notes { font-family: var(--cine-body), var(--font-primary), system-ui, sans-serif; font-size: 16px; line-height: 1.6; letter-spacing: -.01em; color: #34363B; overflow-wrap: anywhere; }
 .notes > * { margin: 0 0 .85em; }
 .notes > *:last-child { margin-bottom: 0; }
-.notes h3 { margin-top: 1.3em; font-family: var(--font-primary), system-ui, sans-serif; font-size: 21px; line-height: 1.25; font-weight: 520; letter-spacing: -.035em; color: #151619; }
+.notes h3 { margin-top: 1.3em; font-family: var(--font-primary), system-ui, sans-serif; font-size: 19px; line-height: 1.3; font-weight: 500; letter-spacing: -.025em; color: #151619; }
 .notes > h3:first-child { margin-top: 0; }
 .notes ul, .notes ol { padding-left: 1.35em; }
 .notes ul { list-style: disc; }
