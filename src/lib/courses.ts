@@ -2,15 +2,18 @@
 // sold through the store as a product whose private link points at
 // /api/learn/<course slug>. Buyers get in with their order's access token.
 import { z } from "zod";
+import { isCourseCover } from "./course-covers";
+import { MIN_CHARGE_CENTS } from "./store";
 import { PUBLIC_SITE_URL } from "./urls";
 
 export const COURSE_LIMITS = { courses: 50, lessons: 200, body: 20000 } as const;
 
-export type LessonContent = { body: string; video: string | null };
+/** `textOnly` is set when the creator has said this lesson doesn't need a video. */
+export type LessonContent = { body: string; video: string | null; textOnly: boolean };
 
 export function readLessonContent(raw: unknown): LessonContent {
   const r = (raw && typeof raw === "object" ? raw : {}) as Partial<LessonContent>;
-  return { body: typeof r.body === "string" ? r.body : "", video: typeof r.video === "string" && r.video ? r.video : null };
+  return { body: typeof r.body === "string" ? r.body : "", video: typeof r.video === "string" && r.video ? r.video : null, textOnly: r.textOnly === true };
 }
 
 /** The private link a course product hands to buyers. */
@@ -44,6 +47,8 @@ const videoUrl = z
 export const courseSaveSchema = z.object({
   title: z.string().trim().min(1, "Give your course a name.").max(100),
   description: z.string().trim().max(2000).default(""),
+  // Only sent when it changes: an uploaded cover is large.
+  cover: z.string().max(1_500_000).refine(isCourseCover, "Use a JPG, PNG or WebP image for the cover.").optional(),
   lessons: z
     .array(
       z.object({
@@ -51,9 +56,30 @@ export const courseSaveSchema = z.object({
         title: z.string().trim().min(1, "Every lesson needs a title.").max(120),
         body: z.string().max(COURSE_LIMITS.body, "A lesson can hold up to 20,000 characters."),
         video: videoUrl.default(""),
+        textOnly: z.boolean().default(false),
         free: z.boolean().default(false),
       }),
     )
     .max(COURSE_LIMITS.lessons, `A course can have up to ${COURSE_LIMITS.lessons} lessons.`),
 });
 export type CourseSave = z.infer<typeof courseSaveSchema>;
+
+/** How students get in: a one-off price, or free for an email address. */
+export const courseOfferSchema = z
+  .object({
+    free: z.boolean(),
+    priceCents: z.number().int().min(0).max(10_000_000).default(0),
+    status: z.enum(["DRAFT", "PUBLISHED"]).optional(),
+  })
+  .refine((o) => o.free || o.priceCents >= MIN_CHARGE_CENTS, "Set a price of at least 50p.");
+
+/** What still needs doing before a course can go on sale. Empty means ready. */
+export function courseContentIssues(course: { title: string; lessons: { title: string; body: string; video: string | null }[] }): string[] {
+  const issues: string[] = [];
+  if (!course.title.trim()) issues.push("Give your course a name");
+  if (!course.lessons.length) issues.push("Add a lesson");
+  const empty = course.lessons.filter((l) => !l.body.trim() && !l.video);
+  if (empty.length === 1) issues.push(`Add notes or a video to “${empty[0].title}”`);
+  else if (empty.length) issues.push(`Add notes or a video to ${empty.length} empty lessons`);
+  return issues;
+}

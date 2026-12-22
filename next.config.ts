@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   // QR routes read logos from public/, so tracing pulls in the whole folder.
   // The static marketing sites' films and images are never read by server code.
   outputFileTracingExcludes: {
-    "/**": ["./public/cinematic/**", "./public/customers-site/**"],
+    "/**": ["./public/cinematic/**", "./public/customers-site/**", "./public/course-art/**"],
   },
   // The homepage is the static Cinematic 3D site in public/cinematic.
   async redirects() {
@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
       ], afterFiles: [], fallback: [] };
   },
   async headers() {
-    return ["cinematic/assets", "cinematic/motion", "cinematic/film", "customers-site/assets", "customers-site/motion", "customers-site/film"].map((dir) => ({
+    return ["cinematic/assets", "cinematic/motion", "cinematic/film", "customers-site/assets", "customers-site/motion", "customers-site/film", "course-art"].map((dir) => ({
       source: `/${dir}/:path*`,
       headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
     }));

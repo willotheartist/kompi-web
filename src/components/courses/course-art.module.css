@@ -1,0 +1,83 @@
+/* Course covers and the Courses welcome banner. Sizes use container units so a
+   cover looks the same as a thumbnail, a player poster or a full-width header. */
+
+.cover { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; }
+.cover img { display: block; transition: scale .55s cubic-bezier(.2, .72, .26, 1); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo[data-cover="portrait"] img { object-position: 50% 33%; }
+.photo[data-cover="style"] img { object-position: 50% 42%; }
+.photo[data-cover="tennis"] img { object-position: 52% 38%; }
+.object img { position: absolute; left: 14%; top: 50%; width: 72%; max-width: none; height: auto; transform: translateY(-50%) rotate(-12deg); }
+.object[data-cover="record"] img { left: 13%; width: 73%; transform: translateY(-50%) rotate(-10deg); }
+.object[data-cover="scene"] img { left: 17%; width: 66%; }
+.object[data-cover="camera"] img { left: 16%; width: 68%; }
+
+/* With a title: artwork moves right, photos get a flat tint so white text reads. */
+.titled.object img { left: auto; right: -11%; width: 62%; transform: translateY(-50%) rotate(-14deg); }
+.titled.object[data-cover="scene"] img { right: -5%; width: 54%; }
+.titled.photo::after { content: ""; position: absolute; inset: 0; background: #0005; }
+.title {
+  position: absolute; z-index: 1; left: 5.3%; bottom: 6.7%; width: 52%; padding-bottom: .14em;
+  font-size: 8.1cqw; font-weight: 510; line-height: .97; letter-spacing: -.06em; text-align: left; text-wrap: balance;
+  overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: #151619;
+}
+.photo .title { width: 72%; }
+.long { font-size: 6cqw; -webkit-line-clamp: 4; }
+.dark .title { color: #fff; }
+
+@media (hover: hover) { :global(.group):hover .cover img { scale: 1.035; } }
+
+/* Welcome banner */
+.welcome { position: relative; display: flex; align-items: center; overflow: clip; border-radius: 22px; background: #FBE4FA; isolation: isolate; container-type: inline-size; }
+.intro { position: relative; z-index: 1; width: 54%; padding: clamp(32px, 3.6cqw, 56px) 0 clamp(32px, 3.6cqw, 56px) 4.4cqw; }
+.intro h1 { font-size: clamp(46px, 6.1cqw, 91px); line-height: .945; font-weight: 490; letter-spacing: -.063em; }
+.intro p { max-width: 23.6em; margin: 19px 0 25px; font-size: clamp(16px, 1.53cqw, 20px); line-height: 1.43; color: #38323B; text-wrap: pretty; }
+.artwrap { position: absolute; right: 0; width: 52%; height: 100%; display: flex; align-items: center; justify-content: center; pointer-events: none; container-type: size; }
+.collage { position: relative; aspect-ratio: 550 / 340; width: min(100%, 146cqh); transform: translate(-4%, 1%); }
+.snapshot { position: absolute; left: 38%; top: 6%; width: 41%; aspect-ratio: .835; padding: 1.45%; border-radius: 6%; background: #fff; rotate: 11deg; transition: rotate .6s cubic-bezier(.16, 1, .3, 1), translate .6s cubic-bezier(.16, 1, .3, 1); }
+.snapshot img { width: 100%; height: 100%; object-fit: cover; border-radius: 4.5%; }
+.board { position: absolute; top: 16%; left: 5%; width: 58%; rotate: -13deg; transition: rotate .6s cubic-bezier(.16, 1, .3, 1); }
+.board img { width: 100%; }
+.board .loop { position: absolute; inset: 0; }
+.key { position: absolute; top: -1%; right: 0; width: 29%; animation: bob 5s ease-in-out infinite alternate; }
+.doodle { position: absolute; inset: 0; width: 100%; height: 100%; }
+.welcome:hover .snapshot { rotate: 14deg; translate: 1% -1%; }
+.welcome:hover .board { rotate: -15deg; }
+@keyframes bob { from { transform: rotate(17deg); } to { transform: translateY(5%) rotate(10deg); } }
+
+@media (max-width: 640px) {
+  .welcome { flex-direction: column; align-items: flex-start; border-radius: 18px; }
+  .intro { width: 100%; padding: 26px 22px 0; }
+  .intro h1 { font-size: clamp(42px, 13cqw, 58px); }
+  .intro p { margin: 14px 0 19px; }
+  .artwrap { position: relative; width: 100%; height: clamp(190px, 58vw, 260px); margin: 8px 0; }
+  .collage { width: auto; height: 100%; transform: translate(0, 1%) scale(.92); }
+}
+
+/* "Add a video" prompt inside a lesson: artwork right, words left. */
+.prompt .cover img { transition: none; }
+.prompt .object img { left: auto; right: -2%; width: 50%; transform: translateY(-50%) rotate(-10deg); }
+.prompt .object[data-cover="knot"] img { right: -6%; width: 55%; }
+.prompt .photo { background: #FBE4FA !important; }
+.prompt .photo img { left: auto; right: 0; width: 44%; }
+
+/* Lesson notes, shared by the editor and the page students see. */
+.notes { font-family: var(--cine-body), var(--font-primary), system-ui, sans-serif; font-size: 17px; line-height: 1.6; letter-spacing: -.012em; color: #34363B; overflow-wrap: anywhere; }
+.notes > * { margin: 0 0 .85em; }
+.notes > *:last-child { margin-bottom: 0; }
+.notes h3 { margin-top: 1.3em; font-family: var(--font-primary), system-ui, sans-serif; font-size: 21px; line-height: 1.25; font-weight: 520; letter-spacing: -.035em; color: #151619; }
+.notes > h3:first-child { margin-top: 0; }
+.notes ul, .notes ol { padding-left: 1.35em; }
+.notes ul { list-style: disc; }
+.notes ol { list-style: decimal; }
+.notes li { margin: .3em 0; padding-left: .2em; }
+.notes li::marker { color: #80858C; }
+.notes strong, .notes b { font-weight: 650; color: #151619; }
+.notes em, .notes i { font-style: italic; }
+.notes a { color: #151619; text-decoration: underline; text-decoration-color: #B0B4BA; text-underline-offset: 3px; }
+.write:empty::before, .write[data-empty="true"]::before { content: attr(data-placeholder); position: absolute; color: #8A9099; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .key { animation: none; transform: rotate(17deg); }
+  .snapshot, .board, .cover img { transition: none; }
+}

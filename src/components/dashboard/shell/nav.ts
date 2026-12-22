@@ -93,6 +93,14 @@ export function isActive(item: NavItem, path: string) {
   return (item.match ?? []).some((m) => path === m || path.startsWith(`${m}/`));
 }
 
+/** Where full-screen editors put their own top bar. */
+export const SHELL_HEADER_ID = "shell-header";
+
+/** Editors that fill the window: the sidebar starts folded and the page brings its own top bar. */
+export function isFocusPage(path: string) {
+  return /^\/dashboard\/earn\/courses\/[^/]+$/.test(path);
+}
+
 /** Human title + optional parent crumb for the top bar. */
 export function titleFor(path: string): { title: string; parent?: { label: string; href: string } } {
   const settings = SETTINGS_NAV.find((i) => isActive(i, path));

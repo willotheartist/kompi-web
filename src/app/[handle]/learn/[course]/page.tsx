@@ -3,9 +3,10 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
-import { auth } from "@/lib/auth";
+import { auth, sharedWith } from "@/lib/auth";
 import { productLookFromCard } from "@/lib/store-look";
 import { courseAccessUrl, courseCookie, courseSlugFromAccessUrl, readLessonContent } from "@/lib/courses";
+import { readCover } from "@/lib/course-covers";
 import { formatMoney } from "@/lib/store";
 import { CoursePlayer, type PlayerLesson } from "@/components/courses/course-player";
 
@@ -18,7 +19,7 @@ const load = cache(async (handle: string, slug: string) => {
   if (!card?.isPublic || !card.workspaceId) return null;
   const course = await prisma.course.findFirst({
     where: { slug, workspaceId: card.workspaceId },
-    include: { lessons: { orderBy: { order: "asc" } }, workspace: { select: { ownerId: true } } },
+    include: { lessons: { orderBy: { order: "asc" } } },
   });
   if (!course) return null;
   return { card, course };
@@ -31,8 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: found.course.title, description: found.course.description?.slice(0, 160) || undefined, robots: { index: false, follow: false } };
 }
 
-/** Has this visitor bought the course, or do they own it? */
-async function hasAccess(courseId: string, workspaceId: string, slug: string, ownerId: string) {
+/** Has this visitor bought the course, or do they run it (owner or team member)? */
+async function hasAccess(courseId: string, workspaceId: string, slug: string) {
   const token = (await cookies()).get(courseCookie(courseId))?.value;
   if (token) {
     const order = await prisma.order.findUnique({ where: { accessToken: token }, select: { status: true, workspaceId: true, product: { select: { accessUrl: true } } } });
@@ -42,7 +43,7 @@ async function hasAccess(courseId: string, workspaceId: string, slug: string, ow
   const email = session?.user?.email;
   if (email) {
     const user = await prisma.user.findUnique({ where: { email }, select: { id: true } });
-    if (user?.id === ownerId) return "owner" as const;
+    if (user && (await prisma.workspace.count({ where: { id: workspaceId, ...sharedWith(user.id) } }))) return "owner" as const;
   }
   return null;
 }
@@ -53,7 +54,7 @@ export default async function LearnPage({ params, searchParams }: Props) {
   const found = await load(handle, slug);
   if (!found) notFound();
   const { card, course } = found;
-  const access = await hasAccess(course.id, course.workspaceId, course.slug, course.workspace.ownerId);
+  const access = await hasAccess(course.id, course.workspaceId, course.slug);
   const offer = await prisma.product.findFirst({
     where: { workspaceId: course.workspaceId, status: "PUBLISHED", accessUrl: courseAccessUrl(course.slug) },
     orderBy: { createdAt: "asc" },
@@ -78,6 +79,7 @@ export default async function LearnPage({ params, searchParams }: Props) {
         courseId={course.id}
         title={course.title}
         description={course.description}
+        cover={readCover(course.cover)}
         lessons={lessons}
         currentId={current?.id ?? null}
         access={access}
