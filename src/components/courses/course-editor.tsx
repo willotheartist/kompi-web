@@ -206,8 +206,8 @@ function PreviewCard({ d, seller, price, onPreview }: { d: Draft; seller: Props[
           {seller.avatar ? <img src={seller.avatar} alt="" className="size-6 rounded-full object-cover" /> : <span className="grid size-6 place-items-center rounded-full bg-[#FFDF32] text-[12px] font-semibold text-[#151619]">{seller.name[0]?.toUpperCase()}</span>}
           <span className="truncate">{seller.name}</span> · <span className="shrink-0">{plural(d.lessons.length, "lesson")}</span>
         </p>
-        <h3 className="mt-4 text-[28px] font-medium leading-[1.08] tracking-[-0.045em] [overflow-wrap:anywhere]">{d.title.trim() || "Untitled course"}</h3>
-        {d.description.trim() && <p className="mt-2.5 line-clamp-5 whitespace-pre-line text-[16px] leading-normal text-[#696C72] [overflow-wrap:anywhere]">{d.description}</p>}
+        <h3 className="mt-4 text-[20px] font-medium leading-tight tracking-[-0.03em] [overflow-wrap:anywhere]">{d.title.trim() || "Untitled course"}</h3>
+        {d.description.trim() && <p className="mt-2.5 line-clamp-5 whitespace-pre-line text-[15px] leading-normal text-[#696C72] [overflow-wrap:anywhere]">{d.description}</p>}
         <button type="button" onClick={onPreview} className={cn(buttonStyles.primary, "mt-5 min-h-12 w-full text-[15px]")}>
           Preview course · {price}
         </button>
@@ -482,7 +482,7 @@ export function CourseEditor({ course, offers: initialOffers, previewPath, publi
           <aside className="hidden border-r border-[#E3E5E7] bg-[#FAFAFA] lg:block">
             <div className="sticky top-16 max-h-[calc(100dvh-64px)] overflow-y-auto px-4 py-6">
               <div className="mb-1 flex items-center justify-between pl-2.5">
-                <h2 className="text-[22px] font-medium tracking-[-0.035em]">Course outline</h2>
+                <h2 className="text-[17px] font-medium tracking-[-0.02em]">Course outline</h2>
                 <button type="button" aria-label="Add lesson" title="Add lesson" onClick={addLesson} className={cn(buttonStyles.icon, "hover:bg-[#EFEFF1]")}>
                   <Plus size={20} strokeWidth={1.7} />
                 </button>
@@ -519,7 +519,7 @@ export function CourseEditor({ course, offers: initialOffers, previewPath, publi
                   aria-label="Lesson title"
                   placeholder="Untitled lesson"
                   onChange={(e) => patch(lesson.key, { title: e.target.value })}
-                  className="mb-4 mt-1 w-full border-b border-transparent bg-transparent pb-1 text-[clamp(31px,2.65vw,43px)] font-medium leading-[1.2] tracking-[-0.05em] outline-none transition-colors placeholder:text-[#B0B4BA] hover:border-[#DADCE0] focus:border-[#DADCE0]"
+                  className="mb-4 mt-1 w-full border-b border-transparent bg-transparent pb-1 text-[26px] font-medium leading-[1.25] tracking-[-0.035em] outline-none transition-colors placeholder:text-[#B0B4BA] hover:border-[#DADCE0] focus:border-[#DADCE0]"
                 />
 
                 {embed ? (
@@ -548,7 +548,7 @@ export function CourseEditor({ course, offers: initialOffers, previewPath, publi
           ) : (
             <section className="grid min-h-[420px] place-items-center p-8 text-center">
               <div>
-                <h2 className="text-[26px] font-medium tracking-[-0.04em]">Start your first lesson</h2>
+                <h2 className="text-[20px] font-medium tracking-[-0.03em]">Start your first lesson</h2>
                 <button type="button" onClick={addLesson} className={cn(buttonStyles.primary, "mt-4")}>
                   <Plus size={17} /> Add lesson
                 </button>
@@ -561,7 +561,7 @@ export function CourseEditor({ course, offers: initialOffers, previewPath, publi
           <section className="min-w-0">
             {tab === "page" ? (
               <>
-                <h2 className="text-[32px] font-medium leading-tight tracking-[-0.045em]">Course page</h2>
+                <h2 className="text-[24px] font-medium leading-tight tracking-[-0.035em]">Course page</h2>
                 <label className="mt-6 block text-[15px] font-medium">
                   Course name
                   <input className={cn(field, "mt-2.5 h-[50px]")} value={draft.title} maxLength={100} onChange={(e) => edit({ title: e.target.value })} onBlur={() => !draft.title.trim() && edit({ title: "Untitled course" })} />
@@ -583,7 +583,7 @@ export function CourseEditor({ course, offers: initialOffers, previewPath, publi
               </>
             ) : (
               <>
-                <h2 className="text-[32px] font-medium leading-tight tracking-[-0.045em]">Pricing & access</h2>
+                <h2 className="text-[24px] font-medium leading-tight tracking-[-0.035em]">Pricing & access</h2>
                 <p className="mt-2 text-[15px] text-[#696C72]">Choose how students get access to your course.</p>
                 <div role="radiogroup" aria-label="Access" className="mt-5 grid gap-2.5">
                   {[
@@ -644,7 +644,7 @@ export function CourseEditor({ course, offers: initialOffers, previewPath, publi
                   </div>
                 )}
 
-                <h3 className="mt-9 text-[20px] font-medium tracking-[-0.035em]">Free previews</h3>
+                <h3 className="mt-9 text-[17px] font-medium tracking-[-0.02em]">Free previews</h3>
                 <p className="mt-1.5 text-[15px] text-[#696C72]">Anyone can open these lessons before they enrol.</p>
                 <div className="mt-2">
                   {lessons.map((l) => (
@@ -853,8 +853,8 @@ function MediaPrompt({ cover, onAdd, onSkip }: { cover: string; onAdd: () => voi
     <div className={cn(art.prompt, "relative isolate flex min-h-[clamp(210px,21vw,300px)] flex-col justify-center gap-5 overflow-hidden rounded-[16px] p-[5%]", dark && "text-white")}>
       <CourseCover cover={cover} className="-z-10" />
       <div className="w-[54%] max-w-[330px]">
-        <h3 className="text-[clamp(22px,2.3vw,34px)] font-medium leading-[1.05] tracking-[-0.047em]">Add a video or audio clip</h3>
-        <p className="mt-2.5 hidden text-[16px] leading-[1.42] sm:block">Link a lesson from YouTube, Vimeo, Spotify, SoundCloud or TikTok.</p>
+        <h3 className="text-[20px] font-medium leading-tight tracking-[-0.03em] sm:text-[22px]">Add a video or audio clip</h3>
+        <p className="mt-2 hidden text-[15px] leading-normal sm:block">Link a lesson from YouTube, Vimeo, Spotify, SoundCloud or TikTok.</p>
       </div>
       <div className="flex flex-col items-start gap-x-4 gap-y-1 sm:flex-row sm:items-center">
         <button type="button" onClick={onAdd} className={cn(buttonStyles.primary, dark && "bg-white text-[#151619] hover:bg-[#EDEEF0]")}>

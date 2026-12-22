@@ -6,7 +6,7 @@ import { requireUser, getActiveWorkspace } from "@/lib/auth";
 import { apiError, ApiError } from "@/lib/api-errors";
 import { slugify } from "@/lib/store";
 import { COURSE_LIMITS } from "@/lib/courses";
-import { isPresetCover } from "@/lib/course-covers";
+import { isCourseCover } from "@/lib/course-covers";
 import { COURSE_TEMPLATES } from "@/lib/course-templates";
 
 const createSchema = z.union([
@@ -14,7 +14,7 @@ const createSchema = z.union([
   z.object({ copyOf: z.string().max(40) }),
   z.object({
     title: z.string().trim().min(1, "Give your course a name.").max(100),
-    cover: z.string().refine(isPresetCover, "Choose a cover from the list.").optional(),
+    cover: z.string().max(1_500_000).refine(isCourseCover, "Use a JPG, PNG or WebP image for the cover.").optional(),
   }),
 ]);
 
@@ -56,7 +56,7 @@ export async function POST(req: Request) {
     const workspace = await getActiveWorkspace(user.id);
     if (!workspace) throw new ApiError("Create a workspace first.", 400);
     const parsed = createSchema.safeParse(await req.json().catch(() => ({})));
-    if (!parsed.success) throw new ApiError("Give your course a name of up to 100 characters.", 400);
+    if (!parsed.success) throw new ApiError("Check the course name and cover, then try again.", 400);
     const count = await prisma.course.count({ where: { workspaceId: workspace.id } });
     if (count >= COURSE_LIMITS.courses) throw new ApiError(`A workspace can have up to ${COURSE_LIMITS.courses} courses.`, 403);
     const { lessons, ...data } = await newCourse(parsed.data, workspace.id);

@@ -180,7 +180,7 @@ export function NotesEditor({ value, onChange, limit }: { value: string; onChang
   return (
     <div>
       <div className="sticky top-16 z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-[#E3E5E7] bg-white pb-2.5 pt-5">
-        <h3 className="text-[19px] font-medium tracking-[-0.035em]">Lesson notes</h3>
+        <h3 className="text-[16px] font-medium tracking-[-0.02em]">Lesson notes</h3>
         <div role="toolbar" aria-label="Formatting" className="-mr-1 flex items-center">
           {TOOLS.map((t) => (
             <button key={t.cmd} type="button" title={t.label} aria-label={t.label} aria-pressed={active[t.cmd] ?? false} onMouseDown={(e) => e.preventDefault()} onClick={() => run(t.cmd)} className={cn(buttonStyles.icon, active[t.cmd] && "bg-[#FBE4FA] text-[#151619] hover:bg-[#FBE4FA]")}>
