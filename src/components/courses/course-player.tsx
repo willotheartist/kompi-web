@@ -5,6 +5,9 @@ import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, Eye, Lock, PlayCircle } from "lucide-react";
 import { embedFor } from "@/lib/card-blocks";
 import { cn } from "@/lib/utils";
+import { CourseCover } from "./course-cover";
+import { LessonNotes } from "./lesson-notes";
+import { LessonVideo } from "./lesson-video";
 
 export type PlayerLesson = { id: string; title: string; free: boolean; open: boolean; body: string; video: string | null };
 
@@ -12,6 +15,7 @@ type Props = {
   courseId: string;
   title: string;
   description: string | null;
+  cover: string;
   lessons: PlayerLesson[];
   currentId: string | null;
   access: "buyer" | "owner" | null;
@@ -61,28 +65,6 @@ function useDone(courseId: string) {
   return { done, toggle };
 }
 
-/** Plain text with paragraphs and clickable web addresses. */
-function LessonText({ text }: { text: string }) {
-  const paras = text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-  return (
-    <div className="space-y-4 text-[16px] leading-[1.7] text-[#3C4045]">
-      {paras.map((p, i) => (
-        <p key={i} className="whitespace-pre-line break-words">
-          {p.split(/(https:\/\/[^\s<>"]+)/g).map((part, j) =>
-            /^https:\/\//.test(part) ? (
-              <a key={j} href={part} target="_blank" rel="noreferrer nofollow" className="font-medium text-[#151619] underline decoration-[#C9CCD1] underline-offset-[3px] hover:decoration-[#151619]">
-                {part.replace(/^https:\/\//, "").replace(/\/$/, "")}
-              </a>
-            ) : (
-              part
-            ),
-          )}
-        </p>
-      ))}
-    </div>
-  );
-}
-
 function LessonList({ lessons, currentId, done }: { lessons: PlayerLesson[]; currentId: string | null; done: Set<string> }) {
   return (
     <ol className="grid gap-1">
@@ -110,7 +92,7 @@ function LessonList({ lessons, currentId, done }: { lessons: PlayerLesson[]; cur
   );
 }
 
-export function CoursePlayer({ courseId, title, description, lessons, currentId, access, seller, offer, button, textColor }: Props) {
+export function CoursePlayer({ courseId, title, description, cover, lessons, currentId, access, seller, offer, button, textColor }: Props) {
   const { done, toggle } = useDone(courseId);
   const index = lessons.findIndex((l) => l.id === currentId);
   const lesson = index >= 0 ? lessons[index] : null;
@@ -136,8 +118,11 @@ export function CoursePlayer({ courseId, title, description, lessons, currentId,
 
       <div className="overflow-hidden rounded-[24px] border border-black/5 bg-white text-[#151619] lg:grid lg:grid-cols-[320px_1fr]">
         <aside className="border-b border-[#EDEEF0] p-5 lg:border-b-0 lg:border-r lg:p-6">
-          <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#A2A6AC]">Course</p>
-          <h1 className="mt-1.5 text-[22px] font-semibold leading-tight tracking-[-0.02em]">{title}</h1>
+          <div className={cn("relative mb-4 aspect-[1.75] overflow-hidden rounded-[14px]", (embed?.provider === "youtube" || embed?.provider === "vimeo") && "hidden lg:block")}>
+            <CourseCover cover={cover} />
+          </div>
+          <h1 className="text-[22px] font-semibold leading-tight tracking-[-0.02em]">{title}</h1>
+          {description && <p className="mt-2 line-clamp-4 whitespace-pre-line text-[14.5px] leading-normal text-[#696C72]">{description}</p>}
           {access && (
             <div className="mt-4">
               <div className="flex justify-between text-[12.5px] text-[#80858C]">
@@ -176,7 +161,6 @@ export function CoursePlayer({ courseId, title, description, lessons, currentId,
             <div className="py-16 text-center">
               <PlayCircle size={32} className="mx-auto text-[#A2A6AC]" />
               <p className="mt-3 text-[15px] text-[#696C72]">Lessons are on their way.</p>
-              {description && <p className="mx-auto mt-4 max-w-[52ch] text-[15px] text-[#696C72]">{description}</p>}
             </div>
           ) : (
             <article key={lesson.id}>
@@ -201,21 +185,13 @@ export function CoursePlayer({ courseId, title, description, lessons, currentId,
               ) : (
                 <>
                   {embed && (
-                    <div className={cn("mt-6 overflow-hidden rounded-[16px] border border-[#EDEEF0] bg-[#F7F7F8]", embed.provider === "tiktok" && "mx-auto max-w-[325px]")}>
-                      <iframe
-                        src={embed.src}
-                        title={lesson.title}
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                        allowFullScreen
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        className="block w-full border-0"
-                        style={embed.aspect ? { aspectRatio: embed.aspect } : { height: embed.height }}
-                      />
+                    <div className="mt-6">
+                      <LessonVideo key={lesson.id} embed={embed} cover={cover} courseTitle={title} lessonTitle={lesson.title} />
                     </div>
                   )}
                   {lesson.body.trim() ? (
                     <div className="mt-7 max-w-[68ch]">
-                      <LessonText text={lesson.body} />
+                      <LessonNotes text={lesson.body} />
                     </div>
                   ) : (
                     !embed && <p className="mt-6 text-[15px] text-[#A2A6AC]">This lesson has no content yet.</p>

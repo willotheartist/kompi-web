@@ -371,6 +371,8 @@ model Course {
   slug        String    @unique
   title       String
   description String?
+  /// A preset name from src/lib/course-covers.ts, or an uploaded image (data URL).
+  cover       String?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)

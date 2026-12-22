@@ -12,7 +12,7 @@ import { CreateMenu } from "./shell/create-menu";
 import { WorkspaceSwitcher } from "./shell/workspace-switcher";
 import { RouteProgress } from "./shell/route-progress";
 import { CREATE_OPTIONS, useCreate } from "./shell/create-actions";
-import { FOOTER_NAV, NAV_GROUPS, isActive, titleFor, type NavItem } from "./shell/nav";
+import { FOOTER_NAV, NAV_GROUPS, SHELL_HEADER_ID, isActive, isFocusPage, titleFor, type NavItem } from "./shell/nav";
 import { useWorkspaceSummary } from "./shell/use-workspace-summary";
 import { PUBLIC_SITE_URL } from "@/lib/urls";
 import { cn } from "@/lib/utils";
@@ -48,7 +48,11 @@ function Shell({ children }: { children: ReactNode }) {
   // "loading" is treated as signed in: private routes are already protected by the proxy,
   // so this avoids flashing a Sign in button on every hard load.
   const guest = status === "unauthenticated";
-  const [collapsed, setCollapsed] = useState(false);
+  const focus = isFocusPage(path);
+  const [pinned, setPinned] = useState(false);
+  // On full-screen editors the sidebar starts folded; opening it there isn't remembered.
+  const [openedOn, setOpenedOn] = useState<string | null>(null);
+  const collapsed = focus ? openedOn !== path : pinned;
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -57,18 +61,22 @@ function Shell({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- restore a per-browser preference after hydration.
-      setCollapsed(localStorage.getItem(COLLAPSE_KEY) === "1");
+      setPinned(localStorage.getItem(COLLAPSE_KEY) === "1");
     } catch {}
   }, []);
 
   const toggleCollapsed = useCallback(() => {
-    setCollapsed((v) => {
+    if (focus) {
+      setOpenedOn((v) => (v === path ? null : path));
+      return;
+    }
+    setPinned((v) => {
       try {
         localStorage.setItem(COLLAPSE_KEY, v ? "0" : "1");
       } catch {}
       return !v;
     });
-  }, []);
+  }, [focus, path]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -92,7 +100,7 @@ function Shell({ children }: { children: ReactNode }) {
   }, [path]);
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#151619]" style={{ ["--sidebar-w" as string]: collapsed ? "76px" : "260px" }}>
+    <div className={cn("min-h-screen text-[#151619]", focus ? "bg-white" : "bg-[#FAFAFA]")} style={{ ["--sidebar-w" as string]: collapsed ? "76px" : "260px" }}>
       <Suspense>
         <RouteProgress />
       </Suspense>
@@ -109,69 +117,78 @@ function Shell({ children }: { children: ReactNode }) {
 
       <div className="transition-[padding] duration-300 ease-[cubic-bezier(.16,1,.3,1)] lg:pl-[var(--sidebar-w)]">
         <header className="sticky top-0 z-30 border-b border-[#E3E5E7] bg-white">
-          <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-8">
-            <div className="flex min-w-0 items-center gap-2">
-              <button
-                className="-ml-1 grid size-10 place-items-center rounded-[10px] text-[#3C4045] hover:bg-[#F3F4F5] lg:hidden"
-                onClick={() => setDrawerOpen(true)}
-                aria-label="Open menu"
-              >
+          {focus ? (
+            <div className="flex h-16 items-center gap-2 px-4 sm:px-6">
+              <button className="-ml-1 grid size-10 shrink-0 place-items-center rounded-[10px] text-[#3C4045] hover:bg-[#F3F4F5] lg:hidden" onClick={() => setDrawerOpen(true)} aria-label="Open menu">
                 <Menu size={20} />
               </button>
-              <Link href={guest ? PUBLIC_SITE_URL : "/dashboard"} className="mr-1 text-[20px] font-medium tracking-[-0.05em] lg:hidden">
-                K.
-              </Link>
-              <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-[15px]">
-                {parent && (
-                  <>
-                    <Link href={parent.href} className="hidden truncate text-[#80858C] transition-colors hover:text-[#151619] sm:block">
-                      {parent.label}
-                    </Link>
-                    <ChevronRight size={15} className="hidden shrink-0 text-[#B0B4BA] sm:block" />
-                  </>
-                )}
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={title}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.18, ease: EASE }}
-                    className="truncate font-medium"
-                  >
-                    {title}
-                  </motion.span>
-                </AnimatePresence>
-              </nav>
+              <div id={SHELL_HEADER_ID} className="flex min-w-0 flex-1 items-center justify-between gap-3" />
             </div>
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <button
-                onClick={() => setPaletteOpen(true)}
-                className="hidden h-10 w-[260px] items-center gap-2.5 rounded-[10px] border border-[#E3E5E7] bg-[#FAFAFB] px-3 text-[14px] text-[#8A9099] transition-colors hover:border-[#CDD1D7] hover:text-[#3C4045] md:flex xl:w-[320px]"
-              >
-                <Search size={16} />
-                <span className="flex-1 text-left">Search or jump to…</span>
-                <kbd className="rounded-[5px] border border-[#E3E5E7] bg-white px-1.5 text-[11px] font-medium text-[#80858C]">⌘K</kbd>
-              </button>
-              <button
-                onClick={() => setPaletteOpen(true)}
-                className="grid size-10 place-items-center rounded-[10px] text-[#3C4045] hover:bg-[#F3F4F5] md:hidden"
-                aria-label="Search"
-              >
-                <Search size={19} />
-              </button>
-              {guest ? (
-                <Link className="rounded-full bg-[#151619] px-5 py-2.5 text-sm font-medium text-white" href={`/signin?callbackUrl=${encodeURIComponent(path)}`}>
-                  Sign in
+          ) : (
+            <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-8">
+              <div className="flex min-w-0 items-center gap-2">
+                <button
+                  className="-ml-1 grid size-10 place-items-center rounded-[10px] text-[#3C4045] hover:bg-[#F3F4F5] lg:hidden"
+                  onClick={() => setDrawerOpen(true)}
+                  aria-label="Open menu"
+                >
+                  <Menu size={20} />
+                </button>
+                <Link href={guest ? PUBLIC_SITE_URL : "/dashboard"} className="mr-1 text-[20px] font-medium tracking-[-0.05em] lg:hidden">
+                  K.
                 </Link>
-              ) : (
-                <AccountMenu />
-              )}
+                <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-[15px]">
+                  {parent && (
+                    <>
+                      <Link href={parent.href} className="hidden truncate text-[#80858C] transition-colors hover:text-[#151619] sm:block">
+                        {parent.label}
+                      </Link>
+                      <ChevronRight size={15} className="hidden shrink-0 text-[#B0B4BA] sm:block" />
+                    </>
+                  )}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={title}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18, ease: EASE }}
+                      className="truncate font-medium"
+                    >
+                      {title}
+                    </motion.span>
+                  </AnimatePresence>
+                </nav>
+              </div>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <button
+                  onClick={() => setPaletteOpen(true)}
+                  className="hidden h-10 w-[260px] items-center gap-2.5 rounded-[10px] border border-[#E3E5E7] bg-[#FAFAFB] px-3 text-[14px] text-[#8A9099] transition-colors hover:border-[#CDD1D7] hover:text-[#3C4045] md:flex xl:w-[320px]"
+                >
+                  <Search size={16} />
+                  <span className="flex-1 text-left">Search or jump to…</span>
+                  <kbd className="rounded-[5px] border border-[#E3E5E7] bg-white px-1.5 text-[11px] font-medium text-[#80858C]">⌘K</kbd>
+                </button>
+                <button
+                  onClick={() => setPaletteOpen(true)}
+                  className="grid size-10 place-items-center rounded-[10px] text-[#3C4045] hover:bg-[#F3F4F5] md:hidden"
+                  aria-label="Search"
+                >
+                  <Search size={19} />
+                </button>
+                {guest ? (
+                  <Link className="rounded-full bg-[#151619] px-5 py-2.5 text-sm font-medium text-white" href={`/signin?callbackUrl=${encodeURIComponent(path)}`}>
+                    Sign in
+                  </Link>
+                ) : (
+                  <AccountMenu />
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </header>
 
-        <main className="mx-auto w-full max-w-[1600px] px-4 pb-32 pt-6 sm:px-8 sm:pt-8 lg:pb-12">
+        <main className={focus ? "pb-24 lg:pb-0" : "mx-auto w-full max-w-[1600px] px-4 pb-32 pt-6 sm:px-8 sm:pt-8 lg:pb-12"}>
           <motion.div key={transitionKey(path)} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.38, ease: EASE }}>
             {children}
           </motion.div>
