@@ -28,6 +28,7 @@ export default function RootLayout({
           <NavbarGate />
           {children}
         </Providers>
+        <script async src="https://app.videngine.io/site/e755d85b-71bd-4ee9-a8e3-1529b13dee3d.js" />
       </body>
     </html>
   );
